@@ -1,0 +1,97 @@
+{
+ "series_ko": "M-Robo 레거시 02 · kca2020",
+ "title_ko": "방송 및 미디어 지원사업 — Photo+BoT · 무인 뉴스 봇",
+ "site_title": "kca2020 — 방송·미디어 지원사업 두 편",
+ "site_url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/",
+ "ontology": {
+  "pages": [
+   {
+    "path": "kca2020/01_smart_media/index.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "kca2020/02_untact_news_bot/index.html",
+    "kg": true,
+    "export": true
+   }
+  ],
+  "files": []
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 3
+  },
+  "readme_langs": [
+   "ko"
+  ]
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_00",
+   "role": "cover",
+   "path": "kca2020/assets/img/cover_00.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "robo",
+    "fly",
+    "sia",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "detailed 16-bit SNES-era pixel art drawn directly at 1600px width or more, tiny dense pixels, fine detail on faces, hands and props, white background lab, six lab members standing in front of a big newsroom monitor wall showing small pixel photos (stock chart, hospital, baseball field, rain, flower field), no text, no letters, no logos",
+   "source_of": null,
+   "status": "draft"
+  },
+  {
+   "id": "cover_01",
+   "role": "cover",
+   "path": "kca2020/assets/img/cover_01.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "robo",
+    "fly"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "detailed 16-bit SNES-era pixel art drawn directly at 1600px width or more, tiny dense pixels, fine detail on faces, hands and props, white background lab, a news article draft on the left connected by lines to a wall of twelve labeled-looking photo tiles on the right, the professor points at the best match, assistant Haru cheers, abacus robot holds an abacus, fruit fly researcher inspects with a magnifier, no text, no letters, no logos",
+   "source_of": null,
+   "status": "draft"
+  },
+  {
+   "id": "cover_02",
+   "role": "cover",
+   "path": "kca2020/assets/img/cover_02.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "robo",
+    "fly"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "detailed 16-bit SNES-era pixel art drawn directly at 1600px width or more, tiny dense pixels, fine detail on faces, hands and props, white background lab, a dark messenger chat window with a photo card and red and blue status bubbles, a teal shield with a check mark guarding it, lab members watching, no text, no letters, no logos",
+   "source_of": null,
+   "status": "draft"
+  }
+ ],
+ "updated": "2026-12-03"
+}

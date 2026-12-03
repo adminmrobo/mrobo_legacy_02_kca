@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실</title>
+<meta name="description" content="(주)M-Robo가 2020 스마트미디어 상용화 지원사업에서 구현한 기사 맥락 기반 이미지 추천 서비스 Photo+BoT를 소개하고, 당시 소스코드를 바탕으로 브라우저에서 실제로 돌아가게 다시 구현한 페이지.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기사에 맞는 사진을 AI가 고른다 — Photo+BoT">
+<meta property="og:description" content="2020 스마트미디어 상용화 지원사업 · 아이디어 구현 단계. 기사 맥락 분석 → 테마 라벨 → 이미지 추천 → 카드뉴스 자동 제작을 직접 돌려 보세요.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["이미지 추천","텍스트 마이닝","카드뉴스 자동 제작","스마트미디어 상용화 지원사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"}
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 01</b>
+<nav aria-label="페이지 안 이동"><a href="#three">3줄 요약</a><a href="#project">사업 개요</a><a href="#try">서비스 체험</a><a href="#s1">1 단어</a><a href="#s2">2 테마</a><a href="#s3">3 추천</a><a href="#s4">4 카드뉴스</a><a href="#duel">대결</a><a href="#kg">색인</a><a href="../">목차</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="연구실 식구들이 뉴스 화면과 픽셀 사진 창고 앞에 모여 있는 표지 그림"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo 레거시 02 · 2020 스마트미디어 상용화 지원사업</span>
+  <h1>기사에 맞는 사진을 AI가 고른다 — Photo+BoT</h1>
+  <p class="sub">아이디어를 시제품으로 만든 단계. 기사 글을 읽고 맥락에 맞는 사진을 추천하고, 그 사진으로 카드뉴스까지 자동으로 만든다.</p>
+  <div class="say" data-who="doc" data-face="doc_front">기자가 기사를 다 쓰고 나서 가장 오래 고민하는 게 뭔지 아세요? 맨 위에 올릴 사진 한 장이에요. 오늘은 그 고민을 덜어 주려던 서비스를 다시 켜 봅니다.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">이 페이지 아래쪽 서비스는 실제로 돌아가요. 기사 글을 붙여 넣으면 사진 추천과 카드뉴스가 바로 나옵니다.</div>
+  <div class="say" data-who="fly" data-face="fly_point">사진을 '맥락'으로 고른다고? 단어 몇 개 맞춘 거 아니야?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">단어를 많이 볼수록 정확해지지. 본문 전체에 다 걸어 보자고.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">처음 오신 분께 — 이 페이지를 3줄로</h2>
+    <ol>
+      <li><span class="tag">무엇을:</span> 기사 글에서 중요한 단어를 뽑아 주제(테마)를 정하고, 같은 주제 표시(라벨)가 붙은 사진을 추천합니다.</li>
+      <li><span class="tag">왜 중요한가:</span> 사진 한 장이 클릭을 좌우하고, 맞지 않는 사진은 오보나 제재로 이어질 수 있기 때문입니다.</li>
+      <li><span class="tag">업무에서는:</span> 사진 고르는 시간을 줄이고, 같은 기사로 카드뉴스를 바로 만들어 여러 채널에 올립니다.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">코드나 수식을 몰라도 됩니다. 버튼을 누르고 결과를 읽기만 해도 끝까지 따라올 수 있어요.</p>
+    <details class="abbr"><summary>이 페이지의 영어 약어 풀이</summary>
+      <p>AI — 인공지능 · TF — 단어가 글에 나온 횟수(Term Frequency) · IDF — 그 단어가 드문 정도(Inverse Document Frequency) · RPA — 사람이 하던 반복 작업을 프로그램이 대신하는 일(Robotic Process Automation) · KCA — 한국방송통신전파진흥원</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>사업 개요 — 무엇을 지원받아 어디까지 만들었나</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>지원사업</h3>
+      <p><b>2020 스마트미디어 상용화 지원사업</b><br><span class="muted">주관: 한국방송통신전파진흥원(KCA)</span></p>
+      <p><b>과제</b> 인공지능을 활용한 미디어용 이미지 추천 서비스 <b>Photo+BoT</b></p>
+      <p><b>도달 단계</b> 아이디어 구현 → 시제품(프로토타입) 개발 완료</p>
+    </div>
+    <div class="box">
+      <h3>당시 만든 것</h3>
+      <ol>
+        <li>텍스트 기반 이미지 추천 — 기사 단어를 숫자로 바꿔 주제를 찾고, 주제 라벨이 붙은 사진과 짝짓기</li>
+        <li>카드뉴스 콘텐츠 자동 제작 — 요약 문장과 추천 사진으로 여러 장짜리 카드 만들기</li>
+        <li>유해 이미지 필터링 시제품 — 이 기능은 다음 사업에서 서비스로 완성(<a href="../02_untact_news_bot/">02편</a>)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">이 페이지는 그 서비스를 <b>소개</b>하는 글입니다. 아래 체험 화면은 <b>당시 만들어진 소스코드를 바탕으로</b> 처리 순서(단어 나누기 → 테마 라벨 → 라벨 기반 추천 → 카드뉴스)를 브라우저에서 돌아가게 다시 구현한 것입니다. 사진 창고는 저작권 문제가 없도록 연구실이 직접 그린 픽셀 장면으로 바꿨습니다.</div>
+  <div class="say" data-who="doc" data-face="doc_board">기획서에는 서비스 이름을 'Photo + BoT'라고 적었어요. 뉴스 기사 + 사진 + 인공지능 + 추천, 이 네 가지를 한 줄로 묶은 이름이죠.</div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="박사" width="96" height="96"><figcaption>박사 · 해설과 판정</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="조수 하루" width="96" height="96"><figcaption>조수 하루 · 실험과 숫자 발표</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="초파리 연구원" width="96" height="96"><figcaption>초파리 연구원 · 의심하는 쪽</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="주판봇" width="96" height="96"><figcaption>주판봇 · 확신하는 쪽</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="인턴 모아" width="96" height="96"><figcaption>인턴 모아 · 응원</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 이 서비스가 필요했나</h2>
+  <div class="grid3">
+    <div class="box soft"><h3>① 클릭을 부르는 건 사진</h3><p>독자는 기사 목록에서 제목보다 섬네일 사진을 먼저 봅니다. 기사를 고를 때 사진·영상이 가장 중요하다는 조사도 당시 기획에 인용했어요.</p></div>
+    <div class="box soft"><h3>② 맞지 않는 사진은 위험</h3><p>기사와 상관없는 사진, 선정적이거나 다른 사람을 떠올리게 하는 사진은 정정 보도나 심의 제재의 원인이 됩니다.</p></div>
+    <div class="box soft"><h3>③ 사람과 시간이 모자람</h3><p>언론사는 많은 기자, 많은 자금, 많은 시간을 들여 사진을 고릅니다. 작은 미디어일수록 이 일을 따로 맡을 사람이 없습니다.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">그래서 목표는 '사람이 고를 후보를 세 장으로 줄여 주기'였어요. 다 맡기는 게 아니라 고르는 시간을 줄이는 거예요.</div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 기사 한 편이 카드뉴스가 되기까지</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>기사 글</b>제목과 본문</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 단어 나누기</b>글을 단어로 쪼개 세기</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 테마 라벨</b>단어 묶음과 주제 사전을 비교</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 사진 추천</b>같은 라벨이 붙은 사진 찾기</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 카드뉴스</b>요약 문장 + 추천 사진</div>
+  </div>
+  <p class="small muted">당시 기획서의 흐름: 기사 작성 → 텍스트 추출 → 자연어 분석 → 인공지능 → 이미지 추천 → RPA로 기사 제작 → 뉴스. 이 페이지는 그 가운데 '분석에서 추천까지'를 단계별로 보여 줍니다.</p>
+</section>
+
+<section id="try">
+  <h2>서비스 체험 — 기사 한 편 넣기 <span class="stamp real">실제 동작</span></h2>
+  <div class="panel">
+    <div class="row"><label for="pb-sample" class="small"><b>견본 기사</b> (교육용으로 새로 쓴 가상 기사)</label></div>
+    <select id="pb-sample" aria-label="견본 기사 고르기"></select>
+    <div class="row"><label for="pb-title" class="small"><b>제목</b></label></div>
+    <input type="text" id="pb-title" autocomplete="off">
+    <div class="row"><label for="pb-body" class="small"><b>본문</b> — 내 기사를 붙여 넣어도 됩니다. 글은 이 브라우저 밖으로 나가지 않아요.</label></div>
+    <textarea id="pb-body"></textarea>
+    <div class="row"><button id="pb-run">분석하고 추천받기</button><button class="ghost" id="pb-clear">비우기</button><span id="pb-msg" class="small" role="status"></span></div>
+  </div>
+  <p class="small muted">아래 1~4단계 실험 패널이 이 기사 하나로 한꺼번에 바뀝니다.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1단계 · 글을 단어로 쪼개 숫자로 바꾸기 <span class="tagline">방법: 단어 세기</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">상황 하나. 컴퓨터는 '확진자'라는 글자를 봐도 뜻을 모릅니다. 그러면 무엇부터 해야 할까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 컴퓨터는 문장을 그대로 비교하지 못합니다.</p>
+      <p><b>앞 방법의 한계</b> 사람이 사진마다 기사 제목을 일일이 맞춰 보면 시간이 너무 걸립니다.</p>
+      <p><b>해법</b> 글을 단어로 쪼개고, 단어마다 몇 번 나왔는지 셉니다. 많이 나오고 다른 글에는 드문 단어일수록 그 글을 잘 말해 줍니다.</p>
+      <p class="muted">쉽게 말하면, 장바구니 영수증을 보고 "이 집은 오늘 김장하나 보다" 짐작하는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">TF-IDF라는 말이 나오던데… 기호부터 무서워요. 하나씩 읽어 주세요.</div>
+      <p><b>학교 수학으로 보면</b> 비율(분수)과 로그함수 단원이에요.</p>
+      <div class="formula">점수 = TF × IDF,&nbsp; IDF = log( 전체 기사 수 ÷ 그 단어가 나온 기사 수 )</div>
+      <table><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr>
+        <tr><td>TF</td><td>티에프</td><td>이 기사에서 그 단어가 나온 횟수</td></tr>
+        <tr><td>IDF</td><td>아이디에프</td><td>그 단어가 다른 기사들에 얼마나 드문지</td></tr>
+        <tr><td>log</td><td>로그</td><td>큰 수를 작게 눌러 주는 계산. log 10 = 1, log 100 = 2</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 기사 100편 가운데 '확진자'는 10편에만, '오늘'은 100편 모두에 나온다고 해 봅시다. 이 기사에 둘 다 2번 나왔다면</p>
+      <p>확진자: 2 × log(100÷10) = 2 × 1 = <b>2</b><br>오늘: 2 × log(100÷100) = 2 × 0 = <b>0</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">아, 어디에나 나오는 '오늘'은 0점이 되는군요. 드문 단어만 살아남는 거네요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>사람 이름표에 '사람'이라고 쓰면 아무도 못 찾지만, '빨간 모자'라고 쓰면 바로 찾습니다.</div><div><b>뉴스룸에서는</b>'확진자·백신·방역'이 많이 나오면 감염병 기사라고 바로 분류합니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">조사 '은·는·이·가'까지 단어로 세면 어떻게 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">많이 셀수록 좋지. 조사도 다 넣자고.</div>
+    <div class="say" data-who="fly" data-face="fly_point">조사는 어느 기사에나 나오잖아. 아래 칩에서 조사가 빠졌는지 눌러 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">위 기사로 쪼갠 결과예요. 조사는 떼고 두 글자 이상만 남겼어요.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ① 단어 칩</h3><div id="pb-tokens" aria-live="polite"></div></div>
+  <p><b>풀이</b> 단어 칩의 숫자가 TF입니다. 이 페이지는 기사 한 편만 보므로 IDF 대신 주제 사전의 가중치(1~3)를 씁니다. 여기서는 단순하게 봤어요.</p>
+  <div class="limit"><b>이 단계의 한계</b> '은행나무'처럼 앞부분이 사전 단어('은행')와 같은 단어를 같은 단어로 셉니다. 3단계에서 이 함정을 직접 보게 됩니다.</div>
+  <details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre>vec = TfidfVectorizer(tokenizer=okt.nouns)</pre><p>명사만 뽑아 단어마다 TF-IDF 점수를 매기는 도구를 만든다는 뜻이에요.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 어디에나 나오는 단어는 IDF가 0에 가까워 점수가 거의 없어요." data-no="IDF는 '드문 정도'예요. 모든 기사에 나오는 단어는 어떨까요?">
+    <p class="q">확인 퀴즈 — 모든 기사에 나오는 단어 '오늘'의 TF-IDF 점수는?</p>
+    <div class="opts"><button data-k="a">아주 높다</button><button data-k="b">0에 가깝다</button><button data-k="c">TF와 같다</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">다음 단계와의 연결 — 단어 점수를 모았으니, 이제 이 묶음이 어느 주제와 가장 닮았는지 잴 차례입니다.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2단계 · 단어 묶음과 주제 사전의 '방향' 비교하기 <span class="tagline">방법: 코사인 유사도</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. '확진자 3번, 백신 2번'인 기사와 '확진자 30번, 백신 20번'인 긴 기사는 같은 주제일까요, 다른 주제일까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 긴 기사는 단어 수가 많아 모든 주제 점수가 커집니다.</p>
+      <p><b>앞 방법의 한계</b> 1단계의 점수를 그냥 더하면 글이 길수록 이깁니다.</p>
+      <p><b>해법</b> 길이는 빼고 <b>비율(방향)</b>만 봅니다. 두 기사의 단어 비율이 같으면 같은 주제로 봅니다.</p>
+      <p class="muted">쉽게 말하면, 소금물 한 컵과 한 양동이의 '짠 정도'를 비교하는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">코사인이요? 삼각형에서 배운 그거요?</div>
+      <p><b>학교 수학으로 보면</b> 피타고라스 정리(화살표 길이)와 두 화살표 사이 각도예요.</p>
+      <div class="formula">유사도 = (A·B) ÷ ( |A| × |B| )</div>
+      <table><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr>
+        <tr><td>A·B</td><td>A 내적 B</td><td>같은 자리끼리 곱해서 더한 값</td></tr>
+        <tr><td>|A|</td><td>A의 길이</td><td>피타고라스로 잰 화살표 길이</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 기사 A = (확진자 3, 백신 4), 감염병 사전 B = (3, 4)</p>
+      <p>A·B = 3×3 + 4×4 = 25, |A| = √(9+16) = 5, |B| = 5 → 25 ÷ 25 = <b>1</b> (완전히 같은 방향)<br>
+         긴 기사 A' = (30, 40)이면 A'·B = 250, |A'| = 50 → 250 ÷ 250 = <b>1</b> (길이가 달라도 같음)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">길이가 열 배여도 1이네요! 그래서 긴 기사가 저절로 이기지 않는군요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>라면 한 개와 라면 열 개를 끓여도 물과 면의 비율이 같으면 같은 맛입니다.</div><div><b>뉴스룸에서는</b>단신과 긴 해설 기사를 같은 주제 묶음에 넣어 관련 기사로 보여 줍니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">가장 높은 테마 하나만 라벨로 붙이면 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">1등만 챙기면 되지. 2등은 본전도 안 돼.</div>
+    <div class="say" data-who="fly" data-face="fly_point">반도체 수출 기사는 반도체이면서 무역이잖아. 2등 막대가 얼마나 긴지 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">2등 점수가 1등의 절반을 넘으면 라벨을 두 개 붙이게 해 뒀어요.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ② 테마 점수</h3><div id="pb-themes" aria-live="polite"></div></div>
+  <p><b>풀이</b> 막대가 길수록 그 주제와 방향이 비슷합니다. 맨 위 테마가 자동으로 라벨(#)이 됩니다.</p>
+  <div class="limit"><b>이 단계의 한계</b> 주제 사전에 없는 단어는 보지 못합니다. 새로운 사건이 나오면 사람이 사전을 늘려야 합니다.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 방향(비율)이 같으니 유사도는 1이에요." data-no="코사인 유사도는 길이를 빼고 방향만 봐요.">
+    <p class="q">확인 퀴즈 — (2, 1) 기사와 (20, 10) 기사의 코사인 유사도는?</p>
+    <div class="opts"><button data-k="a">1</button><button data-k="b">0.1</button><button data-k="c">10</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">다음 단계와의 연결 — 기사에 라벨이 붙었으니, 같은 라벨이 붙은 사진을 찾으면 됩니다.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3단계 · 라벨이 같은 사진 찾기 <span class="tagline">방법: 라벨링 기반 추천</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. 사진은 글자가 없는데, 기사와 어떻게 짝을 지을까요? 답은 '사진에도 미리 이름표를 붙여 둔다'입니다.</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 기사는 글, 사진은 그림이라 바로 비교할 수 없습니다.</p>
+      <p><b>앞 방법의 한계</b> 사진 파일 이름으로 찾으면 'IMG_0032' 같은 이름은 아무 뜻이 없습니다.</p>
+      <p><b>해법</b> 사진마다 테마 라벨을 붙여 두고(라벨링), 기사 테마 점수와 사진 라벨을 곱해 순위를 매깁니다. 당시에는 사진의 특징을 뽑아 라벨을 다는 과정도 모델로 만들었습니다.</p>
+      <p class="muted">쉽게 말하면, 도서관 책등의 분류 번호를 보고 같은 서가의 책을 꺼내는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">사진 점수는 어떻게 계산해요? 라벨이 두 개면요?</div>
+      <p><b>학교 수학으로 보면</b> 일차식의 합, 곧 y = a·x₁ + b·x₂ 꼴이에요.</p>
+      <div class="formula">사진 점수 = 첫째 라벨의 테마 점수 × 1 + 둘째 라벨의 테마 점수 × 0.6</div>
+      <p><b>숫자로 한 번 해 보기</b> 기사 테마 점수가 폭염 0.50, 에너지 0.03이라면</p>
+      <p>'한낮 해' 사진(라벨: 폭염, 에너지) = 0.50×1 + 0.03×0.6 = <b>0.518</b><br>'태양광 패널' 사진(라벨: 에너지, 폭염) = 0.03×1 + 0.50×0.6 = <b>0.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">첫째 라벨에 무게를 더 주니까, 주제가 딱 맞는 사진이 위로 올라오네요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>옷장 서랍에 '여름·운동'이라고 붙여 두면, 여름 운동복이 필요할 때 그 서랍부터 엽니다.</div><div><b>뉴스룸에서는</b>사진 데스크가 사진을 올릴 때 태그를 달아 두면 기사 작성 화면에 후보가 바로 뜹니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">추천 1순위를 그대로 기사에 올려도 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">점수 100%면 확정이지. 바로 발행!</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">견본 5번 '은행나무 길' 기사를 골라 봐. 1순위가 뭔지.</div>
+    <div class="say" data-who="asst" data-face="asst_report">사진 창고에 내 사진을 넣을 수도 있어요. 라벨을 골라 올리면 바로 추천 후보가 됩니다.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ③ 추천 사진 세 장</h3><div id="pb-rec" class="grid3" aria-live="polite"></div>
+    <h3>사진 창고</h3>
+    <div id="pb-lib" class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    <h3>내 사진 넣기</h3>
+    <p class="small">라벨을 먼저 고르고 사진을 올리세요. 사진은 이 브라우저 안에서만 쓰이고 저장되지 않습니다.</p>
+    <div id="pb-tags" class="chips"></div>
+    <div class="row"><input type="file" id="pb-file" accept="image/*" aria-label="사진 파일 고르기"></div><p id="pb-upmsg" class="small" role="status"></p>
+  </div>
+  <div class="aicheck"><b>AI 판단 코너 — 결과를 그대로 믿어도 될까?</b>
+    <p>견본 5번 「은행나무 길 단풍 절정」을 넣으면 1순위가 '은행 건물과 동전'으로 나옵니다. 점수표로는 그럴듯해 보여도 기사와는 전혀 맞지 않습니다.</p>
+    <p>확인 질문 두 개: ① 근거 단어가 무엇인가? → '은행나무'가 '은행'으로 잡혔습니다. ② 이 사진을 보고 독자가 무슨 기사로 오해할까? → 금리 기사로 오해합니다.</p>
+    <p>그래서 서비스는 1순위를 바로 올리지 않고 <b>후보 세 장 + 근거 단어</b>를 기자에게 보여 주게 만들었습니다. 사진 창고의 '노란 가로수 길'에 라벨이 비어 있다는 것도 원인입니다. 이 사진에 '문화' 같은 라벨을 달면 결과가 어떻게 바뀔지 생각해 보세요.</p>
+    <div class="say" data-who="fly" data-face="fly_arms">봐, 점수 100%가 정답이란 뜻은 아니잖아.</div>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 라벨을 잘못 달거나 아예 안 달면 좋은 사진도 추천되지 않습니다. 추천의 품질은 사진 창고의 라벨 품질을 넘지 못합니다.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 라벨이 없는 사진은 아무리 잘 맞아도 점수가 0이에요." data-no="이 방법은 라벨끼리 짝을 지어요. 라벨이 없으면?">
+    <p class="q">확인 퀴즈 — 라벨이 하나도 없는 사진은 추천 점수가 어떻게 될까?</p>
+    <div class="opts"><button data-k="a">사진 크기에 따라 정해진다</button><button data-k="b">항상 1순위가 된다</button><button data-k="c">0점이라 추천에 나오지 않는다</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4단계 · 요약 문장과 사진으로 카드뉴스 만들기 <span class="tagline">방법: 문장 점수 요약</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">상황 하나. 사진을 골랐으면 SNS에 올릴 카드뉴스도 필요하죠. 본문 다섯 문장 가운데 어떤 세 문장을 카드에 실을까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 카드 한 장에는 한두 문장밖에 못 넣습니다.</p>
+      <p><b>앞 방법의 한계</b> 앞에서 세 문장만 자르면 중요한 숫자가 뒤에 있을 때 빠집니다.</p>
+      <p><b>해법</b> 2단계에서 찾은 주제 단어가 많이 든 문장에 점수를 주고, 첫 문장(리드)에는 덤을 줍니다. 높은 세 문장을 원래 순서대로 싣습니다.</p>
+      <p class="muted">쉽게 말하면, 회의록에서 안건 단어가 가장 많이 나온 줄에 형광펜을 긋는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">긴 문장이 단어가 많으니까 늘 이기지 않나요?</div>
+      <p><b>학교 수학으로 보면</b> 분수의 크기 비교예요. 분모에 문장 길이를 넣어 공평하게 맞춥니다.</p>
+      <div class="formula">문장 점수 = 주제 단어 가중치 합 ÷ (1 + 0.08 × 단어 수) + 첫 문장 덤 2</div>
+      <p><b>숫자로 한 번 해 보기</b> 문장 ㉮: 가중치 합 6, 단어 10개 → 6 ÷ 1.8 = <b>3.33</b><br>문장 ㉯: 가중치 합 7, 단어 25개 → 7 ÷ 3.0 = <b>2.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">짧고 알찬 ㉮가 이기네요. 길이로 나눠 주니까요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>긴 단톡방 대화에서 '내일·장소·시간'이 들어간 말만 골라 공지로 올리는 것과 같습니다.</div><div><b>뉴스룸에서는</b>같은 기사를 포털·SNS·메신저 채널용으로 다시 만드는 시간을 줄입니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">요약이 원문과 다른 뜻이 되면 어떻게 하죠?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">문장을 새로 지어내면 더 매끄럽지. 화끈하게 다시 쓰자.</div>
+    <div class="say" data-who="fly" data-face="fly_point">새로 지으면 없는 말이 생길 수 있어. 원문 문장을 그대로 골라 쓰는지 카드에서 확인해 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">이 서비스는 원문 문장을 골라만 써요. 아래 카드의 문장은 모두 본문에 있는 그대로예요.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ④ 요약 세 문장과 카드뉴스</h3><div id="pb-sum"></div>
+    <div id="pb-cards" class="grid3"></div></div>
+  <p><b>풀이</b> 1장은 1순위 사진과 제목, 2~4장은 요약 문장, 마지막 장은 정리입니다. 카드마다 내려받을 수 있어요.</p>
+  <div class="limit"><b>이 단계의 한계</b> 문장을 골라 쓰므로 안전하지만, 문장이 너무 길면 카드에서 줄이 많아집니다. 실제 발행 전에는 편집자가 문장을 다듬었습니다.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 원문 문장을 그대로 쓰면 없는 사실이 끼어들 위험이 작아요." data-no="'골라 쓰기'와 '새로 쓰기'의 차이를 떠올려 보세요.">
+    <p class="q">확인 퀴즈 — 원문 문장을 골라 쓰는 요약의 가장 큰 장점은?</p>
+    <div class="opts"><button data-k="a">문장이 항상 짧다</button><button data-k="b">원문에 없는 말이 생기지 않는다</button><button data-k="c">사진이 더 예뻐진다</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>대결 — 사진 주제, 제목만 봐도 될까?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="초파리 연구원" width="120" height="120"><div><b>초파리 연구원</b><br><span class="small">제목 단어만 본다</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="주판봇" width="120" height="120"><div><b>주판봇</b><br><span class="small">제목 + 본문 전체를 본다</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">제목이 곧 기사야. 짧고 정확하지. 기준선부터 이기고 와.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">본문까지 다 보면 근거가 몇 배야. 많이 볼수록 남는 장사지.</div>
+    <p class="small muted">시험 기사 12건(교육용 가상 기사)에 사람이 정답 주제를 미리 달아 두었습니다. 위 서비스와 같은 계산으로 1등 테마가 정답과 맞는지 셉니다.</p>
+    <button id="d-run">결과 보기</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>정리</h2>
+  <div class="box">
+    <ol>
+      <li>기사를 단어로 쪼개 세고(1단계), 주제 사전과 방향을 비교해 라벨을 붙입니다(2단계).</li>
+      <li>사진에도 라벨을 달아 두고, 라벨이 같은 사진을 점수순으로 세 장 추천합니다(3단계).</li>
+      <li>주제 단어가 많은 원문 문장 세 개와 추천 사진으로 카드뉴스를 만듭니다(4단계).</li>
+    </ol>
+    <p><b>이 숫자는 업무에서 이런 뜻</b> — '맞음 정도 100%'는 "후보 가운데 가장 잘 맞는다"는 뜻이지 "틀림없다"는 뜻이 아닙니다. 마지막 선택은 기자가 합니다.</p>
+  </div>
+  <div class="box soft">
+    <h3>사업 이후 — 다음 단계로</h3>
+    <p>이 시제품은 카드뉴스 자동 제작과 유해 이미지 필터링 두 갈래로 이어졌고, 다음 해 <b>비대면 스타트업 육성사업</b>(무인 뉴스 콘텐츠 제작) 과제로 선정되어 메신저에서 실시간으로 돌아가는 서비스로 완성됐습니다.</p>
+    <p><a class="btn" href="../02_untact_news_bot/">02편 · 무인 뉴스 봇과 유해 이미지 차단 보기</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>아웃트로</h2>
+  <div class="say" data-who="doc" data-face="doc_judge" id="o-doc">사진 추천은 '고르는 일'을 빼앗는 기술이 아니라 '고를 후보를 좁히는' 기술이다. 근거 단어를 같이 보여 주는 것이 핵심이다.</div>
+  <div class="say" data-who="robo" data-face="robo_happy" id="o-robo">본문 전체에 건 판단, 이번엔 수익 났지. 그래도 은행나무는… 본전도 못 찾았다.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee" id="o-fly">제목만으론 부족했어. 인정. 대신 근거 단어 확인은 내가 맡을게.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">다음 편에서는 이 서비스가 메신저 봇이 되어 사진을 스스로 검사해요. 버튼 하나로 따라와 주세요.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">여기까지 오신 분, 수고 많으셨어요! 차 한잔하고 02편으로 가요.</div>
+</section>
+
+<section id="kg">
+  <h2>지식 색인</h2>
+  <table>
+    <tr><th>개념</th><th>이 페이지에서</th><th>이어지는 개념</th></tr>
+    <tr><td>단어 빈도·TF-IDF</td><td>1단계 단어 칩</td><td>단어 임베딩, 키워드 추출</td></tr>
+    <tr><td>코사인 유사도</td><td>2단계 테마 점수</td><td>벡터 검색, 추천 시스템</td></tr>
+    <tr><td>라벨링 기반 추천</td><td>3단계 사진 창고</td><td>이미지 분류, 멀티모달 검색</td></tr>
+    <tr><td>추출 요약</td><td>4단계 카드뉴스</td><td>생성 요약, 환각 점검</td></tr>
+    <tr><td>사람 검토(휴먼 인 더 루프)</td><td>AI 판단 코너</td><td>유해 이미지 필터링(02편)</td></tr>
+  </table>
+  <div class="hashtags"><span>#스마트미디어상용화</span><span>#KCA</span><span>#PhotoBoT</span><span>#이미지추천</span><span>#텍스트마이닝</span><span>#카드뉴스자동제작</span><span>#로봇저널리즘</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>꾸러미</h2>
+  <div class="say" data-who="asst" data-face="asst_report">이 페이지의 개념과 사업 정보를 JSON-LD 한 파일로 묶었어요. 다른 연구실 페이지와 연결할 때 씁니다.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Photo+BoT — 기사 맥락 기반 이미지 추천 (재구현)",
+  "author": {"@type": "Person", "name": "안상선", "affiliation": "(주)M-Robo"},
+  "funding": {"@type": "Grant", "name": "2020 스마트미디어 상용화 지원사업", "funder": "한국방송통신전파진흥원"},
+  "stage": "아이디어 구현 · 시제품",
+  "about": ["TF-IDF", "코사인 유사도", "라벨링 기반 이미지 추천", "추출 요약", "카드뉴스 자동 제작"],
+  "isPartOf": "M-Robo 레거시 02 · kca2020",
+  "next": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_01_photobot.jsonld">꾸러미 내려받기</button>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>글 · 안상선 (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (주)M-Robo 대표</p>
+  <p class="privacy">원래 사업 문서에 있던 연락처, 구성원 이름, 매출·투자·재무, 지원금 집행 내역, 출원 번호 같은 정보는 이 페이지에 싣지 않았습니다. 견본 기사와 사진 창고 그림은 교육용으로 새로 만든 것이며 실제 기사·인물과 관계없습니다.</p>
+  <p class="small"><a href="../">kca2020 목차</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub 저장소</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="photobot.js"></script>
+<script src="duelset.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var P=window.PhotoBot,btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    var f=0,r=0,rows=[];
+    DUELSET.forEach(function(d,i){
+      var a=P.themeScores(d.t,d.t),b=P.themeScores(d.t+' '+d.b,d.t,{titleBoost:true});
+      var fa=a[0].score>0?a[0].id:'',ra=b[0].id;f+=fa===d.gold?1:0;r+=ra===d.gold?1:0;
+      rows.push('<tr><td>'+(i+1)+'</td><td>'+d.t+'</td><td>'+P.TH[d.gold].name+'</td><td>'+(fa?P.TH[fa].name:'판단 못 함')+(fa===d.gold?' ✔':' ✘')+'</td><td>'+P.TH[ra].name+(ra===d.gold?' ✔':' ✘')+'</td></tr>');
+    });
+    document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+    var win=r>f?'robo':f>r?'fly':'tie';
+    var verdict=win==='robo'?'제목만으로는 '+(12-f)+'건을 놓쳤다. 본문 전체를 본 주판봇 승.':win==='fly'?'짧은 제목이 더 정확했다. 초파리 승.':'같은 점수다. 무승부.';
+    document.getElementById('d-out').innerHTML=
+      '<div class="say" data-who="asst" data-face="asst_report">정답 수는 초파리 쪽 '+f+'건, 주판봇 쪽 '+r+'건이에요. 표는 아래 그대로예요.</div>'+
+      '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>제목</th><th>정답</th><th>제목만</th><th>제목+본문</th></tr>'+rows.join('')+'</table></div>'+
+      '<div class="say" data-who="doc" data-face="doc_judge">'+verdict+'</div>'+
+      '<p class="small muted">눈여겨볼 곳: 1번 「"이번 주가 고비"」는 제목의 \'주가\'가 증시로 잡혔습니다. 제목은 짧아서 낱말 하나가 판단을 뒤집습니다. 숫자는 이 12건에서만 나온 교육용 결과예요.</p>';
+    LabBuild(document.getElementById('d-out'));
+    btn.disabled=true;btn.textContent='판정 완료';
+  });
+});
+</script>
+</body>
+</html>

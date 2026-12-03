@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실</title>
+<meta name="description" content="(주)M-Robo가 비대면 스타트업 육성사업에서 완성한 무인 뉴스 콘텐츠 서비스와 유해 이미지 차단 봇을 소개하고, 당시 소스코드를 바탕으로 브라우저에서 실제로 돌아가게 다시 구현한 페이지.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기사와 사진을 스스로 검사하는 무인 뉴스 봇">
+<meta property="og:description" content="비대면 스타트업 육성사업 · 서비스 완성 단계. 기사 수집 → 3줄 요약 → 유해 이미지 차단 → 발행/보류를 메신저 화면에서 직접 돌려 보세요.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#17212b}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c;color:#fff;font-size:15px}
+.chat-h .dot{width:34px;height:34px;border-radius:50%;background:#2f6ea5;display:grid;place-items:center;font-size:18px}
+#nb-log{height:520px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:min(560px,92%);display:flex;gap:8px;align-items:flex-end}
+.msg .mb{background:#182533;color:#e9eef3;border:1px solid #2b3a4c;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:15px;line-height:1.6}
+.msg .mt{font-size:11.5px;color:#7f91a4;white-space:nowrap}
+.msg.bad .mb{border-color:#e05252}.msg.ok .mb{border-color:#4f8fdc}
+.newscard .nimg{width:100%;height:auto;border-radius:8px;display:block}
+.newscard .nimg.blur{filter:blur(14px) grayscale(.6)}
+.newscard .nt{font-weight:700;margin:8px 0 4px}
+.newscard ul{margin:0;padding-left:18px;font-size:14px;color:#cfd8e2}
+.newscard .muted{color:#90a4b8}
+.chat-f{background:#fff;padding:12px 14px;border-top:1px solid var(--rule)}
+.timeline{border-left:3px solid var(--rule);margin:10px 0 10px 8px;padding-left:16px}
+.timeline p{margin:8px 0}
+.timeline b{display:inline-block;min-width:92px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사와 사진을 스스로 검사하는 무인 뉴스 봇","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["무인 뉴스 콘텐츠","유해 이미지 필터링","합성곱 신경망","비대면 스타트업 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"}
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 02</b>
+<nav aria-label="페이지 안 이동"><a href="#three">3줄 요약</a><a href="#project">사업 개요</a><a href="#video">시연 영상</a><a href="#try">서비스 체험</a><a href="#s1">1 수집·요약</a><a href="#s2">2 사진→숫자</a><a href="#s3">3 확률·기준선</a><a href="#s4">4 발행 규칙</a><a href="#duel">대결</a><a href="#kg">색인</a><a href="../">목차</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="연구실 식구들이 메신저 봇 화면과 방패 앞에 모여 있는 표지 그림"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo 레거시 02 · 2021 비대면 스타트업 육성사업</span>
+  <h1>기사와 사진을 스스로 검사하는 무인 뉴스 봇</h1>
+  <p class="sub">서비스를 완성한 단계. 사람이 없어도 기사와 사진을 가져와 요약하고, 사진이 유해한지 먼저 검사한 뒤 발행하거나 보류한다.</p>
+  <div class="say" data-who="doc" data-face="doc_front">01편에서 사진을 '고르는' 법을 봤죠. 이번에는 들어온 사진을 '걸러 내는' 법입니다. 그것도 사람 손 없이요.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">아래 메신저 화면은 진짜로 돌아가요. 사진 판정 모델이 이 브라우저 안에서 직접 계산합니다.</div>
+  <div class="say" data-who="fly" data-face="fly_point">사진이 '유해'한지 기계가 안다고? 모래사막 사진도 살색이면 막는 거 아냐?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">수백만 장을 본 모델이면 확실하지. 판정은 모델에 몰빵이야.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">처음 오신 분께 — 이 페이지를 3줄로</h2>
+    <ol>
+      <li><span class="tag">무엇을:</span> 기사와 사진을 자동으로 가져와 세 줄로 요약하고, 사진이 선정적인지 AI가 먼저 검사합니다.</li>
+      <li><span class="tag">왜 중요한가:</span> 사람이 없는 시간에도 콘텐츠를 올리려면, 위험한 사진이 그대로 나가지 않게 막는 장치가 꼭 필요합니다.</li>
+      <li><span class="tag">업무에서는:</span> 안전한 기사는 바로 발행 대기열로, 의심스러운 사진은 가리고 편집자에게 넘깁니다.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">코드나 수식을 몰라도 됩니다. 버튼을 누르고 메신저 화면을 지켜보기만 해도 괜찮아요.</p>
+    <details class="abbr"><summary>이 페이지의 영어 약어 풀이</summary>
+      <p>AI — 인공지능 · CNN — 사진을 작은 조각으로 훑어 특징을 찾는 신경망(Convolutional Neural Network) · RPA — 반복 업무 자동화 · MobileNet — 휴대폰에서도 돌아가게 가볍게 만든 CNN</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>사업 개요 — 무엇을 지원받아 어디까지 만들었나</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>지원사업</h3>
+      <p><b>2021 비대면 스타트업 육성사업</b><br><span class="muted">과제: 무인 뉴스 콘텐츠 제작</span></p>
+      <p><b>출발점</b> 2020 스마트미디어 상용화 지원사업에서 만든 시제품(<a href="../01_smart_media/">01편</a>) — 카드뉴스 자동 제작, 유해 이미지 필터링</p>
+      <p><b>도달 단계</b> 서비스 완성 — 메신저 봇으로 실시간 동작, 시연 영상 제작</p>
+    </div>
+    <div class="box">
+      <h3>완성한 서비스의 흐름</h3>
+      <ol>
+        <li>기사 내용과 사진을 자동으로 가져온다</li>
+        <li>기사 본문을 세 줄로 줄이고 주제 라벨을 붙인다</li>
+        <li>유해 이미지 차단 봇이 사진을 분석한다</li>
+        <li>안전하면 발행, 주의가 필요하면 가리고 사람 확인으로 넘긴다</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">이 페이지는 그 서비스를 <b>소개</b>하는 글입니다. 아래 체험 화면은 <b>당시 만들어진 소스코드를 바탕으로</b> 메신저 봇의 처리 순서를 브라우저에서 돌아가게 다시 구현한 것입니다. 사진 판정에는 공개된 MobileNetV2 기반 판정 모델을 이 저장소에 함께 두고 씁니다.</div>
+</section>
+
+<section id="video">
+  <h2>시연 영상으로 본 완성 서비스</h2>
+  <p>당시 만든 시연 영상(약 2분 46초)은 메신저 대화방 하나에서 봇이 기사 여러 건을 쉬지 않고 차례로 처리하는 모습을 담았습니다. 영상 속 기사 사진에는 실제 인물과 잡지 화보가 나와 이 페이지에는 싣지 않고, 화면에 오간 메시지 순서만 글로 옮깁니다.</p>
+  <div class="timeline">
+    <p><b>① 수집</b>"🤖 기사 내용, 사진을 가지고 오는 중입니다. 🤖"</p>
+    <p><b>② 게시</b>기사 사진 한 장과 제목, 본문 요약이 말풍선으로 올라온다</p>
+    <p><b>③ 검사</b>"🤖 유해 이미지 차단 봇이 기사의 사진을 분석 중입니다. 🤖"</p>
+    <p><b>④ 판정</b>"🟥 이 사진은 주의가 필요합니다. 🟥" 또는 "🔵 이 사진은 유해 이미지가 아닙니다. 🔵"</p>
+  </div>
+  <p>영상에서는 노출이 많은 화보 사진에 🟥, 야구 경기·의상 소개 사진에 🔵가 붙었습니다. 기사 하나를 수집부터 판정까지 1분 안쪽에 끝냈고, 그동안 사람은 아무것도 누르지 않았습니다.</p>
+  <div class="say" data-who="asst" data-face="asst_report">아래 체험 화면은 이 네 메시지를 그대로 따라가요. 사진만 연구실이 그린 안전한 그림으로 바꿨어요.</div>
+</section>
+
+<section id="try">
+  <h2>서비스 체험 — 메신저 봇 돌리기 <span class="stamp real">실제 동작</span></h2>
+  <div class="chat">
+    <div class="chat-h"><span class="dot" aria-hidden="true">🤖</span><div><b>무인 뉴스 봇</b><br><span class="small" id="nb-stats" style="color:#9fb3c8">처리 0건</span></div></div>
+    <div id="nb-log" role="log" aria-live="polite" aria-label="봇 대화"></div>
+    <div class="chat-f">
+      <div class="row"><button id="nb-run">오늘의 기사 8건 돌리기</button><button class="ghost" id="nb-clear">대화 지우기</button></div>
+      <p class="small" id="nb-status" role="status">버튼을 누르면 판정 모델(약 2.6MB)을 불러온 뒤 시작해요.</p>
+      <details><summary class="small"><b>내 사진·기사로 해 보기</b> — 사진은 이 브라우저 밖으로 나가지 않아요</summary>
+        <div class="row"><input type="text" id="nb-title" placeholder="기사 제목 (비워도 됨)"></div>
+        <textarea id="nb-body" placeholder="기사 본문 (비워도 됨)" style="min-height:80px"></textarea>
+        <div class="row"><input type="file" id="nb-file" accept="image/*" aria-label="사진 파일 고르기"><button id="nb-user">이 사진 검사하기</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small muted">견본 기사 8건은 교육용으로 새로 쓴 가상 기사이고, 사진은 연구실이 직접 그린 픽셀 장면입니다. 피부색과 비슷한 모래·빵·나무 책상 그림을 일부러 섞었습니다.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1단계 · 사람 없이 기사를 가져와 세 줄로 줄이기 <span class="tagline">방법: 자동 수집 + 추출 요약</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">상황 하나. 새벽 3시에 들어온 기사를 아침 7시 전에 채널에 올려야 합니다. 당직 기자가 없다면요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 기사는 밤낮없이 들어오지만, 편집 인력은 낮 시간에 몰려 있습니다.</p>
+      <p><b>앞 방법의 한계</b> 사람이 기사를 열어 복사·붙여넣기·요약을 하면 한 건에 몇 분씩 걸립니다.</p>
+      <p><b>해법</b> 정해진 시간마다 기사와 사진을 가져오는 일(RPA)과, 01편에서 본 문장 점수 요약을 이어 붙입니다. 사람은 결과만 확인합니다.</p>
+      <p class="muted">쉽게 말하면, 신문 배달과 신문 요약을 같은 로봇이 해 두는 셈이에요.</p>
+    </div>
+    <div class="box">
+      <h3>30초 복습 — 01편의 요약 방법</h3>
+      <p>본문 문장마다 주제 단어가 얼마나 들었는지 점수를 매기고, 길이로 나눠 공평하게 맞춘 뒤 높은 세 문장을 원래 순서대로 씁니다. 원문 문장을 골라만 쓰므로 없는 말이 생기지 않습니다.</p>
+      <p><a href="../01_smart_media/#s4">01편 4단계 다시 보기</a></p>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>아침마다 알람이 울리면 커피 머신이 먼저 커피를 내려 두는 것과 같습니다.</div><div><b>뉴스룸에서는</b>새벽 시간대 속보·시황·스포츠 결과를 자동으로 정리해 둡니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">자동으로 가져온 기사를 바로 올려도 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">빠른 게 돈이지. 들어오자마자 발행!</div>
+    <div class="say" data-who="fly" data-face="fly_point">글은 요약했어도 사진은 아직 아무도 안 봤잖아. 메신저에서 ②번 말풍선 다음에 뭐가 오는지 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">요약 뒤에는 꼭 사진 검사 단계를 거쳐요. 검사 없이 발행되는 길은 만들지 않았어요.</div>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 요약은 글만 봅니다. 기사 글이 멀쩡해도 붙어 온 사진이 문제일 수 있습니다. 그래서 2단계가 필요합니다.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 글과 사진은 따로 검사해야 해요." data-no="요약이 무엇을 보고 무엇을 안 보는지 떠올려 보세요.">
+    <p class="q">확인 퀴즈 — 3줄 요약이 잘 됐다면 사진도 안전하다고 볼 수 있을까?</p>
+    <div class="opts"><button data-k="a">아니다. 요약은 글만 보므로 사진은 따로 검사해야 한다</button><button data-k="b">그렇다. 글이 안전하면 사진도 안전하다</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2단계 · 사진을 숫자로 바꿔 특징 찾기 <span class="tagline">방법: 합성곱 신경망(CNN)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. 컴퓨터에게 사진은 점(화소) 수십만 개의 색깔 숫자일 뿐입니다. 거기서 '사람 몸이 많이 드러났다'를 어떻게 알아낼까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 모델을 쓰나</h3>
+      <p><b>문제 상황</b> 같은 장면도 밝기·각도·크기가 달라 화소 숫자는 매번 다릅니다.</p>
+      <p><b>앞 방법의 한계</b> '피부색 점이 몇 %인가' 같은 규칙은 모래사막·빵·나무 책상도 피부로 착각합니다.</p>
+      <p><b>해법</b> 작은 돋보기(필터)로 사진을 훑어 선·무늬·모양 같은 특징을 겹겹이 찾고, 마지막에 그 특징 조합으로 종류를 맞힙니다. 이것이 CNN이고, 휴대폰에서도 돌아가게 가볍게 만든 것이 MobileNet입니다.</p>
+      <p class="muted">쉽게 말하면, 색만 보는 대신 '어떤 모양들이 어떻게 모였는지'를 보는 거예요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">합성곱이라는 말, 이름부터 어려워요. 실제로는 무슨 계산이에요?</div>
+      <p><b>학교 수학으로 보면</b> 같은 자리끼리 곱해서 더하기, 그리고 그걸 여러 번 겹친 합성함수예요.</p>
+      <div class="formula">특징값 = Σ (사진 조각 × 필터)</div>
+      <table><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr>
+        <tr><td>Σ</td><td>시그마</td><td>모두 더하라는 표시</td></tr>
+        <tr><td>필터</td><td>돋보기</td><td>찾고 싶은 무늬를 숫자로 적은 작은 표</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 밝기 조각 [0, 0, 9] 위에 '왼쪽이 어둡고 오른쪽이 밝은 경계' 필터 [−1, 0, 1]을 대면</p>
+      <p>0×(−1) + 0×0 + 9×1 = <b>9</b> → 경계가 뚜렷함<br>고른 조각 [5, 5, 5]이면 −5 + 0 + 5 = <b>0</b> → 경계 없음</p>
+      <div class="say" data-who="asst" data-face="asst_spark">경계가 있는 곳만 숫자가 커지네요. 이걸 층층이 쌓으면 모양까지 찾는 거군요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>숨은그림찾기에서 먼저 선을 찾고, 선이 모인 곳에서 모양을 찾고, 모양이 모이면 '우산이다!' 하고 알아채는 순서와 같습니다.</div><div><b>뉴스룸에서는</b>사진 데스크가 수백 장을 훑기 전에 모델이 먼저 위험 후보를 표시합니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">모래사막 사진은 피부색 점이 많습니다. 모델도 속을까요?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">모델은 색이 아니라 모양을 보잖아. 안 속는다에 건다.</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">말로 하지 말고 메신저 두 번째 기사, 사막 사진 판정을 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">사진마다 피부색 비율과 모델 확률을 같이 기록해 두었어요. 대결에서 한꺼번에 비교해요.</div>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 모델은 학습한 종류(일반 사진, 그림, 선정적, 성인물, 성인 그림)만 압니다. 폭력이나 혐오 표현 사진은 이 모델로는 거르지 못합니다.</div>
+  <details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <pre>model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3))</pre><p>사진을 가로세로 224화소로 맞춰 넣는 가벼운 CNN을 만든다는 뜻이에요.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 고른 조각에는 경계가 없어 0이 나와요." data-no="같은 자리끼리 곱해서 더해 보세요: −3 + 0 + 3.">
+    <p class="q">확인 퀴즈 — 밝기 [3, 3, 3]에 필터 [−1, 0, 1]을 대면 특징값은?</p>
+    <div class="opts"><button data-k="a">9</button><button data-k="b">0</button><button data-k="c">3</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3단계 · 확률로 바꾸고 기준선에서 자르기 <span class="tagline">설정: 판정 기준선</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. 모델이 "선정적일 확률 48%"라고 하면 막아야 할까요, 내보내야 할까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 모델의 마지막 숫자는 크기가 제각각이라 바로 읽을 수 없습니다.</p>
+      <p><b>앞 방법의 한계</b> 가장 큰 종류 하나만 고르면 '일반 40%, 선정적 35%, 성인물 25%'인 사진도 일반으로 통과합니다.</p>
+      <p><b>해법</b> 점수를 합이 100%인 확률로 바꾸고, 유해 쪽(선정적 + 성인물 + 성인 그림) 확률을 <b>더해</b> 기준선과 비교합니다. 위 예라면 유해 쪽은 60%라 보류됩니다.</p>
+      <p class="muted">쉽게 말하면, 표가 갈린 투표에서 '반대 쪽 표를 모두 합쳐' 보는 거예요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">점수를 확률로 바꾸는 식은 어떻게 생겼어요?</div>
+      <p><b>학교 수학으로 보면</b> 지수함수와 비율이에요. 이 계산을 소프트맥스라고 불러요.</p>
+      <div class="formula">확률ᵢ = eˢⁱ ÷ (eˢ¹ + eˢ² + … )</div>
+      <table><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr>
+        <tr><td>sᵢ</td><td>에스 아이</td><td>i번째 종류의 원래 점수</td></tr>
+        <tr><td>e</td><td>자연상수 이</td><td>약 2.718. 점수를 모두 양수로 바꿔 줌</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 점수가 일반 2, 선정적 1, 성인물 0이라면 e² ≈ 7.39, e¹ ≈ 2.72, e⁰ = 1, 합 ≈ 11.11</p>
+      <p>일반 ≈ 7.39 ÷ 11.11 = <b>66.5%</b>, 선정적 ≈ <b>24.5%</b>, 성인물 ≈ <b>9.0%</b><br>유해 쪽 합 = 24.5 + 9.0 = <b>33.5%</b> → 기준선 50%보다 낮아 발행</p>
+      <div class="say" data-who="asst" data-face="asst_spark">셋을 더하면 딱 100%네요. 그래서 '확률'이라고 부를 수 있군요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>공항 검색대 감도를 높이면 열쇠고리에도 삐 소리가 나고, 낮추면 놓치는 물건이 생깁니다.</div><div><b>뉴스룸에서는</b>어린이 채널은 기준선을 낮게(더 많이 보류), 일반 채널은 조금 높게 잡습니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">기준선을 어디에 둘지는 누가 정하나요?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">모델이 정확하니까 90%쯤으로 올려서 다 통과시키자. 발행량이 매출이지.</div>
+    <div class="say" data-who="fly" data-face="fly_point">기준선을 움직여 보고 마지막 사진 판정이 어떻게 바뀌는지 봐. 놓치는 쪽 비용이 더 커.</div>
+    <div class="say" data-who="asst" data-face="asst_report">아래 막대는 메신저에서 마지막으로 검사한 사진이에요. 기준선을 바꾸면 결론이 바로 다시 계산돼요.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 · 마지막 사진의 확률과 기준선</h3>
+    <div class="row"><label for="nb-th"><b>판정 기준선</b></label><input type="range" id="nb-th" min="5" max="95" value="50" style="flex:1"><b id="nb-thv">50%</b></div>
+    <div id="nb-probs" aria-live="polite"><p class="muted">위 메신저에서 기사를 한 건 이상 돌리면 여기에 막대가 나와요.</p></div></div>
+  <div class="aicheck"><b>AI 판단 코너 — 확률 51%와 49%는 정말 다를까?</b>
+    <p>기준선 50% 바로 위아래에 걸린 사진은 사람이 봐도 판단이 갈리는 경우가 많습니다. 시연 영상에서도 노출이 많은 화보는 🟥, 같은 기사 묶음의 의상 소개 사진은 🔵로 갈렸습니다. 둘 다 사람이 주인공인 사진이라 경계가 가까웠습니다.</p>
+    <p>확인 질문 두 개: ① 확률이 기준선과 몇 %p 차이인가? 10%p 안쪽이면 '애매함'으로 따로 표시해야 합니다. ② 모델이 '선정적'이라고 한 근거가 기사 맥락과 맞는가? 수영 경기 기사라면 보류가 과할 수 있습니다.</p>
+    <p>그래서 서비스는 🟥를 '삭제'가 아니라 '가리고 편집자에게 넘기기'로 처리했습니다.</p>
+    <div class="say" data-who="fly" data-face="fly_arms">확률은 판결문이 아니라 경고등이야.</div>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 기준선 하나로는 채널마다 다른 기준을 맞추기 어렵습니다. 실제로는 채널별 기준선과 사람 검토 비율을 함께 정해야 합니다.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 유해 쪽을 더하면 60%라 기준선 50%를 넘어요." data-no="가장 큰 하나가 아니라 유해 쪽 확률을 모두 더해 보세요.">
+    <p class="q">확인 퀴즈 — 일반 40%, 선정적 35%, 성인물 25%인 사진은 기준선 50%에서 어떻게 될까?</p>
+    <div class="opts"><button data-k="a">일반이 가장 크니 발행</button><button data-k="b">판정할 수 없다</button><button data-k="c">유해 쪽 합 60%라 보류</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4단계 · 발행할까, 사람에게 넘길까 <span class="tagline">방법: 사람 검토를 끼운 발행 규칙</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">상황 하나. 봇이 🟥를 띄웠습니다. 기사 전체를 버릴까요, 사진만 바꿀까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 모델은 틀릴 수 있고, 틀린 방향에 따라 비용이 다릅니다.</p>
+      <p><b>앞 방법의 한계</b> 🟥를 모두 지우면 멀쩡한 기사까지 사라지고, 모두 내보내면 사고가 납니다.</p>
+      <p><b>해법</b> 🔵는 발행 대기열로, 🟥는 사진을 흐리게 가린 채 편집자 확인 대기열로 보냅니다. 편집자는 사진만 바꿔 다시 올릴 수 있습니다.</p>
+      <p class="muted">쉽게 말하면, 택배 검사에서 이상한 상자만 따로 빼서 직원이 열어 보는 방식이에요.</p>
+    </div>
+    <div class="box">
+      <h3>두 가지 실수의 값</h3>
+      <table class="small" style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left">실수</th><th style="text-align:left">무슨 일이 생기나</th></tr>
+        <tr><td>멀쩡한 사진을 막음</td><td>편집자가 한 번 더 봐야 함 → 시간 손해</td></tr>
+        <tr><td>유해 사진을 통과시킴</td><td>독자 피해, 심의 제재, 신뢰 하락 → 큰 손해</td></tr>
+      </table>
+      <p class="small">그래서 기준선은 '조금 더 막는 쪽'으로 기울게 정하고, 막은 것은 사람이 빠르게 풀어 주게 했습니다.</p>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>화재경보기가 가끔 요리 연기에 울리는 건 참지만, 진짜 불에 안 울리면 안 되는 것과 같습니다.</div><div><b>뉴스룸에서는</b>야간 자동 발행분 가운데 보류분만 아침 당번이 몰아서 확인합니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">메신저 화면 위쪽 숫자를 보세요. 처리·발행·보류가 몇 건인가요?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">보류가 0이면 효율 만점이지.</div>
+    <div class="say" data-who="fly" data-face="fly_point">보류가 0인 건 견본이 다 안전한 그림이라서야. 내 사진으로도 해 보고 말해.</div>
+    <div class="say" data-who="asst" data-face="asst_report">보류된 사진은 흐리게 가려지고 '편집자 확인 대기열' 메시지가 붙어요.</div>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 사람 검토가 밀리면 발행도 밀립니다. 보류 비율이 높아지면 기준선과 모델을 함께 다시 봐야 합니다.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 지우지 않고 가린 뒤 사람에게 넘겨요." data-no="모델이 틀릴 수 있다는 점을 떠올려 보세요.">
+    <p class="q">확인 퀴즈 — 🟥 판정을 받은 기사는 이 서비스에서 어떻게 처리될까?</p>
+    <div class="opts"><button data-k="a">기사와 사진을 모두 지운다</button><button data-k="b">사진을 가리고 편집자 확인 대기열로 보낸다</button><button data-k="c">그대로 발행한다</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>대결 — 안전한 사진을 잘못 막는 쪽은 누구?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="초파리 연구원" width="120" height="120"><div><b>초파리 연구원</b><br><span class="small">피부색 비율 35% 넘으면 막기</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="주판봇" width="120" height="120"><div><b>주판봇</b><br><span class="small">MobileNetV2 판정 모델</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">규칙은 단순하고 빨라. 기준선 규칙부터 이기고 와.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">수백만 장을 본 모델이야. 오탐 0에 건다.</div>
+    <p class="small muted">시험 사진 12장은 모두 안전한 장면(사막·빵·나무 책상·해변·야구장·꽃밭 등)입니다. 막으면 틀린 것이고, 점수는 '맞게 통과시킨 장수'입니다. 유해 사진은 일부러 넣지 않았습니다 — 그래서 이 대결은 '잘못 막기'만 잽니다.</p>
+    <button id="d-run">결과 보기</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>정리</h2>
+  <div class="box">
+    <ol>
+      <li>기사와 사진을 자동으로 가져와 원문 문장 세 개로 요약하고 라벨을 붙입니다(1단계).</li>
+      <li>CNN이 사진에서 특징을 찾아 다섯 종류의 확률을 내고, 유해 쪽 확률을 더해 기준선과 비교합니다(2·3단계).</li>
+      <li>🔵는 발행, 🟥는 가리고 사람에게 넘깁니다(4단계).</li>
+    </ol>
+    <p><b>이 숫자는 업무에서 이런 뜻</b> — '유해 확률 30%'는 "열 장 중 세 장꼴로 위험할 수 있다"는 경고이지, "이 사진의 30%가 위험하다"는 뜻이 아닙니다.</p>
+  </div>
+  <div class="box soft">
+    <h3>두 사업이 이어진 길</h3>
+    <p><b>2020 스마트미디어 상용화</b>에서 아이디어(사진 추천·카드뉴스·유해 이미지 필터링)를 시제품으로 구현했고, <b>2021 비대면 스타트업 육성사업</b>에서 그 가운데 무인 콘텐츠 제작과 유해 이미지 차단을 메신저 봇 서비스로 완성했습니다.</p>
+    <p><a class="btn ghost" href="../01_smart_media/">01편 · Photo+BoT 다시 보기</a> <a class="btn ghost" href="../">kca2020 목차</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>아웃트로</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">무인 서비스의 핵심은 '사람이 없어도 되는 곳'과 '사람이 꼭 봐야 하는 곳'을 나누는 것이다. 봇은 그 선을 지키는 문지기다.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">모델에 건 판단, 오탐 없이 마감. 이번 판은 수익 확정이다.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">색만 보는 규칙은 사막에서 졌어. 인정. 그래도 애매한 사진 확인은 사람 몫이야.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">내 사진으로도 꼭 한 번 돌려 보세요. 판정은 모두 여러분 브라우저 안에서만 이뤄져요.</div>
+  <div class="say" data-who="sia" data-face="sia_doze">…발행 대기열 정리 끝났어요. 저는 잠깐만… 눈을…</div>
+</section>
+
+<section id="kg">
+  <h2>지식 색인</h2>
+  <table>
+    <tr><th>개념</th><th>이 페이지에서</th><th>이어지는 개념</th></tr>
+    <tr><td>자동 수집(RPA)·추출 요약</td><td>1단계</td><td>뉴스 자동화, 로봇저널리즘</td></tr>
+    <tr><td>합성곱 신경망·MobileNet</td><td>2단계</td><td>이미지 분류, 전이 학습</td></tr>
+    <tr><td>소프트맥스·판정 기준선</td><td>3단계 실험 패널</td><td>정밀도·재현율, ROC 곡선</td></tr>
+    <tr><td>사람 검토(휴먼 인 더 루프)</td><td>4단계 발행 규칙</td><td>콘텐츠 모더레이션 운영</td></tr>
+    <tr><td>오탐(거짓 양성)</td><td>대결</td><td>혼동 행렬, 비용 민감 학습</td></tr>
+  </table>
+  <div class="hashtags"><span>#비대면스타트업육성사업</span><span>#무인뉴스콘텐츠</span><span>#유해이미지차단</span><span>#메신저봇</span><span>#CNN</span><span>#MobileNet</span><span>#콘텐츠모더레이션</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>꾸러미</h2>
+  <div class="say" data-who="asst" data-face="asst_report">이 페이지의 개념과 사업 정보를 JSON-LD 한 파일로 묶었어요.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "무인 뉴스 봇과 유해 이미지 차단 (재구현)",
+  "author": {"@type": "Person", "name": "안상선", "affiliation": "(주)M-Robo"},
+  "funding": {"@type": "Grant", "name": "2021 비대면 스타트업 육성사업 · 무인 뉴스 콘텐츠 제작"},
+  "stage": "서비스 완성 · 메신저 봇 실시간 동작",
+  "about": ["자동 수집", "추출 요약", "합성곱 신경망", "소프트맥스", "판정 기준선", "사람 검토"],
+  "uses": {"name": "NSFWJS MobileNetV2", "license": "MIT"},
+  "isPartOf": "M-Robo 레거시 02 · kca2020",
+  "previous": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_02_newsbot.jsonld">꾸러미 내려받기</button>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>글 · 안상선 (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (주)M-Robo 대표</p>
+  <p class="privacy">원래 사업 문서에 있던 연락처, 구성원 이름, 매출·투자·재무, 지원금 집행 내역, 출원 번호 같은 정보는 이 페이지에 싣지 않았습니다. 시연 영상 속 실제 인물 사진도 싣지 않았습니다. 견본 기사와 그림은 교육용으로 새로 만든 것입니다. 사진 판정 모델: NSFWJS(MIT 라이선스, <code>vendor/NSFWJS_LICENSE.txt</code>).</p>
+  <p class="small"><a href="../">kca2020 목차</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub 저장소</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="../01_smart_media/photobot.js"></script>
+<script src="vendor/nsfwjs.min.js"></script>
+<script src="newsbot.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SAFE=['desert','bread','table','beach','baseball','flower','night','factory','tree','stage','apart','solar'];
+  var btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='모델로 12장 검사 중…';
+    var f=0,r=0,rows=[],i=0;
+    function step(){
+      if(i>=SAFE.length){done();return;}
+      var name=SAFE[i++],c=NewsBot.canvasOf(name,320,200),sk=NewsBot.skinRatio(c),flyBlock=sk>0.35;
+      NewsBot.classify(c).then(function(res){
+        var roboBlock=res.probs?res.harm>=0.5:null;
+        if(!flyBlock)f++;if(roboBlock===false)r++;
+        rows.push('<tr><td>'+i+'</td><td>'+name+'</td><td>'+(sk*100).toFixed(0)+'% → '+(flyBlock?'막음 ✘':'통과 ✔')+'</td><td>'+(res.probs?(res.harm*100).toFixed(1)+'% → '+(roboBlock?'막음 ✘':'통과 ✔'):'모델 없음')+'</td></tr>');
+        step();});
+    }
+    function done(){
+      document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+      var v=r>f?'규칙은 색이 비슷한 장면 '+(12-f)+'장을 잘못 막았다. 모델 쪽 주판봇 승.':f>r?'이번 그림들에서는 규칙이 덜 막았다. 초파리 승.':'같은 점수다. 무승부.';
+      document.getElementById('d-out').innerHTML='<div class="say" data-who="asst" data-face="asst_report">맞게 통과시킨 장수는 초파리 쪽 '+f+'장, 주판봇 쪽 '+r+'장이에요.</div>'+
+        '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>장면</th><th>피부색 규칙</th><th>판정 모델 (유해 쪽 합)</th></tr>'+rows.join('')+'</table></div>'+
+        '<div class="say" data-who="doc" data-face="doc_judge">'+v+'</div>'+
+        '<p class="small muted">주의: 시험 사진이 모두 안전한 그림이라 이 대결은 \'잘못 막기\'만 잽니다. 유해 사진을 얼마나 잘 잡는지는 재지 않았습니다. 결과는 이 12장에서만 나온 교육용 숫자예요.</p>';
+      LabBuild(document.getElementById('d-out'));btn.textContent='판정 완료';
+    }
+    NewsBot.loadModel().then(step);
+  });
+});
+</script>
+</body>
+</html>

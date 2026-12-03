@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kca2020 — 방송·미디어 지원사업 두 편 | M-Robo 레거시 02 · AHNBOAT 연구실</title>
+<meta name="description" content="(주)M-Robo가 수행한 방송·미디어 지원사업 두 건 — 2020 스마트미디어 상용화 지원사업(Photo+BoT 이미지 추천)과 2021 비대면 스타트업 육성사업(무인 뉴스 봇·유해 이미지 차단) — 의 소개와 실제 동작 재구현.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="kca2020 — 방송·미디어 지원사업 두 편">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_00.webp">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.ep{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;border:2px solid var(--ink);border-radius:18px;padding:16px;margin:18px 0;background:#fff}
+.ep img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--rule)}
+.ep h3{margin:6px 0}
+@media (max-width:860px){.ep{grid-template-columns:1fr}}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.steps span{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--panel2)}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="wrap"><b>M-Robo 레거시 02 · kca2020</b>
+<nav aria-label="목차"><a href="01_smart_media/">01 Photo+BoT</a><a href="02_untact_news_bot/">02 무인 뉴스 봇</a><a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub</a></nav></div></header>
+<main class="wrap">
+<figure class="cover"><img src="assets/img/cover_00.webp" width="1600" height="900" alt="연구실 식구 여섯 명이 뉴스 화면 앞에 나란히 선 표지 그림"></figure>
+<section class="hero">
+  <span class="kicker">Portfolio › 공공 사업 › 수행 사업 › 방송 및 미디어 지원사업</span>
+  <h1>기사에 맞는 사진을 고르고, 위험한 사진은 걸러 내다</h1>
+  <p class="sub">(주)M-Robo가 방송·미디어 분야 지원사업 두 건으로 이어 만든 서비스를 소개합니다. 아이디어를 시제품으로 만든 해와, 그 시제품을 실제 서비스로 완성한 해의 기록입니다.</p>
+  <div class="say" data-who="doc" data-face="doc_front">두 편은 한 줄로 이어져 있어요. 01편에서 '좋은 사진 고르기'를 만들고, 02편에서 '나쁜 사진 거르기'까지 붙여 사람 없이 돌아가게 했습니다.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">두 편 모두 페이지 안의 서비스가 실제로 돌아가요. 당시 소스코드를 바탕으로 브라우저용으로 다시 구현했습니다.</div>
+</section>
+
+<section id="eps">
+  <h2>두 편</h2>
+  <article class="ep">
+    <a href="01_smart_media/"><img src="assets/img/cover_01.webp" width="1600" height="900" alt="01편 표지"></a>
+    <div>
+      <span class="kicker">01 · 2020 · 아이디어 구현</span>
+      <h3>기사에 맞는 사진을 AI가 고른다 — Photo+BoT</h3>
+      <p class="small"><b>2020 스마트미디어 상용화 지원사업</b> (한국방송통신전파진흥원)</p>
+      <p>기사 글을 단어로 쪼개 주제 라벨을 붙이고, 같은 라벨의 사진 세 장을 추천한 뒤 카드뉴스까지 자동으로 만듭니다.</p>
+      <div class="steps"><span>단어 세기</span><span>코사인 유사도</span><span>라벨 기반 추천</span><span>카드뉴스</span></div>
+      <a class="btn" href="01_smart_media/">01편 열기</a>
+    </div>
+  </article>
+  <article class="ep">
+    <a href="02_untact_news_bot/"><img src="assets/img/cover_02.webp" width="1600" height="900" alt="02편 표지"></a>
+    <div>
+      <span class="kicker">02 · 2021 · 서비스 완성</span>
+      <h3>기사와 사진을 스스로 검사하는 무인 뉴스 봇</h3>
+      <p class="small"><b>2021 비대면 스타트업 육성사업</b> (무인 뉴스 콘텐츠 제작)</p>
+      <p>기사와 사진을 자동으로 가져와 세 줄로 요약하고, 유해 이미지 차단 봇이 사진을 검사해 발행하거나 사람 확인으로 넘깁니다.</p>
+      <div class="steps"><span>자동 수집·요약</span><span>CNN</span><span>확률과 기준선</span><span>사람 검토</span></div>
+      <a class="btn" href="02_untact_news_bot/">02편 열기</a>
+    </div>
+  </article>
+  <div class="hashtags"><span>#방송및미디어지원사업</span><span>#스마트미디어상용화</span><span>#비대면스타트업육성사업</span><span>#이미지추천</span><span>#유해이미지차단</span><span>#카드뉴스</span><span>#무인뉴스콘텐츠</span></div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>글 · 안상선 (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (주)M-Robo 대표</p>
+  <p class="privacy">원래 사업 문서의 연락처, 구성원 이름, 매출·투자·재무, 지원금 집행 내역, 출원 번호는 싣지 않았습니다.</p>
+</div></footer>
+<script src="assets/lab.js"></script>
+</body>
+</html>
