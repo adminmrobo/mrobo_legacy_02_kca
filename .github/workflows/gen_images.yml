@@ -1,0 +1,51 @@
+name: 그림 생성 (OpenAI gpt-image)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "만들 그림 id (빈칸 = 아직 없는 것 전부, 예: cover_01 scene_01_ginkgo)"
+        required: false
+        default: ""
+      force:
+        description: "이미 만든 그림도 다시 요청"
+        type: boolean
+        default: false
+      model:
+        description: "이미지 모델"
+        required: false
+        default: "gpt-image-2"
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openai pillow
+      - name: 그림 생성
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          ARGS="--model ${{ inputs.model }}"
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python tools/image_gen/gen_images.py $ARGS
+      - name: 원본 보관 (아티팩트)
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-images
+          path: tools/image_gen/raw/
+          if-no-files-found: ignore
+      - name: 커밋
+        run: |
+          git config user.name adminmrobo
+          git config user.email sangsun.ahn@gmail.com
+          git add kca2020/assets/img cover_manifest.json tools/image_gen/gen_log.json
+          git diff --cached --quiet || git commit -m "kca2020 그림 생성: ${{ inputs.only || '미생성분 전부' }} (${{ inputs.model }})"
+          git push

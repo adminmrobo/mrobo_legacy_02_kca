@@ -133,3 +133,7 @@ footer{margin:80px 0 0;padding:26px 0 40px;border-top:1px solid var(--rule);colo
 .hashtags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .hashtags a,.hashtags span{font-size:13.5px;color:#3d4a5c;background:var(--panel2);border-radius:999px;padding:2px 10px;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 장면 그림 */
+.scene{margin:18px 0;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}
+.scene img{display:block;width:100%;height:auto}

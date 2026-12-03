@@ -1,0 +1,49 @@
+{
+ "_guide": "kca2020 그림 요청서. style + 캐릭터 고정 외형(characters) + 장면(scene)을 이어 붙여 한 장씩 요청한다. refs = 함께 올릴 참고 그림(캐릭터 3면도·기본 그림). 그림 안 글자 금지.",
+ "style": "Detailed 16-bit SNES-era RPG pixel art drawn directly at high resolution with tiny, dense pixels; faces, hands and props finely detailed; crisp outlines, limited warm palette; bright clean white laboratory background. Absolutely no text, no letters, no numbers, no logos, no watermarks, no UI captions. Keep every character exactly as in the reference images.",
+ "characters": {
+  "doc": "the professor: chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie",
+  "asst": "assistant Haru: girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans",
+  "fly": "the fruit fly researcher: anthropomorphic fruit fly, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings",
+  "robo": "Jupanbot: boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus",
+  "sia": "intern Sia: calm girl maid intern, long straight jet-black hair with side-swept bangs, no headdress, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron",
+  "moa": "intern Moa: gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt"
+ },
+ "items": [
+  {
+   "id": "cover_00", "role": "cover", "out": "kca2020/assets/img/cover_00.webp", "target": [1600, 900], "max_kb": 220,
+   "cast": ["doc", "asst", "robo", "fly", "sia", "moa"],
+   "scene": "Wide 16:9 hero illustration. The six lab members stand in a row in front of a large newsroom monitor wall. The monitors show small pixel photographs only: a rising stock chart, a hospital building, a baseball field, rain with an umbrella, a flower field. The professor raises one hand toward the wall, Haru smiles holding a tablet, Jupanbot proudly lifts its abacus, the fruit fly researcher holds a clipboard, Sia and Moa stand at the right end. Leave calm white space at the top."
+  },
+  {
+   "id": "cover_01", "role": "cover", "out": "kca2020/assets/img/cover_01.webp", "target": [1600, 900], "max_kb": 220,
+   "cast": ["doc", "asst", "robo", "fly"],
+   "scene": "Wide 16:9 illustration of an AI photo recommender. On the left, a large paper news article sheet drawn only with gray lines instead of words; a few lines glow pink and float off the page as small blank tag shapes, flowing along dotted paths into a wall of twelve framed pixel photographs on the right (stock chart, hospital, sun, rain, baseball field, microchip, apartments, school, solar panels, cars, farm field, concert stage). Three of the photos are highlighted with a soft golden glow. The professor points at the glowing photos with a pointer, Haru cheers, Jupanbot holds its abacus with a confident grin, the fruit fly researcher inspects a tag through a magnifying glass."
+  },
+  {
+   "id": "cover_02", "role": "cover", "out": "kca2020/assets/img/cover_02.webp", "target": [1600, 900], "max_kb": 220,
+   "cast": ["asst", "doc", "robo", "fly"],
+   "scene": "Wide 16:9 illustration of an unmanned news bot. On the right, a large dark navy messenger chat window with rounded message bubbles that contain no words, one bubble holds a small desert landscape photo, below it one bubble has a small blue circle and another a small red square. In front of the window, a teal shield emblem with a white check mark guards it. Haru sits at a console on the left, the professor stands behind her watching, Jupanbot rolls forward confidently, the fruit fly researcher peers at a photo card covered with a gray blurred mosaic."
+  },
+  {
+   "id": "scene_01_newsroom", "role": "scene", "out": "kca2020/assets/img/scene_01_newsroom.webp", "target": [1200, 800], "max_kb": 180,
+   "cast": ["asst", "doc"],
+   "scene": "3:2 scene. Late evening in a small newsroom corner of the lab. Haru sits at a desk buried under piles of printed photographs, holding two photos side by side and looking puzzled, a laptop shows an article as gray lines only. The professor leans in from the side with a gentle smile, offering a small glowing tray with exactly three neatly chosen photos. Warm desk lamp light, window with a dark blue night sky."
+  },
+  {
+   "id": "scene_01_ginkgo", "role": "scene", "out": "kca2020/assets/img/scene_01_ginkgo.webp", "target": [1200, 800], "max_kb": 180,
+   "cast": ["fly", "robo"],
+   "scene": "3:2 scene about checking an AI result. Two large framed photo cards stand on easels: the left card shows a golden ginkgo tree avenue in autumn with falling yellow leaves, the right card shows a classical bank building with stacks of gold coins. Jupanbot confidently points its arm at the bank card. The fruit fly researcher stands between the cards holding a magnifying glass toward the ginkgo card, with a big red question mark floating above its helmet."
+  },
+  {
+   "id": "scene_02_gatekeeper", "role": "scene", "out": "kca2020/assets/img/scene_02_gatekeeper.webp", "target": [1200, 800], "max_kb": 180,
+   "cast": ["doc", "asst"],
+   "scene": "3:2 scene of a publishing gate. A small conveyor belt carries framed photo cards (baseball field, beach, bread, flowers) through a teal scanning arch with a shield emblem. Cards that pass glow blue and slide into an outbox tray. One card is covered with a gray blurred mosaic and drops into a separate review tray, where the professor inspects it calmly with a magnifier. Haru monitors the arch from a small console."
+  },
+  {
+   "id": "scene_02_desert_duel", "role": "scene", "out": "kca2020/assets/img/scene_02_desert_duel.webp", "target": [1200, 800], "max_kb": 180,
+   "cast": ["fly", "robo"],
+   "scene": "3:2 friendly duel scene. In the middle, a framed photo card of sandy beige desert dunes. On the left, the fruit fly researcher holds up a beige color-swatch fan next to the card and raises a red stop paddle with a blank face. On the right, Jupanbot lets the card pass through a small gate glowing green with a check-mark shape on its screen. Both sides of the scene lightly tinted red and blue like a versus screen."
+  }
+ ]
+}

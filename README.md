@@ -21,6 +21,10 @@ kca2020/
 └─ 02_untact_news_bot/        무인 뉴스 봇 해설 + newsbot.js + vendor/(NSFWJS 판정 모델, MIT)
 ```
 
+## 그림 만들기
+
+표지·장면 그림은 OpenAI 이미지 API로 만듭니다. 방법은 [tools/image_gen/README.md](tools/image_gen/README.md) — GitHub Actions 버튼 또는 내 컴퓨터에서 한 줄 실행.
+
 ## 공개하지 않은 것
 
 원래 사업 문서에 있던 연락처, 구성원 이름, 매출·투자·재무, 지원금 집행 내역, 특허 출원 번호, 수상·채용 세부 내역은 싣지 않았습니다. 시연 영상에 나온 실제 인물 사진도 싣지 않고 메시지 흐름만 글로 옮겼습니다. 견본 기사와 사진 창고 그림은 교육용으로 새로 만든 것입니다.

@@ -50,9 +50,10 @@
     "moa"
    ],
    "robot": "jupanbot-v2",
-   "prompt_en": "detailed 16-bit SNES-era pixel art drawn directly at 1600px width or more, tiny dense pixels, fine detail on faces, hands and props, white background lab, six lab members standing in front of a big newsroom monitor wall showing small pixel photos (stock chart, hospital, baseball field, rain, flower field), no text, no letters, no logos",
+   "prompt_en": "Wide 16:9 hero illustration. The six lab members stand in a row in front of a large newsroom monitor wall. The monitors show small pixel photographs only: a rising stock chart, a hospital building, a baseball field, rain with an umbrella, a flower field. The professor raises one hand toward the wall, Haru smiles holding a tablet, Jupanbot proudly lifts its abacus, the fruit fly researcher holds a clipboard, Sia and Moa stand at the right end. Leave calm white space at the top.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
    "source_of": null,
-   "status": "draft"
+   "status": "pending"
   },
   {
    "id": "cover_01",
@@ -69,9 +70,10 @@
     "fly"
    ],
    "robot": "jupanbot-v2",
-   "prompt_en": "detailed 16-bit SNES-era pixel art drawn directly at 1600px width or more, tiny dense pixels, fine detail on faces, hands and props, white background lab, a news article draft on the left connected by lines to a wall of twelve labeled-looking photo tiles on the right, the professor points at the best match, assistant Haru cheers, abacus robot holds an abacus, fruit fly researcher inspects with a magnifier, no text, no letters, no logos",
+   "prompt_en": "Wide 16:9 illustration of an AI photo recommender. On the left, a large paper news article sheet drawn only with gray lines instead of words; a few lines glow pink and float off the page as small blank tag shapes, flowing along dotted paths into a wall of twelve framed pixel photographs on the right (stock chart, hospital, sun, rain, baseball field, microchip, apartments, school, solar panels, cars, farm field, concert stage). Three of the photos are highlighted with a soft golden glow. The professor points at the glowing photos with a pointer, Haru cheers, Jupanbot holds its abacus with a confident grin, the fruit fly researcher inspects a tag through a magnifying glass.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
    "source_of": null,
-   "status": "draft"
+   "status": "pending"
   },
   {
    "id": "cover_02",
@@ -88,9 +90,82 @@
     "fly"
    ],
    "robot": "jupanbot-v2",
-   "prompt_en": "detailed 16-bit SNES-era pixel art drawn directly at 1600px width or more, tiny dense pixels, fine detail on faces, hands and props, white background lab, a dark messenger chat window with a photo card and red and blue status bubbles, a teal shield with a check mark guarding it, lab members watching, no text, no letters, no logos",
+   "prompt_en": "Wide 16:9 illustration of an unmanned news bot. On the right, a large dark navy messenger chat window with rounded message bubbles that contain no words, one bubble holds a small desert landscape photo, below it one bubble has a small blue circle and another a small red square. In front of the window, a teal shield emblem with a white check mark guards it. Haru sits at a console on the left, the professor stands behind her watching, Jupanbot rolls forward confidently, the fruit fly researcher peers at a photo card covered with a gray blurred mosaic.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
    "source_of": null,
-   "status": "draft"
+   "status": "pending"
+  },
+  {
+   "id": "scene_01_newsroom",
+   "role": "scene",
+   "path": "kca2020/assets/img/scene_01_newsroom.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "asst",
+    "doc"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "3:2 scene. Late evening in a small newsroom corner of the lab. Haru sits at a desk buried under piles of printed photographs, holding two photos side by side and looking puzzled, a laptop shows an article as gray lines only. The professor leans in from the side with a gentle smile, offering a small glowing tray with exactly three neatly chosen photos. Warm desk lamp light, window with a dark blue night sky.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
+   "source_of": null,
+   "status": "pending"
+  },
+  {
+   "id": "scene_01_ginkgo",
+   "role": "scene",
+   "path": "kca2020/assets/img/scene_01_ginkgo.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "fly",
+    "robo"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "3:2 scene about checking an AI result. Two large framed photo cards stand on easels: the left card shows a golden ginkgo tree avenue in autumn with falling yellow leaves, the right card shows a classical bank building with stacks of gold coins. Jupanbot confidently points its arm at the bank card. The fruit fly researcher stands between the cards holding a magnifying glass toward the ginkgo card, with a big red question mark floating above its helmet.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
+   "source_of": null,
+   "status": "pending"
+  },
+  {
+   "id": "scene_02_gatekeeper",
+   "role": "scene",
+   "path": "kca2020/assets/img/scene_02_gatekeeper.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "doc",
+    "asst"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "3:2 scene of a publishing gate. A small conveyor belt carries framed photo cards (baseball field, beach, bread, flowers) through a teal scanning arch with a shield emblem. Cards that pass glow blue and slide into an outbox tray. One card is covered with a gray blurred mosaic and drops into a separate review tray, where the professor inspects it calmly with a magnifier. Haru monitors the arch from a small console.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
+   "source_of": null,
+   "status": "pending"
+  },
+  {
+   "id": "scene_02_desert_duel",
+   "role": "scene",
+   "path": "kca2020/assets/img/scene_02_desert_duel.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "fly",
+    "robo"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "3:2 friendly duel scene. In the middle, a framed photo card of sandy beige desert dunes. On the left, the fruit fly researcher holds up a beige color-swatch fan next to the card and raises a red stop paddle with a blank face. On the right, Jupanbot lets the card pass through a small gate glowing green with a check-mark shape on its screen. Both sides of the scene lightly tinted red and blue like a versus screen.",
+   "generator": "tools/image_gen/gen_images.py (OpenAI gpt-image)",
+   "source_of": null,
+   "status": "pending"
   }
  ],
  "updated": "2026-12-03"
