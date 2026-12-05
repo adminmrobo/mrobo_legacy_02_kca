@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIが記事に合う写真を選ぶ — Photo+BoT · 2020 スマートメディア商用化支援事業 | AHNBOAT 研究室</title>
+<meta name="description" content="(株)M-Roboが2020年スマートメディア商用化支援事業で実装した、記事の文脈にもとづく画像推薦サービス Photo+BoT を紹介し、当時のソースコードをもとにブラウザ上で実際に動くように再実装したページ。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIが記事に合う写真を選ぶ — Photo+BoT">
+<meta property="og:description" content="2020 スマートメディア商用化支援事業 · アイデア実装段階。記事の文脈分析 → テーマラベル → 画像推薦 → カードニュース自動制作を実際に動かしてみてください。">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["이미지 추천","텍스트 마이닝","카드뉴스 자동 제작","스마트미디어 상용화 지원사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="AIが記事に合う写真を選ぶ — Photo+BoT · 2020 スマートメディア商用化支援事業 | AHNBOAT 研究室">
+<meta name="dc.title" content="AIが記事に合う写真を選ぶ — Photo+BoT · 2020 スマートメディア商用化支援事業 | AHNBOAT 研究室">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — 放送・メディア支援事業 2編">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 01</b>
+<nav aria-label="ページ内移動"><a href="#three">3行要約</a><a href="#project">事業概要</a><a href="#try">サービス体験</a><a href="#s1">1 単語</a><a href="#s2">2 テーマ</a><a href="#s3">3 推薦</a><a href="#s4">4 カードニュース</a><a href="#duel">対決</a><a href="#kg">索引</a><a href="../">目次</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="研究室のメンバーがニュース画面とピクセルの写真倉庫の前に集まっている表紙の絵"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo レガシー02 · 2020 スマートメディア商用化支援事業</span>
+  <h1>AIが記事に合う写真を選ぶ — Photo+BoT</h1>
+  <p class="sub">アイデアを試作品にした段階。記事の本文を読み、文脈に合う写真を推薦し、その写真でカードニュースまで自動で作ります。</p>
+  <div class="say" data-who="doc" data-face="doc_front">記者が記事を書き終えて一番長く悩むことは何か知っていますか？ トップに載せる写真一枚です。今日は、その悩みを減らそうとしていたサービスをもう一度動かしてみます。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">このページの下のサービスは実際に動きます。記事の本文を貼り付けると、写真の推薦とカードニュースがすぐに出てきます。</div>
+  <div class="say" data-who="fly" data-face="fly_point">写真を「文脈」で選ぶって？ 単語をいくつか合わせるだけじゃないの？</div>
+  <div class="say" data-who="robo" data-face="robo_coin">単語をたくさん見るほど正確になるよ。本文全体に賭けてみよう。</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">初めての方へ — このページを3行で</h2>
+    <ol>
+      <li><span class="tag">何を:</span> 記事の本文から重要な単語を抜き出してテーマを決め、同じテーマ表示（ラベル）が付いた写真を推薦します。</li>
+      <li><span class="tag">なぜ重要か:</span> 写真一枚がクリックを左右し、合わない写真は誤報や制裁につながりうるからです。</li>
+      <li><span class="tag">業務では:</span> 写真選びの時間を減らし、同じ記事からカードニュースをすぐ作って複数のチャンネルに載せます。</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">コードや数式を知らなくても大丈夫です。ボタンを押して結果を読むだけで最後までついてこられます。</p>
+    <details class="abbr"><summary>このページの英語略語の解説</summary>
+      <p>AI — 人工知能 · TF — 単語が文章に出てきた回数（Term Frequency） · IDF — その単語のまれさ（Inverse Document Frequency） · RPA — 人が行っていた反復作業をプログラムが代行すること（Robotic Process Automation） · KCA — 韓国放送通信電波振興院</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>事業概要 — 何の支援を受け、どこまで作ったのか</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>支援事業</h3>
+      <p><b>2020 スマートメディア商用化支援事業</b><br><span class="muted">主管: 韓国放送通信電波振興院（KCA）</span></p>
+      <p><b>課題</b> 人工知能を活用したメディア向け画像推薦サービス <b>Photo+BoT</b></p>
+      <p><b>到達段階</b> アイデア実装 → プロトタイプ開発完了</p>
+    </div>
+    <div class="box">
+      <h3>当時つくったもの</h3>
+      <ol>
+        <li>テキストベースの画像推薦 — 記事の単語を数値に変えてテーマを見つけ、テーマラベルの付いた写真と組み合わせる</li>
+        <li>カードニュースのコンテンツ自動制作 — 要約文と推薦写真で複数枚のカードを作る</li>
+        <li>有害画像フィルタリングの試作品 — この機能は次の事業でサービスとして完成（<a href="../02_untact_news_bot/">2編</a>）</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">このページはそのサービスを<b>紹介</b>する文章です。下の体験画面は<b>当時作られたソースコードをもとに</b>処理の順序（単語の分割 → テーマラベル → ラベルにもとづく推薦 → カードニュース）をブラウザ上で動くように再実装したものです。写真倉庫は著作権の問題がないよう、研究室が自分で描いたピクセルの場面に差し替えました。</div>
+  <div class="say" data-who="doc" data-face="doc_board">企画書ではサービス名を「Photo + BoT」と書いていました。ニュース記事 + 写真 + 人工知能 + 推薦、この四つを一行にまとめた名前ですね。</div>
+</section>
+
+<section id="cast">
+  <h2>登場人物</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="博士" width="96" height="96"><figcaption>博士 · 解説と判定</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="助手ハル" width="96" height="96"><figcaption>助手ハル · 実験と数字の発表</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="ショウジョウバエ研究員" width="96" height="96"><figcaption>ショウジョウバエ研究員 · 疑う側</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="アバボット" width="96" height="96"><figcaption>アバボット · 確信する側</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="インターンのモア" width="96" height="96"><figcaption>インターンのモア · 応援</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>なぜこのサービスが必要だったのか</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_newsroom.webp" width="1200" height="800" loading="lazy" alt="夜遅く写真の山の中で悩む助手ハルに、博士が推薦写真三枚を手渡す場面" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="grid3">
+    <div class="box soft"><h3>① クリックを呼ぶのは写真</h3><p>読者は記事一覧でタイトルより先にサムネイル写真を見ます。記事を選ぶ際、写真・動画が最も重要だという調査も当時の企画に引用しました。</p></div>
+    <div class="box soft"><h3>② 合わない写真は危険</h3><p>記事と関係ない写真、扇情的だったり他人を連想させる写真は、訂正報道や審議による制裁の原因になります。</p></div>
+    <div class="box soft"><h3>③ 人も時間も足りない</h3><p>報道機関は多くの記者、多くの資金、多くの時間をかけて写真を選びます。小規模なメディアほど、この仕事を別に担当する人がいません。</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">だから目標は「人が選ぶ候補を三枚まで減らしてあげること」でした。すべてを任せるのではなく、選ぶ時間を減らすことです。</div>
+</section>
+
+<section id="map">
+  <h2>全体像 — 記事一本がカードニュースになるまで</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>記事の本文</b>タイトルと本文</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 単語の分割</b>本文を単語に分けて数える</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 テーマラベル</b>単語のまとまりとテーマ辞書を比べる</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 写真の推薦</b>同じラベルが付いた写真を探す</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 カードニュース</b>要約文 + 推薦写真</div>
+  </div>
+  <p class="small muted">当時の企画書の流れ: 記事の作成 → テキスト抽出 → 自然言語分析 → 人工知能 → 画像推薦 → RPAで記事制作 → ニュース。このページは、その中から「分析から推薦まで」を段階ごとに示します。</p>
+</section>
+
+<section id="try">
+  <h2>サービス体験 — 記事を一本入れてみる <span class="stamp real">実際に動作</span></h2>
+  <div class="panel">
+    <div class="row"><label for="pb-sample" class="small"><b>見本記事</b>（教育用に新しく書いた架空の記事）</label></div>
+    <select id="pb-sample" aria-label="見本記事を選ぶ"></select>
+    <div class="row"><label for="pb-title" class="small"><b>タイトル</b></label></div>
+    <input type="text" id="pb-title" autocomplete="off">
+    <div class="row"><label for="pb-body" class="small"><b>本文</b> — 自分の記事を貼り付けてもかまいません。文章はこのブラウザの外には出ません。</label></div>
+    <textarea id="pb-body"></textarea>
+    <div class="row"><button id="pb-run">分析して推薦を受ける</button><button class="ghost" id="pb-clear">消去</button><span id="pb-msg" class="small" role="status"></span></div>
+  </div>
+  <p class="small muted">下の1〜4段階の実験パネルは、この記事一本でまとめて変わります。</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1段階 · 文章を単語に分けて数字に変える <span class="tagline">方法: 単語を数える</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">状況その1。コンピュータは「感染者」という文字を見ても意味が分かりません。では何から始めればいいのでしょうか？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> コンピュータは文をそのまま比べることができません。</p>
+      <p><b>前の方法の限界</b> 人が写真ごとに記事の見出しを一つずつ合わせると、時間がかかりすぎます。</p>
+      <p><b>解決策</b> 文章を単語に分け、単語ごとに何回出てきたかを数えます。多く出てきて、ほかの文章にはあまり出てこない単語ほど、その文章をよく表します。</p>
+      <p class="muted">簡単に言えば、レシートを見て「この家は今日キムチを漬けるらしい」と推測するのと同じです。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">TF-IDFという言葉が出てきますが…記号を見るだけで怖いです。一つずつ読んでください。</div>
+      <p><b>学校の数学でいえば</b> 比（分数）と対数関数の単元です。</p>
+      <div class="formula">点数 = TF × IDF,&nbsp; IDF = log( 全記事数 ÷ その単語が出た記事数 )</div>
+      <table><tr><th>部品</th><th>読み方</th><th>意味</th></tr>
+        <tr><td>TF</td><td>ティーエフ</td><td>この記事でその単語が出た回数</td></tr>
+        <tr><td>IDF</td><td>アイディーエフ</td><td>その単語が他の記事にどれほどまれか</td></tr>
+        <tr><td>log</td><td>ログ</td><td>大きい数を小さく押さえる計算。log 10 = 1, log 100 = 2</td></tr></table>
+      <p><b>数字で一度やってみる</b> 記事100本のうち「感染者」は10本にだけ、「今日」は100本すべてに出てくるとします。この記事に両方とも2回出てきたなら</p>
+      <p>感染者: 2 × log(100÷10) = 2 × 1 = <b>2</b><br>今日: 2 × log(100÷100) = 2 × 0 = <b>0</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">ああ、どこにでも出てくる「今日」は0点になるのですね。まれな単語だけが残るのですね。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>日常でいえば</b>人の名札に「人」とだけ書くと誰も見つけられませんが、「赤い帽子」と書けばすぐ見つかります。</div><div><b>ニュース編集部では</b>「感染者・ワクチン・防疫」が多く出てくると、感染症の記事だとすぐ分類します。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">助詞「は・が・の」まで単語として数えたらどうなるでしょうか？</div>
+    <div class="say" data-who="robo" data-face="robo_coin">たくさん数えるほどいいよね。助詞も全部入れようよ。</div>
+    <div class="say" data-who="fly" data-face="fly_point">助詞はどの記事にもあるよね。下のチップで助詞が抜けているか押してみて。</div>
+    <div class="say" data-who="asst" data-face="asst_report">上の記事を分割した結果です。助詞は外し、二文字以上の単語だけを残しました。</div>
+  </div>
+  <div class="panel"><h3>実験パネル① 単語チップ</h3><div id="pb-tokens" aria-live="polite"></div></div>
+  <p><b>解説</b> 単語チップの数字がTFです。このページは記事一本だけを見るので、IDFの代わりにテーマ辞書の重み（1〜3）を使います。ここでは単純に見ています。</p>
+  <div class="limit"><b>この段階の限界</b>「銀杏並木」のように、先頭部分が辞書の単語（「銀行」）と同じ単語は、同じ単語として数えてしまいます。3段階でこの落とし穴を直接見ることになります。</div>
+  <details class="code"><summary>講義のPythonコードで見ると（分からなくても大丈夫です）</summary>
+    <pre>vec = TfidfVectorizer(tokenizer=okt.nouns)</pre><p>名詞だけを抜き出して、単語ごとにTF-IDFの点数をつけるツールを作るという意味です。</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 어디에나 나오는 단어는 IDF가 0에 가까워 점수가 거의 없어요." data-no="IDF는 '드문 정도'예요. 모든 기사에 나오는 단어는 어떨까요?">
+    <p class="q">確認クイズ — すべての記事に出てくる単語「今日」のTF-IDF点数は？</p>
+    <div class="opts"><button data-k="a">とても高い</button><button data-k="b">0に近い</button><button data-k="c">TFと同じ</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">次の段階へのつながり — 単語の点数を集めたので、次はこのまとまりがどのテーマにもっとも似ているかを測る番です。</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2段階 · 単語のまとまりと、テーマ辞書の「向き」を比べる <span class="tagline">方法: コサイン類似度</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">状況その1。「感染者3回、ワクチン2回」の記事と「感染者30回、ワクチン20回」の長い記事は、同じテーマでしょうか、違うテーマでしょうか？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> 長い記事は単語数が多いため、すべてのテーマの点数が大きくなります。</p>
+      <p><b>前の方法の限界</b> 1段階の点数をそのまま足すと、文章が長いほど勝ってしまいます。</p>
+      <p><b>解決策</b> 長さは除いて、<b>割合（向き）</b>だけを見ます。二つの記事の単語の割合が同じなら、同じテーマと見なします。</p>
+      <p class="muted">簡単に言えば、塩水一杯と一桶の「塩辛さ」を比べるのと同じです。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">コサイン？ 三角形で習ったあれですか？</div>
+      <p><b>学校の数学でいえば</b>三平方の定理（矢印の長さ）と、二つの矢印の間の角度です。</p>
+      <div class="formula">類似度 = (A·B) ÷ ( |A| × |B| )</div>
+      <table><tr><th>部品</th><th>読み方</th><th>意味</th></tr>
+        <tr><td>A·B</td><td>A 内積 B</td><td>同じ位置どうしを掛けて足した値</td></tr>
+        <tr><td>|A|</td><td>Aの長さ</td><td>ピタゴラスで測った矢印の長さ</td></tr></table>
+      <p><b>数字で一度やってみる</b> 記事A = (感染者3, ワクチン4)、感染症辞書B = (3, 4)</p>
+      <p>A·B = 3×3 + 4×4 = 25、|A| = √(9+16) = 5、|B| = 5 → 25 ÷ 25 = <b>1</b>（まったく同じ向き）<br>長い記事A' = (30, 40) なら A'·B = 250、|A'| = 50 → 250 ÷ 250 = <b>1</b>（長さが違っても同じ）</p>
+      <div class="say" data-who="asst" data-face="asst_spark">長さが10倍になっても1ですね！ だから長い記事が自動的に勝つことはないのですね。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>日常でいえば</b>ラーメン1杯でも10杯でも、水と麺の比率が同じなら同じ味です。</div><div><b>ニュースルームでは</b>速報と長い解説記事を同じテーマのまとめに入れ、関連記事として見せます。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">一番高いテーマ一つだけをラベルとして付ければいいのでしょうか？</div>
+    <div class="say" data-who="robo" data-face="robo_chart">一位だけ押さえればいいんだよ。二位なんて元も取れない。</div>
+    <div class="say" data-who="fly" data-face="fly_point">半導体輸出の記事は半導体でもあり貿易でもあるよね。二位の棒がどれくらい長いか見て。</div>
+    <div class="say" data-who="asst" data-face="asst_report">二位の点数が一位の半分を超えたら、ラベルを二つ付けるようにしておきました。</div>
+  </div>
+  <div class="panel"><h3>実験パネル② テーマ点数</h3><div id="pb-themes" aria-live="polite"></div></div>
+  <p><b>解説</b> 棒が長いほど、そのテーマと向きが似ています。一番上のテーマが自動的にラベル（#）になります。</p>
+  <div class="limit"><b>この段階の限界</b> テーマ辞書にない単語は見ることができません。新しい出来事が出てきたら、人が辞書を増やさなければなりません。</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 방향(비율)이 같으니 유사도는 1이에요." data-no="코사인 유사도는 길이를 빼고 방향만 봐요.">
+    <p class="q">確認クイズ — (2, 1) の記事と (20, 10) の記事のコサイン類似度は？</p>
+    <div class="opts"><button data-k="a">1</button><button data-k="b">0.1</button><button data-k="c">10</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">次の段階へのつながり — 記事にラベルが付いたので、同じラベルの付いた写真を探せばいいのです。</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3段階 · ラベルが同じ写真を探す <span class="tagline">方法: ラベリングにもとづく推薦</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">状況その1。写真には文字がないのに、記事とどうやって組み合わせるのでしょうか？ 答えは「写真にも前もって名札を付けておく」です。</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> 記事は文章、写真は絵なので、そのまま比べることはできません。</p>
+      <p><b>前の方法の限界</b> 写真のファイル名で探すと、「IMG_0032」のような名前には意味がありません。</p>
+      <p><b>解決策</b> 写真ごとにテーマラベルを付けておき（ラベリング）、記事のテーマ点数と写真のラベルを掛けて順位を付けます。当時は写真の特徴を抜き出してラベルを付ける過程もモデル化していました。</p>
+      <p class="muted">簡単に言えば、図書館の背表紙の分類番号を見て同じ棚の本を取り出すのと同じです。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">写真の点数はどう計算するのですか？ ラベルが二つなら？</div>
+      <p><b>学校の数学でいえば</b>一次式の和、つまり y = a·x₁ + b·x₂ の形です。</p>
+      <div class="formula">写真の点数 = 一つめのラベルのテーマ点数 × 1 + 二つめのラベルのテーマ点数 × 0.6</div>
+      <p><b>数字で一度やってみる</b> 記事のテーマ点数が 防暑 0.50、エネルギー 0.03 なら</p>
+      <p>「昼の太陽」写真（ラベル: 防暑、エネルギー）= 0.50×1 + 0.03×0.6 = <b>0.518</b><br>「太陽光パネル」写真（ラベル: エネルギー、防暑）= 0.03×1 + 0.50×0.6 = <b>0.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">一つめのラベルに重みを多く与えるので、テーマがぴったり合う写真が上に来ますね。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>日常でいえば</b>服のタンスの引き出しに「夏・運動」と貼っておけば、夏の運動着が必要なとき、まずその引き出しを開けます。</div><div><b>ニュースルームでは</b>写真デスクが写真を上げるときにタグを付けておくと、記事作成画面に候補がすぐ出ます。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">推薦一位をそのまま記事に載せてもいいのでしょうか？</div>
+    <div class="say" data-who="robo" data-face="robo_happy">点数100%なら確定だろう。すぐ公開！</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">見本5番「銀杏並木の道」の記事を選んでみて。一位が何か。</div>
+    <div class="say" data-who="asst" data-face="asst_report">写真倉庫に自分の写真を入れることもできます。ラベルを選んで上げると、すぐに推薦候補になります。</div>
+  </div>
+  <div class="panel"><h3>実験パネル③ 推薦写真三枚</h3><div id="pb-rec" class="grid3" aria-live="polite"></div>
+    <h3>写真倉庫</h3>
+    <div id="pb-lib" class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    <h3>自分の写真を入れる</h3>
+    <p class="small">まずラベルを選んでから写真をアップロードしてください。写真はこのブラウザの中だけで使われ、保存されません。</p>
+    <div id="pb-tags" class="chips"></div>
+    <div class="row"><input type="file" id="pb-file" accept="image/*" aria-label="写真ファイルを選ぶ"></div><p id="pb-upmsg" class="small" role="status"></p>
+  </div>
+  <div class="aicheck"><b>AI判断コーナー — 結果をそのまま信じてもいいのか？</b>
+  <figure class="scene"><img src="../assets/img/scene_01_ginkgo.webp" width="1200" height="800" loading="lazy" alt="アバボットが銀行の建物の写真を指さし、ショウジョウバエ研究員が銀杏並木の写真を虫眼鏡で見て首をかしげる場面" onerror="this.parentNode.hidden=true"></figure>
+
+    <p>見本5番「銀杏並木の紅葉ピーク」を入れると、1位が「銀行の建物と硬貨」になります。点数表ではそれらしく見えても、記事とはまったく合っていません。</p>
+    <p>確認の質問二つ: ① 根拠となった単語は何か？ → 「銀杏並木」が「銀行」として拾われました。 ② この写真を見て読者はどんな記事だと誤解するか？ → 金利の記事だと誤解します。</p>
+    <p>だから、このサービスは一位をすぐに載せず、<b>候補三枚 + 根拠の単語</b>を記者に見せるようにしました。写真倉庫の「黄色い並木道」にラベルが空欄だったことも原因です。この写真に「文化」などのラベルを付けたら、結果がどう変わるか考えてみてください。</p>
+    <div class="say" data-who="fly" data-face="fly_arms">ほら、点数100%が正解という意味じゃないでしょ。</div>
+  </div>
+  <div class="limit"><b>この段階の限界</b> ラベルを間違えて付けたり、まったく付けなかったりすると、よい写真も推薦されません。推薦の質は写真倉庫のラベルの質を超えられません。</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 라벨이 없는 사진은 아무리 잘 맞아도 점수가 0이에요." data-no="이 방법은 라벨끼리 짝을 지어요. 라벨이 없으면?">
+    <p class="q">確認クイズ — ラベルが一つもない写真は推薦点数がどうなるか？</p>
+    <div class="opts"><button data-k="a">写真のサイズによって決まる</button><button data-k="b">常に一位になる</button><button data-k="c">0点なので推薦に出てこない</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4段階 · 要約文と写真でカードニュースを作る <span class="tagline">方法: 文の点数による要約</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">状況その1。写真を選んだら、SNSに載せるカードニュースも必要ですね。本文の五つの文のうち、どの三つをカードに載せるでしょうか？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> カード一枚には一〜二文しか入りません。</p>
+      <p><b>前の方法の限界</b> 前で三文だけ切ると、大事な数字が後ろにあった場合に抜けてしまいます。</p>
+      <p><b>解決策</b> 2段階で見つけたテーマ単語が多く入った文に点数を与え、最初の文（リード）にはおまけの点を与えます。点数の高い三文を元の順序のまま載せます。</p>
+      <p class="muted">簡単に言えば、会議録で議題の単語が一番多く出てくる行に蛍光ペンを引くのと同じです。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">長い文は単語が多いから、いつも勝つのではないですか？</div>
+      <p><b>学校の数学でいえば</b>分数の大小の比較です。分母に文の長さを入れて公平に揃えます。</p>
+      <div class="formula">文の点数 = テーマ単語の重みの和 ÷ (1 + 0.08 × 単語数) + 最初の文のおまけ 2</div>
+      <p><b>数字で一度やってみる</b> 文㉮: 重みの和6、単語10個 → 6 ÷ 1.8 = <b>3.33</b><br>文㉯: 重みの和7、単語25個 → 7 ÷ 3.0 = <b>2.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">短くて中身のある㉮が勝ちますね。長さで割っているからですね。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>日常でいえば</b>長いグループチャットの会話から「明日・場所・時間」が入った言葉だけを選んでお知らせとして投稿するのと同じです。</div><div><b>ニュースルームでは</b>同じ記事をポータル・SNS・メッセンジャー用に作り直す時間を減らします。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">要約が原文と違う意味になったらどうするのですか？</div>
+    <div class="say" data-who="robo" data-face="robo_calc">文を新しく書けばもっと滑らかになるよ。思い切って書き直そう。</div>
+    <div class="say" data-who="fly" data-face="fly_point">新しく書くと、ないことばが生まれるかもしれないよ。原文の文をそのまま選んで使っているか、カードで確かめて。</div>
+    <div class="say" data-who="asst" data-face="asst_report">このサービスは原文の文を選ぶだけです。下のカードの文はすべて本文にあるそのままのものです。</div>
+  </div>
+  <div class="panel"><h3>実験パネル④ 要約三文とカードニュース</h3><div id="pb-sum"></div>
+    <div id="pb-cards" class="grid3"></div></div>
+  <p><b>解説</b> 1枚目は1位の写真と見出し、2〜4枚目は要約文、最後の枚は整理です。カードごとにダウンロードできます。</p>
+  <div class="limit"><b>この段階の限界</b> 文を選んで使うので安全ですが、文が長すぎるとカードの行数が多くなります。実際の公開前には編集者が文を整えました。</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 원문 문장을 그대로 쓰면 없는 사실이 끼어들 위험이 작아요." data-no="'골라 쓰기'와 '새로 쓰기'의 차이를 떠올려 보세요.">
+    <p class="q">確認クイズ — 原文の文を選んで使う要約の一番の利点は？</p>
+    <div class="opts"><button data-k="a">文がいつも短くなる</button><button data-k="b">原文にないことばが生まれない</button><button data-k="c">写真がもっときれいになる</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>対決 — 写真のテーマ、タイトルだけ見ればいいのか？</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="ショウジョウバエ研究員" width="120" height="120"><div><b>ショウジョウバエ研究員</b><br><span class="small">タイトルの単語だけを見る</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="アバボット" width="120" height="120"><div><b>アバボット</b><br><span class="small">タイトル + 本文全体を見る</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">タイトルが記事そのものだよ。短くて正確。まず基準線に勝ってきなよ。</div>
+    <div class="say" data-who="robo" data-face="robo_coin">本文まで全部見れば、根拠が何倍もあるよ。たくさん見るほど儲かるのさ。</div>
+    <p class="small muted">試験記事12件（教育用の架空の記事）に、人が正解のテーマを前もって付けておきました。上のサービスと同じ計算で、一位のテーマが正解と合うかを数えます。</p>
+    <button id="d-run">結果を見る</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>まとめ</h2>
+  <div class="box">
+    <ol>
+      <li>記事を単語に分けて数え（1段階）、テーマ辞書と向きを比べてラベルを付けます（2段階）。</li>
+      <li>写真にもラベルを付けておき、同じラベルの写真を点数順に三枚推薦します（3段階）。</li>
+      <li>テーマ単語が多い原文の文三つと推薦写真で、カードニュースを作ります（4段階）。</li>
+    </ol>
+    <p><b>この数字は業務でこういう意味です</b> — 「一致度100%」は「候補の中で最もよく合う」という意味であり、「間違いない」という意味ではありません。最後の選択は記者が行います。</p>
+  </div>
+  <div class="box soft">
+    <h3>事業のあと — 次の段階へ</h3>
+    <p>この試作品はカードニュースの自動制作と有害画像フィルタリングの二つの道につながり、翌年の<b>非対面スタートアップ育成事業</b>（無人ニュースコンテンツ制作）の課題に選ばれ、メッセンジャーでリアルタイムに動くサービスへと完成しました。</p>
+    <p><a class="btn" href="../02_untact_news_bot/">2編 · 無人ニュースボットと有害画像遮断を見る</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>アウトロ</h2>
+  <div class="say" data-who="doc" data-face="doc_judge" id="o-doc">写真の推薦は「選ぶ仕事」を奪う技術ではなく、「選ぶ候補を絞る」技術です。根拠の単語を一緒に見せることが要点です。</div>
+  <div class="say" data-who="robo" data-face="robo_happy" id="o-robo">本文全体に賭けた判断、今回は儲かったね。でも、銀杏並木は…元も取れなかった。</div>
+  <div class="say" data-who="fly" data-face="fly_coffee" id="o-fly">タイトルだけでは不十分だったと認める。その代わり、根拠の単語の確認は僕が担当するよ。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">次の編では、このサービスがメッセンジャーボットになり、写真を自分で検査します。ボタン一つでついてきてください。</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">ここまで来た方、お疲れさまでした！ お茶を一杯飲んで、2編に進みましょう。</div>
+</section>
+
+<section id="kg">
+  <h2>知識索引</h2>
+  <table>
+    <tr><th>概念</th><th>このページで</th><th>つながる概念</th></tr>
+    <tr><td>単語の頻度・TF-IDF</td><td>1段階 単語チップ</td><td>単語の埋め込み、キーワード抽出</td></tr>
+    <tr><td>コサイン類似度</td><td>2段階 テーマ点数</td><td>ベクトル検索、推薦システム</td></tr>
+    <tr><td>ラベリングにもとづく推薦</td><td>3段階 写真倉庫</td><td>画像分類、マルチモーダル検索</td></tr>
+    <tr><td>抽出型要約</td><td>4段階 カードニュース</td><td>生成型要約、幻覚チェック</td></tr>
+    <tr><td>人による確認（ヒューマン・イン・ザ・ループ）</td><td>AI判断コーナー</td><td>有害画像フィルタリング（2編）</td></tr>
+  </table>
+  <div class="hashtags"><span>#スマートメディア商用化</span><span>#KCA</span><span>#PhotoBoT</span><span>#画像推薦</span><span>#テキストマイニング</span><span>#カードニュース自動制作</span><span>#ロボットジャーナリズム</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>まとめパッケージ</h2>
+  <div class="say" data-who="asst" data-face="asst_report">このページの概念と事業情報を JSON-LD のファイル一つにまとめました。他の研究室のページと連携するときに使います。</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Photo+BoT — 記事の文脈にもとづく画像推薦（再実装）",
+  "author": {"@type": "Person", "name": "安相善", "affiliation": "(株)M-Robo"},
+  "funding": {"@type": "Grant", "name": "2020 スマートメディア商用化支援事業", "funder": "韓国放送通信電波振興院"},
+  "stage": "アイデア実装 · 試作品",
+  "about": ["TF-IDF", "コサイン類似度", "ラベリングにもとづく画像推薦", "抽出型要約", "カードニュース自動制作"],
+  "isPartOf": "M-Robo レガシー02 · kca2020",
+  "next": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_01_photobot.jsonld">まとめパッケージをダウンロード</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物との対応、主張、未解決の問いを一か所にまとめた。検索し、項目を押して隣の関係を見て、「説明を見に行く」で本文に戻れる。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルとしてダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__01_smart_media__index", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm", "ja": "長さ（ノルム）"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/cosine-similarity", "type": "Concept", "label": {"ko": "코사인 유사도", "en": "cosine similarity", "ja": "コサイン類似度"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "data", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 벡터가 이루는 각도의 코사인. −1(반대)~1(같은 방향) 값을 가지며 벡터의 길이는 무시한다.", "ja": "二つのベクトルがなす角度のコサイン。−1（反対）〜1（同じ向き）の値をとり、ベクトルの長さは無視する。"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "ja": "部品（トークン）"}, "page": "kca2020__01_smart_media__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "ja": "モデルが文章を読む単位。単語より細かく分けられることもある。"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector", "ja": "矢印（ベクトル）"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["biz", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "ja": "位置ではなく移動。同じ位置どうしを足す。"}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics", "ja": "ノルム空間と距離"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/embedding-space", "type": "Topic", "label": {"ko": "임베딩 공간", "en": "Embedding space", "ja": "埋め込み空間"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "ja": "トークン化"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products", "ja": "ベクトルと内積の幾何"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/cosine-similarity", "p": "lab:broader", "o": "lab:topic/embedding-space", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s2", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/cosine-similarity"},{"@id":"lab:concept/token"},{"@id":"lab:concept/vector-2d"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/cosine-similarity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"코사인 유사도","@language":"ko"},{"@value":"cosine similarity","@language":"en"}],"skos:definition":[{"@value":"두 벡터가 이루는 각도의 코사인. −1(반대)~1(같은 방향) 값을 가지며 벡터의 길이는 무시한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/embedding-space"}],"skos:broader":[{"@id":"lab:topic/embedding-space"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/embedding-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"임베딩 공간","@language":"ko"},{"@value":"Embedding space","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "AIが記事に合う写真を選ぶ — Photo+BoT · 2020 スマートメディア商用化支援事業 | AHNBOAT 研究室", "number": "01", "series": "kca2020 — 放送・メディア支援事業 2編", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/cosine-similarity", "lab:concept/token", "lab:concept/vector-2d"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). AIが記事に合う写真を選ぶ — Photo+BoT · 2020 スマートメディア商用化支援事業 | AHNBOAT 研究室. kca2020 — 放送・メディア支援事業 2編, v1.1.", "title_ko": "기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>文 · 安相善（<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>） · (株)M-Robo 代表</p>
+  <p class="privacy">元の事業文書にあった連絡先、構成員の名前、売上・投資・財務、支援金の執行内容、出願番号などの情報は、このページには載せていません。見本記事と写真倉庫の絵は教育用に新しく作ったもので、実際の記事・人物とは関係ありません。</p>
+  <p class="small"><a href="../">kca2020 目次</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub リポジトリ</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="photobot.js"></script>
+<script src="duelset.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var P=window.PhotoBot,btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    var f=0,r=0,rows=[];
+    DUELSET.forEach(function(d,i){
+      var a=P.themeScores(d.t,d.t),b=P.themeScores(d.t+' '+d.b,d.t,{titleBoost:true});
+      var fa=a[0].score>0?a[0].id:'',ra=b[0].id;f+=fa===d.gold?1:0;r+=ra===d.gold?1:0;
+      rows.push('<tr><td>'+(i+1)+'</td><td>'+d.t+'</td><td>'+P.TH[d.gold].name+'</td><td>'+(fa?P.TH[fa].name:'判定できず')+(fa===d.gold?' ✔':' ✘')+'</td><td>'+P.TH[ra].name+(ra===d.gold?' ✔':' ✘')+'</td></tr>');
+    });
+    document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+    var win=r>f?'robo':f>r?'fly':'tie';
+    var verdict=win==='robo'?'タイトルだけでは '+(12-f)+'件を見逃した。本文全体を見たアバボットの勝ち。':win==='fly'?'短いタイトルのほうが正確だった。ショウジョウバエの勝ち。':'同点。引き分け。';
+    document.getElementById('d-out').innerHTML=
+      '<div class="say" data-who="asst" data-face="asst_report">正解数はショウジョウバエ側が '+f+'件、アバボット側が '+r+'件です。表は下のとおりです。</div>'+
+      '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>タイトル</th><th>正解</th><th>タイトルのみ</th><th>タイトル+本文</th></tr>'+rows.join('')+'</table></div>'+
+      '<div class="say" data-who="doc" data-face="doc_judge">'+verdict+'</div>'+
+      '<p class="small muted">눈여겨볼 곳: 1번 「"이번 주가 고비"」는 제목의 \'주가\'가 증시로 잡혔습니다. 제목은 짧아서 낱말 하나가 판단을 뒤집습니다. 숫자는 이 12건에서만 나온 교육용 결과예요.</p>';
+    LabBuild(document.getElementById('d-out'));
+    btn.disabled=true;btn.textContent='判定完了';
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

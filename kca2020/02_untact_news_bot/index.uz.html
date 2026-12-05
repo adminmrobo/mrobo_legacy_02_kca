@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti · 2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi | AHNBOAT laboratoriyasi</title>
+<meta name="description" content="(Ltd) M-Robo nogironlik sohasiga bog'liq bo'lmagan startaplarni qo'llab-quvvatlash dasturida yakunlagan odamsiz yangiliklar kontenti xizmati va zararli tasvirlarni bloklovchi botni tanishtiradi va o'sha vaqtdagi manba kodi asosida uni brauzerda haqiqatan ishlaydigan qilib qayta amalga oshirgan sahifa.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti">
+<meta property="og:description" content="Tijorat startaplarini qoʻllab-quvvatlash loyihasi · xizmat tayyor bosqichi. Yangiliklarni yigʻish → 3 qatorli xulosa → zararli rasmlarni bloklash → nashr/ushlab turishni xabar oynasida oʻzingiz sinab koʻring.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#17212b}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c;color:#fff;font-size:15px}
+.chat-h .dot{width:34px;height:34px;border-radius:50%;background:#2f6ea5;display:grid;place-items:center;font-size:18px}
+#nb-log{height:520px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:min(560px,92%);display:flex;gap:8px;align-items:flex-end}
+.msg .mb{background:#182533;color:#e9eef3;border:1px solid #2b3a4c;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:15px;line-height:1.6}
+.msg .mt{font-size:11.5px;color:#7f91a4;white-space:nowrap}
+.msg.bad .mb{border-color:#e05252}.msg.ok .mb{border-color:#4f8fdc}
+.newscard .nimg{width:100%;height:auto;border-radius:8px;display:block}
+.newscard .nimg.blur{filter:blur(14px) grayscale(.6)}
+.newscard .nt{font-weight:700;margin:8px 0 4px}
+.newscard ul{margin:0;padding-left:18px;font-size:14px;color:#cfd8e2}
+.newscard .muted{color:#90a4b8}
+.chat-f{background:#fff;padding:12px 14px;border-top:1px solid var(--rule)}
+.timeline{border-left:3px solid var(--rule);margin:10px 0 10px 8px;padding-left:16px}
+.timeline p{margin:8px 0}
+.timeline b{display:inline-block;min-width:92px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사와 사진을 스스로 검사하는 무인 뉴스 봇","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["무인 뉴스 콘텐츠","유해 이미지 필터링","합성곱 신경망","비대면 스타트업 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti · 2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi | AHNBOAT laboratoriyasi">
+<meta name="dc.title" content="Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti · 2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi | AHNBOAT laboratoriyasi">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — two broadcasting &amp; media support projects">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 02</b>
+<nav aria-label="Jump within page"><a href="#three">3 qatorli xulosa</a><a href="#project">Loyiha haqida</a><a href="#video">Namoyish videosi</a><a href="#try">Xizmatni sinash</a><a href="#s1">1 Yigʻish·xulosa</a><a href="#s2">2 Rasm→raqam</a><a href="#s3">3 Ehtimollik·chegara</a><a href="#s4">4 Nashr qoidasi</a><a href="#duel">Bellashuv</a><a href="#kg">Indeks</a><a href="../">Mundarija</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Laboratoriya xodimlari xabar boti ekrani va qalqon oldida toʻplangan muqova rasmi"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo meros 02 · 2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi</span>
+  <h1>Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti</h1>
+  <p class="sub">Xizmat tayyorlandi. Odamsiz ham maqolalar va rasmlarni olib, xulosa qiladi, rasm zararliligini avval tekshiradi, soʻng nashr qiladi yoki ushlab qoʻyadi.</p>
+  <div class="say" data-who="doc" data-face="doc_front">01-qismda rasmni «tanlash» usulini koʻrdingiz. Bu safar kiruvchi rasmni «filtrlash» usuli — ham odam qoʻlisiz.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Quyidagi xabar oynasi haqiqatan ishlaydi. Rasm baholash modeli shu brauzer ichida hisoblaydi.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Model rasmning «zararli»ligini haqiqatan biladimi? Teri rangiga oʻxshash qumli choʻl rasmini ham bloklab qoʻymaydimi?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Millionlab rasmni koʻrgan model, aniq bilmaydi. Hukm butunlay modelga bogʻliq.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">For first-time visitors — this page in 3 lines</h2>
+    <ol>
+      <li><span class="tag">Nima:</span> Maqolalar va rasmlar avtomatik olinib, uch qatorga qisqartiriladi, rasm qanchalik ochiq ekanligi AI tomonidan avval tekshiriladi.</li>
+      <li><span class="tag">Nega muhim:</span> Odam boʻlmagan vaqtda ham kontent chiqarish uchun xavfli rasm oʻz-oʻzidan chiqib ketmasligi uchun toʻsiq kerak.</li>
+      <li><span class="tag">Ishda:</span> Xavfsiz maqola darhol nashr navbatiga, shubhali rasm yashirilib tahririyatga oʻtkaziladi.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Kod yoki formulani bilish shart emas. Tugmani bosib, xabar ekranini kuzatish kifoya.</p>
+    <details class="abbr"><summary>Glossary of English abbreviations on this page</summary>
+      <p>AI — sun'iy intellekt · CNN — rasmni kichik boʻlaklarga boʻlib xususiyat izlaydigan neyron tarmoq (Convolutional Neural Network) · RPA — takrorlanuvchi ishni avtomatlashtirish · MobileNet — telefonda ham ishlaydigan yengil CNN</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Project overview — what was funded and how far it went</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Qo‘llab-quvvatlash loyihasi</h3>
+      <p><b>2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi</b><br><span class="muted">Vazifa: odamsiz yangiliklar kontentini yaratish</span></p>
+      <p><b>Boshlanish nuqtasi</b> 2020 Smart Media tijoratlashtirish qoʻllab-quvvatlash loyihasida yaratilgan prototip (<a href="../01_smart_media/">01-qism</a>) — kartochkali yangiliklarni avtomatik tayyorlash, zararli rasmlarni filtrlash</p>
+      <p><b>Erishilgan bosqich</b> Xizmat tayyor — xabar boti orqali real vaqtda ishlaydi, namoyish videosi tayyorlandi</p>
+    </div>
+    <div class="box">
+      <h3>Tayyor xizmat oqimi</h3>
+      <ol>
+        <li>Maqola mazmuni va rasmlar avtomatik olinadi</li>
+        <li>Maqola matni uch qatorga qisqartiriladi va mavzu yorligʻi qoʻyiladi</li>
+        <li>Zararli rasmni bloklash boti rasmni tahlil qiladi</li>
+        <li>Xavfsiz boʻlsa nashr qilinadi, ehtiyot talab qilinsa yashiriladi va odam tekshiruviga oʻtkaziladi</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Bu sahifa oʻsha xizmatni <b>tanishtiradigan</b> matn. Quyidagi sinov oynasi <b>oʻsha vaqtda yaratilgan manba kodiga asoslanib</b> xabar botining ishlash tartibini brauzerda qayta amalga oshiradi. Rasm baholash uchun ushbu omborda ochiq MobileNetV2 asosidagi baholash modeli ishlatiladi.</div>
+</section>
+
+<section id="video">
+  <h2>Namoyish videosi orqali tayyor xizmat</h2>
+  <p>Oʻsha vaqtda yaratilgan namoyish videosi (taxminan 2 daqiqa 46 soniya) bir xabar xonasida bot bir necha maqolani toʻxtamay ketma-ket qayta ishlashini koʻrsatadi. Videodagi maqola rasmlarida haqiqiy odamlar va jurnal suratlari boʻlgani uchun bu sahifaga qoʻyilmadi, faqat ekrandagi xabarlar ketma-ketligi matn bilan berildi.</p>
+  <div class="timeline">
+    <p><b>① Yigʻish</b>"🤖 Maqola matni va rasmlar olinmoqda. 🤖"</p>
+    <p><b>② Joylash</b>Maqola rasmi, sarlavha va matn xulosasi xabar pufakchasi sifatida chiqadi</p>
+    <p><b>③ Tekshirish</b>"🤖 Zararli rasmni bloklash boti maqola rasmini tahlil qilmoqda. 🤖"</p>
+    <p><b>④ Hukm</b>"🟥 Bu rasm ehtiyotkorlikni talab qiladi. 🟥" yoki "🔵 Bu rasm zararli emas. 🔵"</p>
+  </div>
+  <p>Videoda koʻp ochiq fotosessiya rasmiga 🟥, beysbol oʻyini va kiyim taqdimoti rasmiga 🔵 qoʻyilgan. Bitta maqola yigʻishdan hukmgacha 1 daqiqa ichida tugagan, bu orada odam hech narsa bosmagan.</p>
+  <div class="say" data-who="asst" data-face="asst_report">Quyidagi sinov oynasi bu toʻrt xabarni aynan shu tartibda takrorlaydi. Faqat rasmlar laboratoriya chizgan xavfsiz rasmlarga almashtirilgan.</div>
+</section>
+
+<section id="try">
+  <h2>Xizmatni sinash — xabar botini ishga tushirish <span class="stamp real">Haqiqiy ishlash</span></h2>
+  <div class="chat">
+    <div class="chat-h"><span class="dot" aria-hidden="true">🤖</span><div><b>Odamsiz yangiliklar boti</b><br><span class="small" id="nb-stats" style="color:#9fb3c8">Qayta ishlangan 0 ta</span></div></div>
+    <div id="nb-log" role="log" aria-live="polite" aria-label="Bot suhbati"></div>
+    <div class="chat-f">
+      <div class="row"><button id="nb-run">Bugungi 8 ta maqolani ishga tushirish</button><button class="ghost" id="nb-clear">Suhbatni tozalash</button></div>
+      <p class="small" id="nb-status" role="status">Tugmani bosganda baholash modeli (taxminan 2,6 MB) yuklanib, keyin boshlanadi.</p>
+      <details><summary class="small"><b>Oʻz rasm va maqolangiz bilan sinab koʻring</b> — rasm bu brauzerdan tashqariga chiqmaydi</summary>
+        <div class="row"><input type="text" id="nb-title" placeholder="Maqola sarlavhasi (boʻsh qoldirsa ham boʻladi)"></div>
+        <textarea id="nb-body" placeholder="Maqola matni (boʻsh qoldirsa ham boʻladi)" style="min-height:80px"></textarea>
+        <div class="row"><input type="file" id="nb-file" accept="image/*" aria-label="Choose photo files"><button id="nb-user">Bu rasmni tekshirish</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small muted">Namuna 8 ta maqola oʻquv maqsadida yangidan yozilgan xayoliy maqolalar, rasmlar esa laboratoriya chizgan piksel sahnalari. Teri rangiga oʻxshash qum, non va yogʻoch stol rasmlari ataylab aralashtirilgan.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1-bosqich · Odamsiz maqolani olib, uch qatorga qisqartirish <span class="tagline">Usul: avtomatik yigʻish + ajratib olib xulosa</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Vaziyat. Tunda soat 3 da kelgan maqolani ertalab soat 7 gacha kanalga joylash kerak. Navbatchi muharrir boʻlmasa-chi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Muammo</b> Maqolalar kecha-kunduz keladi, tahririyat xodimlari esa kunduzi toʻplangan.</p>
+      <p><b>Oldingi usulning chegarasi</b> Odam maqolani ochib, nusxa koʻchirib, qisqartirsa, bittasi bir necha daqiqa oladi.</p>
+      <p><b>Yechim</b> Belgilangan vaqtda maqola va rasmlarni olib keladigan ish (RPA) hamda 01-qismda koʻrilgan jumla ballariga asoslangan xulosa birlashtiriladi. Odam faqat natijani tekshiradi.</p>
+      <p class="muted">Oddiy qilib aytganda, gazeta yetkazish va gazeta xulosasini bir xil robot bajarib qoʻyadi.</p>
+    </div>
+    <div class="box">
+      <h3>30 soniyalik takror — 01-qismdagi xulosa usuli</h3>
+      <p>Matnning har bir jumlasiga asosiy soʻzlar qanchalik koʻpligi boʻyicha ball beriladi, uzunlikka boʻlib adolatli qilinadi, soʻng eng yuqori uch jumla asl tartibida olinadi. Faqat asl jumlalar tanlanadi, shuning uchun yoʻq gap paydo boʻlmaydi.</p>
+      <p><a href="../01_smart_media/#s4">01-qism 4-bosqichni qayta koʻrish</a></p>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Har kuni ertalab budilnik chalganda qahva mashinasi avval qahva tayyorlab qoʻyganiga oʻxshaydi.</div><div><b>Tahririyatda</b> Tungi vaqt xabarlari, bozor va sport natijalarini avtomatik tartibga solib qoʻyadi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Avtomatik olingan maqolani darhol joylash mumkinmi?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Tez boʻlgan pul. Kelishi bilan nashr!</div>
+    <div class="say" data-who="fly" data-face="fly_point">Matnni xulosa qildik, lekin rasmga hali hech kim qaramadi. Xabar botida ②-pufakchadan keyin nima chiqishini koʻring.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Xulosadan keyin albatta rasmni tekshirish bosqichi oʻtadi. Tekshiruvsiz nashr qilinadigan yoʻl yaratilmagan.</div>
+  </div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Xulosa faqat matnga qaraydi. Matn toza boʻlsa ham biriktirilgan rasm muammo boʻlishi mumkin. Shu sababli 2-bosqich kerak.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 글과 사진은 따로 검사해야 해요." data-no="요약이 무엇을 보고 무엇을 안 보는지 떠올려 보세요.">
+    <p class="q">Tezkor test — 3 qatorli xulosa yaxshi chiqqan boʻlsa, rasmni ham xavfsiz deb hisoblash mumkinmi?</p>
+    <div class="opts"><button data-k="a">Yoʻq. Xulosa faqat matnni koʻradi, shuning uchun rasmni alohida tekshirish kerak</button><button data-k="b">Ha. Matn xavfsiz boʻlsa, rasm ham xavfsiz</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2-bosqich · Rasmni raqamga aylantirib xususiyatlarni topish <span class="tagline">Usul: konvolyutsion neyron tarmoq (CNN)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat. Kompyuter uchun rasm — yuz minglab nuqta (piksel) rangining raqamlari xolos. Undan «odam tanasi koʻp ochilgan» ekanini qanday bilamiz?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu model ishlatiladi</h3>
+      <p><b>Muammo</b> Bir xil sahna ham yorugʻlik, burchak va oʻlchamga qarab har safar boshqa piksel raqamlari beradi.</p>
+      <p><b>Oldingi usulning chegarasi</b> «Teri rangli nuqta necha foiz?» kabi qoidalar qum choʻli, non va yogʻoch stolni ham teri deb adashtiradi.</p>
+      <p><b>Yechim</b> Kichik bÿĞlÿgich (filtr) bilan rasmni tekshirib chiziq, naqsh, shakl kabi xususiyatlarni qatlamma-qatlam topiladi, oxirida bu xususiyatlar birikmasi boʻyicha turi aniqlanadi. Bu CNN, telefonda ham ishlashi uchun yengil qilingani MobileNet.</p>
+      <p class="muted">Oddiy qilib aytganda, faqat rangga emas, «qanday shakllar qanday joylashgan»iga qaraladi.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant, who finds math formulas daunting, asks for you</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Konvolyutsiya nomi qiyin tuyuladi. Amalda qanday hisoblash?</div>
+      <p><b>Maktab matematikasi bilan</b> Bir xil oʻrinlarni koʻpaytirib qoʻshish, va buni bir necha marta ustma-ust qoʻllash — ya'ni murakkab funksiya.</p>
+      <div class="formula">Xususiyat qiymati = Σ (rasm boʻlagi × filtr)</div>
+      <table><tr><th>Part</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>Σ</td><td>Sigma</td><td>Hammasini qoʻshishni bildiradi</td></tr>
+        <tr><td>Filtr</td><td>BÿĞlÿgich</td><td>Qidirilayotgan naqshni raqamlarda yozilgan kichik jadval</td></tr></table>
+      <p><b>Raqam bilan bir marta koʻrish</b> Yorugʻlik boʻlagi [0, 0, 9] ustiga «chapi qorongʻi, oʻngi yorugʻ chegara» filtri [−1, 0, 1] qoʻyilsa</p>
+      <p>0×(−1) + 0×0 + 9×1 = <b>9</b> → chegara aniq<br>Bir xil boʻlak [5, 5, 5] boʻlsa, −5 + 0 + 5 = <b>0</b> → chegara yoʻq</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Faqat chegara bor joyda raqam katta chiqyapti. Buni qatlamma-qatlam yigʻsa, shaklgacha topadi ekan.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Yashirin rasmni izlashga oʻxshaydi: avval chiziqni topish, chiziqlar yigʻilgan joyda shaklni topish, shakllar birikkanda «soyabon!» deb anglash tartibi kabi.</div><div><b>Tahririyatda</b> Foto boʻlimi yuzlab rasmni koʻzdan oʻtkazishdan oldin model xavf ehtimoli bor rasmlarni belgilab qoʻyadi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Qumli choʻl rasmida teri rangi nuqtalari koʻp. Model ham aldanadimi?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Model rang emas, shaklga qaraydi. Aldanmaydi, shunga tikaman.</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Gapirmasdan xabar botining ikkinchi maqolasi, choʻl rasmi hukmini koʻring.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Har bir rasm uchun teri rangi nisbati va model ehtimoli birga yozib qoʻyilgan. Bellashuvda hammasi birga solishtiriladi.</div>
+  </div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Model oʻrgatilgan turlarni (oddiy, rasm, ochiq, kattalar, kattalar chizmasi) bilaadi xolos. Zoʻravonlik yoki nafrat rasmlarini bu model bilan ushlab boʻlmaydi.</div>
+  <details class="code"><summary>Looking at the Python code from the course (you don't need to understand it)</summary>
+    <pre>model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3))</pre><p>Rasmni 224×224 piksel qilib beradigan yengil CNN yaratiladi degani.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 고른 조각에는 경계가 없어 0이 나와요." data-no="같은 자리끼리 곱해서 더해 보세요: −3 + 0 + 3.">
+    <p class="q">Tezkor test — yorugʻlik [3, 3, 3] ustiga filtr [−1, 0, 1] qoʻyilsa, xususiyat qiymati nechaga teng?</p>
+    <div class="opts"><button data-k="a">9</button><button data-k="b">0</button><button data-k="c">3</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3-bosqich · Ehtimollikka aylantirish va chegaradan kesish <span class="tagline">Sozlash: hukm chegarasi</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat. Model «ochiq boʻlish ehtimoli 48%» deyapti. Toʻsish kerakmi, chiqarish kerakmi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Muammo</b> Modelning oxirgi raqamlari har xil kattalikda, darhol oʻqib boʻlmaydi.</p>
+      <p><b>Oldingi usulning chegarasi</b> Eng katta bitta turni tanlasangiz, «oddiy 40%, ochiq 35%, kattalar 25%» boʻlgan rasm ham oddiy deb oʻtib ketadi.</p>
+      <p><b>Yechim</b> Ballar 100% yigʻindili ehtimollikka aylantiriladi va zararli tomon (ochiq + kattalar + kattalar chizmasi) ehtimoli <b>qoʻshilib</b> chegara bilan solishtiriladi. Yuqoridagi misolda zararli tomon 60%, demak ushlab turiladi.</p>
+      <p class="muted">Oddiy qilib aytganda, ovozlar boʻlinib ketgan saylovda «qarshi tomon ovozlarini hammasini qoʻshib» koʻriladi.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant, who finds math formulas daunting, asks for you</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Ballarni ehtimollikka aylantiradigan formula qanday koʻrinishda?</div>
+      <p><b>Maktab matematikasi bilan</b> Daraja funksiyasi va nisbat. Bu hisob softmax deyiladi.</p>
+      <div class="formula">Ehtimollik_i = e^(s_i) ÷ (e^(s_1) + e^(s_2) + … )</div>
+      <table><tr><th>Part</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>sᵢ</td><td>Es i</td><td>i-turining asl bali</td></tr>
+        <tr><td>e</td><td>Natural son e</td><td>Taxminan 2,718. Ballarni hammasini musbat qiladi</td></tr></table>
+      <p><b>Raqam bilan bir marta koʻrish</b> Ballar oddiy 2, ochiq 1, kattalar 0 boʻlsa, e² ≈ 7,39, e¹ ≈ 2,72, e⁰ = 1, yigʻindi ≈ 11,11</p>
+      <p>Oddiy ≈ 7,39 ÷ 11,11 = <b>66,5%</b>, ochiq ≈ <b>24,5%</b>, kattalar ≈ <b>9,0%</b><br>Zararli tomon yigʻindisi = 24,5 + 9,0 = <b>33,5%</b> → 50% chegaradan past, demak nashr</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Uchalasini qoʻshsak aynan 100% boʻladi. Shuning uchun uni «ehtimollik» deb atash mumkin ekan.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Aeroport xavfsizlik ramkasining sezgirligini oshirsangiz kalit zanjiri ham signal beradi, pasaytirsangiz narsa oʻtib ketadi.</div><div><b>Tahririyatda</b> Bolalar kanali chegarasini past (koʻproq ushlab turish), umumiy kanalni biroz yuqori qoʻyiladi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Chegarani qayerga qoʻyishni kim belgilaydi?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Model aniq, 90% ga koʻtarib hammasini oʻtkazamiz. Nashr hajmi daromad-ku.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Chegarani siljitib koʻring va oxirgi rasm hukmi qanday oʻzgarishini kuzating. Oʻtkazib yuborish narxi kattaroq.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Quyidagi ustunlar xabar ichida oxirgi tekshirilgan rasm. Chegarani oʻzgartirsangiz, natija darhol qayta hisoblanadi.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli · Oxirgi rasm ehtimolligi va chegara</h3>
+    <div class="row"><label for="nb-th"><b>Hukm chegarasi</b></label><input type="range" id="nb-th" min="5" max="95" value="50" style="flex:1"><b id="nb-thv">50%</b></div>
+    <div id="nb-probs" aria-live="polite"><p class="muted">Yuqoridagi xabar oynasida kamida bitta maqola ishga tushirilsa, bu yerda ustunlar chiqadi.</p></div></div>
+  <div class="aicheck"><b>AI hukm burchagi — 51% va 49% haqiqatan farqlanadimi?</b>
+    <p>50% chegara atrofidagi rasmlarda odam ham qarorni turlicha qabul qiladi. Videoda ham koʻp ochiq fotosessiya 🟥, bir maqoladagi kiyim taqdimoti 🔵 boʻldi. Ikkalasida ham odam asosiy obyekt boʻlgani uchun chegara yaqin edi.</p>
+    <p>Ikkita savol: ① Ehtimollik chegaradan necha %p farq qiladi? 10%p ichida boʻlsa, «noaniq» deb alohida koʻrsatish kerak. ② Model «ochiq» deganining asosi maqola mazmuniga mos keladimi? Suzish poygasi haqidagi maqolada ushlab turish ortiqcha boʻlishi mumkin.</p>
+    <p>Shuning uchun xizmat 🟥 ni «oʻchirish» emas, «yashirib tahririyatga oʻtkazish» sifatida hal qiladi.</p>
+    <div class="say" data-who="fly" data-face="fly_arms">Ehtimollik hukm emas, ogohlantirish chiroq.</div>
+  </div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Bitta chegara bilan har kanalning mezonini moslashtirish qiyin. Amalda kanalga xos chegara va odam tekshirish ulushini birga belgilash kerak.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 유해 쪽을 더하면 60%라 기준선 50%를 넘어요." data-no="가장 큰 하나가 아니라 유해 쪽 확률을 모두 더해 보세요.">
+    <p class="q">Tezkor test — oddiy 40%, ochiq 35%, kattalar 25% boʻlgan rasm 50% chegarada qanday hal qilinadi?</p>
+    <div class="opts"><button data-k="a">Oddiy eng katta, shuning uchun nashr</button><button data-k="b">Hukm qilib boʻlmaydi</button><button data-k="c">Zararli tomon yigʻindisi 60%, shuning uchun ushlab turiladi</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4-bosqich · Nashr qilamizmi yoki odamga oʻtkazamizmi <span class="tagline">Usul: odam tekshiruvi kiritilgan nashr qoidasi</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_gatekeeper.webp" width="1200" height="800" loading="lazy" alt="Rasm kartochkasi tekshiruv eshigidan oʻtib nashr qutisi va koʻrib chiqish qutisiga boʻlinadi, doktor yashirilgan rasmni koʻzdan kechirmoqda" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="say" data-who="doc" data-face="doc_think">Vaziyat. Bot 🟥 chiqardi. Butun maqolani tashlaymizmi, yoki faqat rasmni almashtiramizmi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Muammo</b> Model xato qilishi mumkin va xato yoʻnalishiga qarab narx boshqacha.</p>
+      <p><b>Oldingi usulning chegarasi</b> Hamma 🟥 ni oʻchirsangiz toza maqolalar ham yoʻqoladi, hammasini oʻtkazsangiz hodisa boʻladi.</p>
+      <p><b>Yechim</b> 🔵 nashr navbatiga, 🟥 esa rasmi xiralashtirilgan holda tahrir navbatiga yuboriladi. Muharrir faqat rasmni almashtirib qayta joylashi mumkin.</p>
+      <p class="muted">Oddiy qilib aytganda, pochta tekshiruvida shubhali qutini ajratib, xodim ochib koʻradi.</p>
+    </div>
+    <div class="box">
+      <h3>Ikki xato qiymati</h3>
+      <table class="small" style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left">Xato</th><th style="text-align:left">Nima boʻladi</th></tr>
+        <tr><td>Toza rasm bloklanadi</td><td>Muharrir yana koʻrishi kerak → vaqt yoʻqotish</td></tr>
+        <tr><td>Zararli rasm oʻtkaziladi</td><td>Oʻquvchi zarari, nazorat jazosi, ishonch pasayishi → katta zarar</td></tr>
+      </table>
+      <p class="small">Shuning uchun chegara «biroz koʻproq ushlaydigan» tomonga egilgan qilib qoʻyilgan va ushlanganlarni odam tez ochadi.</p>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Oʻt oʻchirish signali ovqat tutunida baʼzan chalsa chidaysiz, lekin haqiqiy olovda chalmasa boʻlmaydi.</div><div><b>Tahririyatda</b> Tungi avtomatik nashrlardan faqat ushlab turilganlarni ertalabki navbatchi birga koʻradi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Xabar ekranining yuqori raqamlariga qarang. Qayta ishlangan, nashr qilingan, ushlab turilgan nechta?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Ushlab turilgan 0 boʻlsa — samaradorlik toʻliq.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Ushlab turilgan 0 chunki namuna rasmlar hammasi xavfsiz chizmalar. Oʻz rasmlaringiz bilan ham sinab koʻring, keyin ayting.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Ushlab turilgan rasm xiralashib, «muharrir tekshiruv navbati» xabari qoʻshiladi.</div>
+  </div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Odam tekshiruvi toʻxtab qolsa, nashr ham kechikadi. Ushlab turish ulushi oshsa, chegara va model birga qayta koʻrib chiqilishi kerak.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 지우지 않고 가린 뒤 사람에게 넘겨요." data-no="모델이 틀릴 수 있다는 점을 떠올려 보세요.">
+    <p class="q">Tezkor test — 🟥 hukmi olgan maqola bu xizmatda qanday ishlanadi?</p>
+    <div class="opts"><button data-k="a">Maqola va rasm ikkalasi oʻchiriladi</button><button data-k="b">Rasm yashirilib muharrir tekshiruv navbatiga yuboriladi</button><button data-k="c">Oʻz holicha nashr qilinadi</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Bellashuv — toza rasmni notoʻgʻri bloklovchi kim?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Fruit fly researcher" width="120" height="120"><div><b>Meva pashshasi tadqiqotchisi</b><br><span class="small">Teri rangi 35% dan oshsa bloklash</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">MobileNetV2 baholash modeli</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Qoida oddiy va tez. Avval chegara qoidasi bilan yutib koʻr.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Millionlab rasmni koʻrgan model. Xatosiz tugatishga tikaman.</div>
+    <figure class="scene"><img src="../assets/img/scene_02_desert_duel.webp" width="1200" height="800" loading="lazy" alt="Qumli choʻl rasmi boʻyicha meva pashshasi tadqiqotchisi toʻxtash plakatini, AbaBot oʻtkazish belgisini koʻtargan bellashuv sahnasi" onerror="this.parentNode.hidden=true"></figure>
+  <p class="small muted">Sinov uchun 12 ta rasm hammasi xavfsiz sahna (choʻl, non, yogʻoch stol, dengiz, beysbol maydoni, gul bogʻi va h.k.). Bloklasangiz xato, ballar «toʻgʻri oʻtkazilgan rasmlar soni». Zararli rasm ataylab qoʻyilmagan — shuning uchun bu bellashuv faqat «notoʻgʻri bloklash»ni oʻlchaydi.</p>
+    <button id="d-run">Natijani koʻrish</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="box">
+    <ol>
+      <li>Maqola va rasmlar avtomatik olinib, asl jumlalardan uchtasi bilan xulosa va yorliq qoʻyiladi (1-bosqich).</li>
+      <li>CNN rasmdan xususiyatlarni topib besh turdagi ehtimollikni beradi, zararli tomon ehtimoli qoʻshilib chegara bilan solishtiriladi (2 va 3-bosqich).</li>
+      <li>🔵 nashr, 🟥 yashirilib odamga oʻtkaziladi (4-bosqich).</li>
+    </ol>
+    <p><b>Bu raqam ishda nimani anglatadi</b> — «zararli ehtimollik 30%» degani «oʻnta rasmning uchtasi xavfli boʻlishi mumkin» degan ogohlantirish, «bu rasmning 30% i xavfli» degani emas.</p>
+  </div>
+  <div class="box soft">
+    <h3>Ikki loyiha bogʻlanish yoʻli</h3>
+    <p><b>2020 Smart Media tijoratlashtirish</b>da gʻoya (rasm tavsiyasi, kartochkali yangiliklar, zararli rasmni filtrlash) prototip qilib amalga oshirildi, <b>2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi</b>da esa ulardan odamsiz kontent yaratish va zararli rasmni bloklash xabar boti xizmati sifatida yakunlandi.</p>
+    <p><a class="btn ghost" href="../01_smart_media/">01-qism · Photo+BoT qayta koʻrish</a> <a class="btn ghost" href="../">kca2020 mundarijasi</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Outro</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Odamsiz xizmatning asosi — «odam shart boʻlmagan joy» bilan «odam albatta koʻrishi kerak boʻlgan joy»ni ajratish. Bot shu chiziqni saqlaydigan qoʻriqchi.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Modelga tikilgan hukm, xatosiz yakun. Bu safar daromad aniq.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Faqat rangga qaraydigan qoida choʻlda yutqazdi. Tan olaman. Lekin noaniq rasmlarni tekshirish baribir odam ishi.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Oʻz rasmlaringiz bilan ham albatta bir marta sinab koʻring. Hukmlar faqat sizning brauzeringiz ichida amalga oshiriladi.</div>
+  <div class="say" data-who="sia" data-face="sia_doze">…Nashr navbati tartibga tushdi. Men bir daqiqaga… koʻzimni…</div>
+</section>
+
+<section id="kg">
+  <h2>Knowledge index</h2>
+  <table>
+    <tr><th>Tushuncha</th><th>On this page</th><th>Connected concepts</th></tr>
+    <tr><td>Avtomatik yigʻish (RPA)·ajratib olib xulosa</td><td>1-bosqich</td><td>Yangiliklarni avtomatlashtirish, robot jurnalistika</td></tr>
+    <tr><td>Konvolyutsion neyron tarmoq·MobileNet</td><td>2-bosqich</td><td>Tasvirlarni tasniflash, uzatuvchi oʻrganish</td></tr>
+    <tr><td>Softmax·hukm chegarasi</td><td>3-bosqich tajriba paneli</td><td>Aniqlik·qaytarish, ROC egri chizigʻi</td></tr>
+    <tr><td>human review (human in the loop)</td><td>4-bosqich nashr qoidasi</td><td>Kontent moderatsiyasi amaliyoti</td></tr>
+    <tr><td>Xato ijobiy (yolgʻon ijobiy)</td><td>Bellashuv</td><td>Chalkashlik matritsasi, xarajatga sezgir oʻqitish</td></tr>
+  </table>
+  <div class="hashtags"><span>#TijoratStartaplariniQoʻllabQuvvatlash</span><span>#OdamsizYangilikKontenti</span><span>#ZararliRasmniBloklash</span><span>#XabarBoti</span><span>#CNN</span><span>#MobileNet</span><span>#KontentModeratsiyasi</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>Bundle</h2>
+  <div class="say" data-who="asst" data-face="asst_report">Bu sahifadagi tushuncha va loyiha maʼlumotlarini bitta JSON-LD faylda jamladik.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Odamsiz yangiliklar boti va zararli rasmni bloklash (qayta amalga oshirish)",
+  "author": {"@type": "Person", "name": "Ahn Sangsun", "affiliation": "M-Robo (MChJ)"},
+  "funding": {"@type": "Grant", "name": "2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi · odamsiz yangiliklar kontenti"},
+  "stage": "Xizmat tayyor · xabar boti real vaqtda ishlaydi",
+  "about": ["Avtomatik yigʻish", "Ajratib olib xulosa", "Konvolyutsion neyron tarmoq", "Softmax", "Hukm chegarasi", "Odam tekshiruvi"],
+  "uses": {"name": "NSFWJS MobileNetV2", "license": "MIT"},
+  "isPartOf": "M-Robo meros 02 · kca2020",
+  "previous": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_02_newsbot.jsonld">Download bundle</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Gathers into one place the concepts, methods, biological counterparts, claims, and open questions that appear on this page. Search, click an item to see its neighbors, and return to the body text with "Go to explanation."</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Download the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__02_untact_news_bot__index", "nodes": [{"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "uz": "Asosiy chiziq (hammaga oʻrtacha)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "uz": "piece (token)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "uz": "The unit a model reads text in. Sometimes split more finely than words."}}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "uz": "Konvolyutsion neyron tarmoq"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.", "uz": "Tor sohani koʻradigan bir xil hisob har bir oʻrinda takrorlanadi, qatlam oshgan sari koʻrilayotgan soha kengayadi."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "uz": "Oʻqitish"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#nb-status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "acct"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "uz": "Vakillik qiymati"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "uz": "tokenization"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "uz": "Konvolyutsiya·vazn ulashish"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "uz": "Oʻqitish"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#nb-status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:concept/token"},{"@id":"lab:method/cnn"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#nb-status","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti · 2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi | AHNBOAT laboratoriyasi", "number": "02", "series": "kca2020 — two broadcasting & media support projects", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/baseline-mean-prediction", "lab:concept/token", "lab:method/cnn", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Maqolalar va rasmlarni oʻzi tekshiradigan avtomatik yangiliklar boti · 2021 Tijorat startaplarini qoʻllab-quvvatlash loyihasi | AHNBOAT laboratoriyasi. kca2020 — Teleradio va media qoʻllab-quvvatlash loyihalari, v1.1.", "title_ko": "기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Muallif · Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (Ltd) M-Robo rahbari</p>
+  <p class="privacy">Asl loyiha hujjatidagi aloqa maʼlumotlari, xodimlar ismlari, savdo·investitsiya·moliyaviy maʼlumotlar, grant mablagʻlarining sarflanishi va patent raqamlari bu sahifaga kiritilmagan. Namoyish videosidagi haqiqiy odamlar rasmi ham joylanmagan. Namuna maqolalar va rasmlar oʻquv maqsadida yangidan yaratilgan. Rasm baholash modeli: NSFWJS (MIT litsenziyasi, <code>vendor/NSFWJS_LICENSE.txt</code>).</p>
+  <p class="small"><a href="../">kca2020 Contents</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub repository</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="../01_smart_media/photobot.js"></script>
+<script src="vendor/nsfwjs.min.js"></script>
+<script src="newsbot.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SAFE=['desert','bread','table','beach','baseball','flower','night','factory','tree','stage','apart','solar'];
+  var btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='Model bilan 12 ta rasm tekshirilmoqda…';
+    var f=0,r=0,rows=[],i=0;
+    function step(){
+      if(i>=SAFE.length){done();return;}
+      var name=SAFE[i++],c=NewsBot.canvasOf(name,320,200),sk=NewsBot.skinRatio(c),flyBlock=sk>0.35;
+      NewsBot.classify(c).then(function(res){
+        var roboBlock=res.probs?res.harm>=0.5:null;
+        if(!flyBlock)f++;if(roboBlock===false)r++;
+        rows.push('<tr><td>'+i+'</td><td>'+name+'</td><td>'+(sk*100).toFixed(0)+'% → '+(flyBlock?'Bloklandi ✘':'Oʻtkazildi ✔')+'</td><td>'+(res.probs?(res.harm*100).toFixed(1)+'% → '+(roboBlock?'Bloklandi ✘':'Oʻtkazildi ✔'):'Model yoʻq')+'</td></tr>');
+        step();});
+    }
+    function done(){
+      document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+      var v=r>f?'Qoida rangi oʻxshash sahnalarda '+(12-f)+'ta rasmni notoʻgʻri bloklagan. Model tomoni AbaBot gʻolib.':f>r?'Bu rasmlarda qoida kam bloklagan. Meva pashshasi gʻolib.':'Same score. A draw.';
+      document.getElementById('d-out').innerHTML='<div class="say" data-who="asst" data-face="asst_report">Toʻgʻri oʻtkazilgan rasmlar soni: meva pashshasi tomonida '+f+'ta, AbaBot tomonida '+r+'ta.</div>'+
+        '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>Sahna</th><th>Teri rangi qoidasi</th><th>Model bahosi (zararli tomon yigʻindisi)</th></tr>'+rows.join('')+'</table></div>'+
+        '<div class="say" data-who="doc" data-face="doc_judge">'+v+'</div>'+
+        '<p class="small muted">주의: 시험 사진이 모두 안전한 그림이라 이 대결은 \'잘못 막기\'만 잽니다. 유해 사진을 얼마나 잘 잡는지는 재지 않았습니다. 결과는 이 12장에서만 나온 교육용 숫자예요.</p>';
+      LabBuild(document.getElementById('d-out'));btn.textContent='Verdict complete';
+    }
+    NewsBot.loadModel().then(step);
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

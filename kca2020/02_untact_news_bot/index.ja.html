@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unmanned news bot that checks articles and photos by itself · 2021 Business Incubation Program for Untact Startups | AHNBOAT Lab</title>
+<meta name="description" content="(株)M-Roboが非対面スタートアップ育成事業で完成させた無人ニュースコンテンツのサービスと有害画像遮断ボットを紹介し、当時のソースコードをもとにブラウザ上で実際に動くように再実装したページ。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An unmanned news bot that checks articles and photos by itself">
+<meta property="og:description" content="Business Incubation Program for Untact Startups · Service complete. Try it directly in the messenger screen: collect article → 3-line summary → block harmful images → publish/hold.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#17212b}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c;color:#fff;font-size:15px}
+.chat-h .dot{width:34px;height:34px;border-radius:50%;background:#2f6ea5;display:grid;place-items:center;font-size:18px}
+#nb-log{height:520px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:min(560px,92%);display:flex;gap:8px;align-items:flex-end}
+.msg .mb{background:#182533;color:#e9eef3;border:1px solid #2b3a4c;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:15px;line-height:1.6}
+.msg .mt{font-size:11.5px;color:#7f91a4;white-space:nowrap}
+.msg.bad .mb{border-color:#e05252}.msg.ok .mb{border-color:#4f8fdc}
+.newscard .nimg{width:100%;height:auto;border-radius:8px;display:block}
+.newscard .nimg.blur{filter:blur(14px) grayscale(.6)}
+.newscard .nt{font-weight:700;margin:8px 0 4px}
+.newscard ul{margin:0;padding-left:18px;font-size:14px;color:#cfd8e2}
+.newscard .muted{color:#90a4b8}
+.chat-f{background:#fff;padding:12px 14px;border-top:1px solid var(--rule)}
+.timeline{border-left:3px solid var(--rule);margin:10px 0 10px 8px;padding-left:16px}
+.timeline p{margin:8px 0}
+.timeline b{display:inline-block;min-width:92px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사와 사진을 스스로 검사하는 무인 뉴스 봇","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["무인 뉴스 콘텐츠","유해 이미지 필터링","합성곱 신경망","비대면 스타트업 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Unmanned news bot that checks articles and photos by itself · 2021 Business Incubation Program for Untact Startups | AHNBOAT Lab">
+<meta name="dc.title" content="Unmanned news bot that checks articles and photos by itself · 2021 Business Incubation Program for Untact Startups | AHNBOAT Lab">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — 放送・メディア支援事業 2編">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 02</b>
+<nav aria-label="ページ内移動"><a href="#three">3-line summary</a><a href="#project">Project overview</a><a href="#video">Demo video</a><a href="#try">Try the service</a><a href="#s1">1 Collect·Summarize</a><a href="#s2">2 Photo→Numbers</a><a href="#s3">3 Probability·Threshold</a><a href="#s4">4 Publishing rules</a><a href="#duel">Duel</a><a href="#kg">Index</a><a href="../">Contents</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Cover illustration of the lab members gathered in front of the messenger bot screen and a shield"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo Legacy 02 · 2021 Business Incubation Program for Untact Startups</span>
+  <h1>An unmanned news bot that checks articles and photos by itself</h1>
+  <p class="sub">The stage where the service was completed. Without people, it fetches articles and photos, summarizes them, checks whether the photo is harmful first, and then publishes or holds it.</p>
+  <div class="say" data-who="doc" data-face="doc_front">In Part 01 we saw how to 'choose' photos. This time it's how to 'filter out' incoming photos — also without human hands.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">The messenger screen below really runs. The photo judgment model calculates directly inside this browser.</div>
+  <div class="say" data-who="fly" data-face="fly_point">The machine can tell whether a photo is 'harmful'? Won't it block a desert photo just because it has skin tones?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">A model that has seen millions of photos is sure to know. We're all-in on the model for the judgment.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">初めての方へ — このページを3行で</h2>
+    <ol>
+      <li><span class="tag">What:</span> It automatically fetches articles and photos, summarizes them in three lines, and first checks with AI whether the photo is sexually explicit.</li>
+      <li><span class="tag">Why it matters:</span> To post content even when no one is on duty, a device is essential to stop risky photos from going out as they are.</li>
+      <li><span class="tag">In work:</span> Safe articles go straight to the publishing queue; suspicious photos are covered and passed to an editor.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">You don't need to know code or formulas. Just press the button and watch the messenger screen.</p>
+    <details class="abbr"><summary>このページの英語略語の解説</summary>
+      <p>AI — artificial intelligence · CNN — a neural network that scans a photo in small pieces to find features (Convolutional Neural Network) · RPA — robotic process automation for repetitive work · MobileNet — a CNN made light enough to run even on phones</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>事業概要 — 何の支援を受け、どこまで作ったのか</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>支援事業</h3>
+      <p><b>2021 Business Incubation Program for Untact Startups</b><br><span class="muted">Task: Unmanned news content production</span></p>
+      <p><b>Starting point</b> The prototype made in the 2020 Smart Media Commercialization Support Program (<a href="../01_smart_media/">Part 01</a>) — automatic card-news production, harmful image filtering</p>
+      <p><b>Stage reached</b> Service completed — real-time operation as a messenger bot, demo video produced</p>
+    </div>
+    <div class="box">
+      <h3>Flow of the completed service</h3>
+      <ol>
+        <li>Automatically fetches article content and photos</li>
+        <li>Shortens the article to three lines and attaches a topic label</li>
+        <li>The harmful image blocking bot analyzes the photo</li>
+        <li>If safe, publish; if caution is needed, cover it and hand it to human review</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">This page is an <b>introduction</b> to that service. The demo below <b>is based on the source code made at the time</b>, re-implemented to run in the browser, showing the messenger bot's processing sequence. For photo judgment, the publicly available MobileNetV2-based judgment model is included in this repository and used.</div>
+</section>
+
+<section id="video">
+  <h2>The completed service, seen through the demo video</h2>
+  <p>The demo video made at the time (about 2 min 46 sec) shows the bot processing several articles one after another without pause in a single messenger chat room. Article photos in the video include real people and magazine pictorials, so they are not included here; only the sequence of messages shown on screen is written out in text.</p>
+  <div class="timeline">
+    <p><b>① Collect</b> "🤖 Fetching article content and photos. 🤖"</p>
+    <p><b>② Post</b> One article photo, title, and body summary appear as a speech bubble</p>
+    <p><b>③ Check</b> "🤖 The harmful image blocking bot is analyzing the article's photo. 🤖"</p>
+    <p><b>④ Judge</b> "🟥 This photo needs caution. 🟥" or "🔵 This photo is not a harmful image. 🔵"</p>
+  </div>
+  <p>In the video, 🟥 was attached to a pictorial photo with heavy exposure, and 🔵 to a baseball game photo and an outfit introduction photo. One article was finished from collection to judgment in under a minute, and during that time no human pressed anything.</p>
+  <div class="say" data-who="asst" data-face="asst_report">The demo below follows these four messages exactly. Only the photos have been swapped for safe pictures drawn by the lab.</div>
+</section>
+
+<section id="try">
+  <h2>Try the service — Run the messenger bot <span class="stamp real">Live run</span></h2>
+  <div class="chat">
+    <div class="chat-h"><span class="dot" aria-hidden="true">🤖</span><div><b>Unmanned News Bot</b><br><span class="small" id="nb-stats" style="color:#9fb3c8">Processed 0</span></div></div>
+    <div id="nb-log" role="log" aria-live="polite" aria-label="Bot chat"></div>
+    <div class="chat-f">
+      <div class="row"><button id="nb-run">Run 8 of today's articles</button><button class="ghost" id="nb-clear">Clear chat</button></div>
+      <p class="small" id="nb-status" role="status">Press the button to load the judgment model (about 2.6MB) and start.</p>
+      <details><summary class="small"><b>Try it with your own photo·article</b> — the photo never leaves this browser</summary>
+        <div class="row"><input type="text" id="nb-title" placeholder="Article title (optional)"></div>
+        <textarea id="nb-body" placeholder="Article body (optional)" style="min-height:80px"></textarea>
+        <div class="row"><input type="file" id="nb-file" accept="image/*" aria-label="写真ファイルを選ぶ"><button id="nb-user">Check this photo</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small muted">The 8 sample articles are fictional articles written newly for education, and the photos are pixel scenes drawn by the lab. Deliberately mixed in are drawings of sand, bread, and wooden desks that resemble skin tones.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Step 1 · Fetch articles without people and shorten them to three lines <span class="tagline">Method: automatic collection + extractive summary</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Scenario. An article comes in at 3 a.m. and must be posted to the channel before 7 a.m. What if there's no reporter on duty?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>Problem</b> Articles come in day and night, but editing staff are concentrated in daytime.</p>
+      <p><b>Limits of the previous method</b> If a person opens each article to copy, paste, and summarize, it takes several minutes per article.</p>
+      <p><b>Solution</b> Combine the work of fetching articles and photos at set times (RPA) with the sentence-score summary seen in Part 01. People only check the results.</p>
+      <p class="muted">Simply put, it's like the same robot doing both newspaper delivery and newspaper summarization.</p>
+    </div>
+    <div class="box">
+      <h3>30-second review — the summary method from Part 01</h3>
+      <p>Score each sentence of the body by how many topic words it contains, normalize by length to make it fair, and then use the three highest sentences in their original order. Since only original sentences are selected, no words are invented.</p>
+      <p><a href="../01_smart_media/#s4">Revisit Part 01 Step 4</a></p>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> It's like a coffee machine brewing coffee first whenever the morning alarm rings.</div><div><b>In a newsroom</b> Breaking news, market reports, and sports results from the early-morning hours are automatically organized in advance.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Can we publish the automatically fetched article as is?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Speed is money. Publish the moment it comes in!</div>
+    <div class="say" data-who="fly" data-face="fly_point">The text is summarized, but nobody has looked at the photo yet. Check what comes after speech bubble ② in the messenger.</div>
+    <div class="say" data-who="asst" data-face="asst_report">After summarization there is always a photo-check step. We did not build a path that publishes without a check.</div>
+  </div>
+  <div class="limit"><b>Limits of this step</b> Summarization only looks at the text. Even if the article text is fine, an attached photo can be a problem. That's why Step 2 is needed.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 글과 사진은 따로 검사해야 해요." data-no="요약이 무엇을 보고 무엇을 안 보는지 떠올려 보세요.">
+    <p class="q">Check quiz — If the 3-line summary went well, can we consider the photo safe too?</p>
+    <div class="opts"><button data-k="a">No. Summarization looks only at the text, so the photo must be checked separately</button><button data-k="b">Yes. If the text is safe, the photo is safe too</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Step 2 · Turn the photo into numbers and find features <span class="tagline">Method: convolutional neural network (CNN)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Scenario. To a computer, a photo is just hundreds of thousands of color numbers for dots (pixels). How do we find 'a lot of human body is exposed' from that?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this model is used</h3>
+      <p><b>Problem</b> Even the same scene has different brightness, angles, and sizes, so the pixel numbers change every time.</p>
+      <p><b>Limits of the previous method</b> Rules like 'what percentage of pixels are skin-colored' mistake desert sand, bread, and wooden desks for skin.</p>
+      <p><b>Solution</b> Scan the photo with a small magnifier (filter) to find features like lines, patterns, and shapes layer by layer, and finally guess the category from the combination of those features. This is a CNN, and MobileNet is a version made light enough to run on phones.</p>
+      <p class="muted">Simply put, instead of looking only at colors, it looks at 'which shapes gathered in what way'.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">The name 'convolution' is hard already. What calculation does it actually involve?</div>
+      <p><b>Seen through school math</b> It's multiplying the same positions and adding, then composing that repeatedly many times.</p>
+      <div class="formula">Feature value = Σ (photo patch × filter)</div>
+      <table><tr><th>部品</th><th>読み方</th><th>意味</th></tr>
+        <tr><td>Σ</td><td>Sigma</td><td>A sign meaning 'add them all'</td></tr>
+        <tr><td>Filter</td><td>Magnifier</td><td>A small table with numbers written for the pattern you want to find</td></tr></table>
+      <p><b>Try it with numbers once</b> If you place the filter [−1, 0, 1] — 'left dark, right bright edge' — over the brightness patch [0, 0, 9]</p>
+      <p>0×(−1) + 0×0 + 9×1 = <b>9</b> → clear edge<br>If the chosen patch is [5, 5, 5], then −5 + 0 + 5 = <b>0</b> → no edge</p>
+      <div class="say" data-who="asst" data-face="asst_spark">The number grows only where there is an edge. So if you stack these layers, it finds shapes too.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> It's like the order in a hidden-picture puzzle: first find lines, then find shapes where lines gather, and when shapes gather, recognize 'an umbrella!'</div><div><b>In a newsroom</b> Before the photo desk scans hundreds of photos, the model first marks the risky candidates.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Desert photos have lots of skin-colored dots. Will the model be fooled?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">The model looks at shapes, not colors. I bet it won't be fooled.</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Don't just talk about it — look at the messenger's second article, the desert photo judgment.</div>
+    <div class="say" data-who="asst" data-face="asst_report">For each photo, we recorded both the skin-tone ratio and the model probability. We compare them all at once in the duel.</div>
+  </div>
+  <div class="limit"><b>Limits of this step</b> The model only knows the categories it learned (ordinary photos, drawings, sexy, adult, adult drawings). It cannot filter photos of violence or hate expressions with this model.</div>
+  <details class="code"><summary>講義のPythonコードで見ると（分からなくても大丈夫です）</summary>
+    <pre>model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3))</pre><p>It means a light CNN that takes photos resized to 224×224 pixels.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 고른 조각에는 경계가 없어 0이 나와요." data-no="같은 자리끼리 곱해서 더해 보세요: −3 + 0 + 3.">
+    <p class="q">Check quiz — If you place the filter [−1, 0, 1] over brightness [3, 3, 3], what is the feature value?</p>
+    <div class="opts"><button data-k="a">9</button><button data-k="b">0</button><button data-k="c">3</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Step 3 · Convert to probabilities and cut at the threshold <span class="tagline">Setting: judgment threshold</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Scenario. If the model says "48% probability of being sexually explicit," should we block it or let it through?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>Problem</b> The model's final numbers vary in size and can't be read directly.</p>
+      <p><b>Limits of the previous method</b> Picking only the single largest category would pass a photo with 'ordinary 40%, sexy 35%, adult 25%' as ordinary.</p>
+      <p><b>Solution</b> Convert the scores into probabilities that sum to 100%, <b>add</b> the harmful-side probabilities (sexy + adult + adult drawing), and compare with the threshold. In the example above, the harmful side is 60%, so it is held.</p>
+      <p class="muted">Simply put, it's like adding up all the opposing votes in a split election.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">What does the formula that turns scores into probabilities look like?</div>
+      <p><b>Seen through school math</b> It's an exponential function and a ratio. This calculation is called softmax.</p>
+      <div class="formula">Probabilityᵢ = eˢⁱ ÷ (eˢ¹ + eˢ² + … )</div>
+      <table><tr><th>部品</th><th>読み方</th><th>意味</th></tr>
+        <tr><td>sᵢ</td><td>S i</td><td>Raw score for the i-th category</td></tr>
+        <tr><td>e</td><td>Natural constant e</td><td>About 2.718. Turns all scores into positive numbers</td></tr></table>
+      <p><b>Try it with numbers once</b> If scores are ordinary 2, sexy 1, adult 0, then e² ≈ 7.39, e¹ ≈ 2.72, e⁰ = 1, sum ≈ 11.11</p>
+      <p>Ordinary ≈ 7.39 ÷ 11.11 = <b>66.5%</b>, sexy ≈ <b>24.5%</b>, adult ≈ <b>9.0%</b><br>Harmful-side sum = 24.5 + 9.0 = <b>33.5%</b> → below the 50% threshold, so published</p>
+      <div class="say" data-who="asst" data-face="asst_spark">The three add up to exactly 100%. So it can be called a 'probability'.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> Raising the sensitivity of an airport security gate makes even a keychain beep, while lowering it lets items slip through.</div><div><b>In a newsroom</b> For a children's channel the threshold is set low (more holds), and for a general channel slightly higher.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Who decides where the threshold goes?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">The model is accurate, so let's raise it to about 90% and let everything through. Sales come from publishing volume.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Move the threshold and watch how the final photo judgment changes. The cost of missing is bigger.</div>
+    <div class="say" data-who="asst" data-face="asst_report">The bars below are the last photo checked in the messenger. When you change the threshold, the conclusion is recalculated right away.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel · Probabilities and threshold for the last photo</h3>
+    <div class="row"><label for="nb-th"><b>Judgment threshold</b></label><input type="range" id="nb-th" min="5" max="95" value="50" style="flex:1"><b id="nb-thv">50%</b></div>
+    <div id="nb-probs" aria-live="polite"><p class="muted">If you run one or more articles in the messenger above, bars will appear here.</p></div></div>
+  <div class="aicheck"><b>AI judgment corner — Are 51% and 49% really different?</b>
+    <p>Photos sitting just above and below the 50% threshold are often ones where even humans disagree. In the demo video, a pictorial with heavy exposure was split as 🟥, while an outfit introduction photo from the same article batch was 🔵. Both are photos centered on people, so the boundary was close.</p>
+    <p>Two questions to check: ① How many %p is the probability from the threshold? Within 10%p, it should be marked separately as 'ambiguous'. ② Does the model's basis for calling it 'sexy' fit the article context? For a swimming competition article, holding might be excessive.</p>
+    <p>So the service handles 🟥 not as 'delete' but as 'cover and hand to an editor'.</p>
+    <div class="say" data-who="fly" data-face="fly_arms">A probability is not a verdict — it's a warning light.</div>
+  </div>
+  <div class="limit"><b>Limits of this step</b> A single threshold makes it hard to match different standards across channels. In practice, per-channel thresholds and the human review ratio must be set together.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 유해 쪽을 더하면 60%라 기준선 50%를 넘어요." data-no="가장 큰 하나가 아니라 유해 쪽 확률을 모두 더해 보세요.">
+    <p class="q">Check quiz — A photo with ordinary 40%, sexy 35%, adult 25%: what happens at the 50% threshold?</p>
+    <div class="opts"><button data-k="a">Published, since ordinary is the largest</button><button data-k="b">Cannot judge</button><button data-k="c">Held, since the harmful-side sum is 60%</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Step 4 · Publish it, or pass it to a person? <span class="tagline">Method: publishing rules with human review</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_gatekeeper.webp" width="1200" height="800" loading="lazy" alt="Photo cards pass through the check gate and are split into a publish box and a review box, with a professor looking closely at the covered photo" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="say" data-who="doc" data-face="doc_think">Scenario. The bot raised 🟥. Should we throw out the whole article, or just change the photo?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>Problem</b> The model can be wrong, and the cost depends on the direction of the error.</p>
+      <p><b>Limits of the previous method</b> Deleting every 🟥 also removes perfectly fine articles, and publishing everything causes accidents.</p>
+      <p><b>Solution</b> 🔵 goes to the publishing queue, while 🟥 is sent to the editor review queue with the photo blurred. The editor can change only the photo and post it again.</p>
+      <p class="muted">Simply put, it's like a courier inspection where only the suspicious box is pulled aside for a staff member to open.</p>
+    </div>
+    <div class="box">
+      <h3>The value of the two kinds of mistakes</h3>
+      <table class="small" style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left">Mistake</th><th style="text-align:left">What happens</th></tr>
+        <tr><td>Blocking a perfectly fine photo</td><td>Editor must look again → time lost</td></tr>
+        <tr><td>Letting a harmful photo through</td><td>Harm to readers, broadcast sanctions, loss of trust → big loss</td></tr>
+      </table>
+      <p class="small">So the threshold is set to lean toward 'blocking a bit more', and people quickly release what was blocked.</p>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> It's like tolerating a fire alarm going off now and then at cooking smoke, but never being able to let it stay silent for a real fire.</div><div><b>In a newsroom</b> Among the automatically published overnight items, only the held ones are checked together by the morning shift.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Look at the numbers at the top of the messenger screen. How many were processed, published, and held?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">If held is zero, that's perfect efficiency.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Held is zero because the samples are all safe pictures. Try it with your own photos and then tell me.</div>
+    <div class="say" data-who="asst" data-face="asst_report">A held photo is blurred and gets a 'waiting in the editor review queue' message.</div>
+  </div>
+  <div class="limit"><b>Limits of this step</b> If human review backs up, publishing backs up too. When the hold ratio rises, both the threshold and the model must be reviewed together.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 지우지 않고 가린 뒤 사람에게 넘겨요." data-no="모델이 틀릴 수 있다는 점을 떠올려 보세요.">
+    <p class="q">Check quiz — How is an article that received a 🟥 judgment handled in this service?</p>
+    <div class="opts"><button data-k="a">Delete both the article and the photo</button><button data-k="b">Cover the photo and send it to the editor review queue</button><button data-k="c">Publish it as is</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Duel — Who wrongly blocks a safe photo?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="ショウジョウバエ研究員" width="120" height="120"><div><b>Ms. Drosophila Researcher</b><br><span class="small">Block when skin-tone ratio exceeds 35%</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="アバボット" width="120" height="120"><div><b>Abacus Bot</b><br><span class="small">MobileNetV2 judgment model</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">The rule is simple and fast. Win on the threshold rule first and come back.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">It's a model that has seen millions of photos. I bet on zero false positives.</div>
+    <figure class="scene"><img src="../assets/img/scene_02_desert_duel.webp" width="1200" height="800" loading="lazy" alt="A scene where, over a desert photo, the drosophila researcher raises a stop sign and the abacus bot raises a pass signal" onerror="this.parentNode.hidden=true"></figure>
+  <p class="small muted">All 12 test photos are safe scenes (desert, bread, wooden desk, beach, baseball field, flower garden, etc.). Blocking them is wrong, and the score is 'the number of photos correctly let through'. Harmful photos were deliberately not included — so this duel only penalizes 'wrongly blocking'.</p>
+    <button id="d-run">結果を見る</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>まとめ</h2>
+  <div class="box">
+    <ol>
+      <li>Automatically fetches articles and photos, summarizes them into three original sentences, and attaches labels (Step 1).</li>
+      <li>The CNN finds features in the photo to output five category probabilities, sums the harmful-side probabilities, and compares them with the threshold (Steps 2·3).</li>
+      <li>🔵 is published; 🟥 is covered and passed to a person (Step 4).</li>
+    </ol>
+    <p><b>What this number means in practice</b> — A 'harmful probability of 30%' is a warning that "about three in ten photos like this could be risky," not that "30% of this photo is harmful."</p>
+  </div>
+  <div class="box soft">
+    <h3>How the two projects connect</h3>
+    <p>In the <b>2020 Smart Media Commercialization</b> program, we implemented the idea (photo recommendation, card news, harmful image filtering) as a prototype, and in the <b>2021 Untact Startup Incubation Program</b> we completed a messenger-bot service that covers unmanned content production and harmful image blocking among them.</p>
+    <p><a class="btn ghost" href="../01_smart_media/">Revisit Part 01 · Photo+BoT</a> <a class="btn ghost" href="../">kca2020 Contents</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>アウトロ</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">The core of an unmanned service is to separate 'where people aren't needed' from 'where people must look'. The bot is the gatekeeper that keeps that line.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Bet on the model, finished without false positives. This round is a profit lock.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">The color-only rule lost on the desert. I admit it. Still, checking borderline photos is a human's job.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Be sure to run it with your own photos. All judgments happen only inside your browser.</div>
+  <div class="say" data-who="sia" data-face="sia_doze">…The publishing queue is cleared. I'll just rest my eyes for a moment…</div>
+</section>
+
+<section id="kg">
+  <h2>知識索引</h2>
+  <table>
+    <tr><th>概念</th><th>このページで</th><th>つながる概念</th></tr>
+    <tr><td>Automatic collection (RPA)·Extractive summary</td><td>Step 1</td><td>News automation, robot journalism</td></tr>
+    <tr><td>Convolutional neural network·MobileNet</td><td>Step 2</td><td>Image classification, transfer learning</td></tr>
+    <tr><td>Softmax·Judgment threshold</td><td>Step 3 experiment panel</td><td>Precision·recall, ROC curve</td></tr>
+    <tr><td>人による確認（ヒューマン・イン・ザ・ループ）</td><td>Step 4 publishing rules</td><td>Content moderation operations</td></tr>
+    <tr><td>False positive</td><td>Duel</td><td>Confusion matrix, cost-sensitive learning</td></tr>
+  </table>
+  <div class="hashtags"><span>#BusinessIncubationProgramForUntactStartups</span><span>#UnmannedNewsContent</span><span>#HarmfulImageBlocking</span><span>#MessengerBot</span><span>#CNN</span><span>#MobileNet</span><span>#ContentModeration</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>まとめパッケージ</h2>
+  <div class="say" data-who="asst" data-face="asst_report">The concepts and project information on this page are bundled in a single JSON-LD file.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Unmanned news bot and harmful image blocking (re-implementation)",
+  "author": {"@type": "Person", "name": "Ahn Sangsun", "affiliation": "M-Robo Co., Ltd."},
+  "funding": {"@type": "Grant", "name": "2021 Business Incubation Program for Untact Startups · Unmanned news content production"},
+  "stage": "Service complete · real-time messenger bot operation",
+  "about": ["Automatic collection", "Extractive summary", "Convolutional neural network", "Softmax", "Judgment threshold", "Human review"],
+  "uses": {"name": "NSFWJS MobileNetV2", "license": "MIT"},
+  "isPartOf": "M-Robo Legacy 02 · kca2020",
+  "previous": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_02_newsbot.jsonld">まとめパッケージをダウンロード</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物との対応、主張、未解決の問いを一か所にまとめた。検索し、項目を押して隣の関係を見て、「説明を見に行く」で本文に戻れる。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルとしてダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__02_untact_news_bot__index", "nodes": [{"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "ja": "Baseline (average for everyone)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "ja": "部品（トークン）"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "ja": "モデルが文章を読む単位。単語より細かく分けられることもある。"}}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "ja": "Convolutional neural network"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.", "ja": "The same computation that looks only at a narrow area is repeated at every position, and the range each layer sees widens as you go up the layers."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ja": "Education"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#nb-status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "acct"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ja": "Representative value"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "ja": "トークン化"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "ja": "Convolution·weight sharing"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ja": "Education"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#nb-status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:concept/token"},{"@id":"lab:method/cnn"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#nb-status","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Unmanned news bot that checks articles and photos by itself · 2021 Business Incubation Program for Untact Startups | AHNBOAT Lab", "number": "02", "series": "kca2020 — 放送・メディア支援事業 2編", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/baseline-mean-prediction", "lab:concept/token", "lab:method/cnn", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Unmanned news bot that checks articles and photos by itself · 2021 Business Incubation Program for Untact Startups | AHNBOAT Lab. kca2020 — Broadcasting·Media Support Programs, two parts, v1.1.", "title_ko": "기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>文 · 安相善（<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>） · (株)M-Robo 代表</p>
+  <p class="privacy">Contact details, member names, sales, investment, and financial information, grant expenditure records, and patent application numbers from the original project documents are not included on this page. Photos of real people from the demo video are also not included. The sample articles and drawings are newly made for education. Photo judgment model: NSFWJS (MIT license, <code>vendor/NSFWJS_LICENSE.txt</code>).</p>
+  <p class="small"><a href="../">kca2020 目次</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub リポジトリ</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="../01_smart_media/photobot.js"></script>
+<script src="vendor/nsfwjs.min.js"></script>
+<script src="newsbot.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SAFE=['desert','bread','table','beach','baseball','flower','night','factory','tree','stage','apart','solar'];
+  var btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='Checking 12 photos with the model…';
+    var f=0,r=0,rows=[],i=0;
+    function step(){
+      if(i>=SAFE.length){done();return;}
+      var name=SAFE[i++],c=NewsBot.canvasOf(name,320,200),sk=NewsBot.skinRatio(c),flyBlock=sk>0.35;
+      NewsBot.classify(c).then(function(res){
+        var roboBlock=res.probs?res.harm>=0.5:null;
+        if(!flyBlock)f++;if(roboBlock===false)r++;
+        rows.push('<tr><td>'+i+'</td><td>'+name+'</td><td>'+(sk*100).toFixed(0)+'% → '+(flyBlock?'Blocked ✘':'Passed ✔')+'</td><td>'+(res.probs?(res.harm*100).toFixed(1)+'% → '+(roboBlock?'Blocked ✘':'Passed ✔'):'No model')+'</td></tr>');
+        step();});
+    }
+    function done(){
+      document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+      var v=r>f?'The rule wrongly blocked photos with similar colors '+(12-f)+'photos. Abacus bot wins on the model side.':f>r?'In these pictures the rule blocked less. Drosophila wins.':'同点。引き分け。';
+      document.getElementById('d-out').innerHTML='<div class="say" data-who="asst" data-face="asst_report">Photos correctly passed: drosophila side '+f+', abacus bot side '+r+' photos.</div>'+
+        '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>Scene</th><th>Skin-tone rule</th><th>Judgment model (harmful-side sum)</th></tr>'+rows.join('')+'</table></div>'+
+        '<div class="say" data-who="doc" data-face="doc_judge">'+v+'</div>'+
+        '<p class="small muted">Note: All test photos are safe pictures, so this duel only penalizes \'wrongly blocking\'. It did not measure how well harmful photos are caught. Results are educational numbers from these 12 photos only.</p>';
+      LabBuild(document.getElementById('d-out'));btn.textContent='判定完了';
+    }
+    NewsBot.loadModel().then(step);
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

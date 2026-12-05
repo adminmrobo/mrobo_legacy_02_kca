@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot tin tức tự kiểm tra bài viết và ảnh · Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021 | Phòng nghiên cứu AHNBOAT</title>
+<meta name="description" content="(주)M-Robo가 비대면 스타트업 육성사업에서 완성한 무인 뉴스 콘텐츠 서비스와 유해 이미지 차단 봇을 소개하고, 당시 소스코드를 바탕으로 브라우저에서 실제로 돌아가게 다시 구현한 페이지.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Robot tin tức tự kiểm tra bài viết và ảnh">
+<meta property="og:description" content="Doanh nghiệp khởi nghiệp không tiếp xúc (phi trực tiếp) · giai đoạn hoàn thiện dịch vụ. Thu thập tin → tóm tắt 3 dòng → chặn ảnh độc hại → đăng/giữ lại, hãy tự thử trực tiếp trên màn hình tin nhắn.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#17212b}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c;color:#fff;font-size:15px}
+.chat-h .dot{width:34px;height:34px;border-radius:50%;background:#2f6ea5;display:grid;place-items:center;font-size:18px}
+#nb-log{height:520px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:min(560px,92%);display:flex;gap:8px;align-items:flex-end}
+.msg .mb{background:#182533;color:#e9eef3;border:1px solid #2b3a4c;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:15px;line-height:1.6}
+.msg .mt{font-size:11.5px;color:#7f91a4;white-space:nowrap}
+.msg.bad .mb{border-color:#e05252}.msg.ok .mb{border-color:#4f8fdc}
+.newscard .nimg{width:100%;height:auto;border-radius:8px;display:block}
+.newscard .nimg.blur{filter:blur(14px) grayscale(.6)}
+.newscard .nt{font-weight:700;margin:8px 0 4px}
+.newscard ul{margin:0;padding-left:18px;font-size:14px;color:#cfd8e2}
+.newscard .muted{color:#90a4b8}
+.chat-f{background:#fff;padding:12px 14px;border-top:1px solid var(--rule)}
+.timeline{border-left:3px solid var(--rule);margin:10px 0 10px 8px;padding-left:16px}
+.timeline p{margin:8px 0}
+.timeline b{display:inline-block;min-width:92px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사와 사진을 스스로 검사하는 무인 뉴스 봇","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["무인 뉴스 콘텐츠","유해 이미지 필터링","합성곱 신경망","비대면 스타트업 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Robot tin tức tự kiểm tra bài viết và ảnh · Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021 | Phòng nghiên cứu AHNBOAT">
+<meta name="dc.title" content="Robot tin tức tự kiểm tra bài viết và ảnh · Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021 | Phòng nghiên cứu AHNBOAT">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — Hai chương trình hỗ trợ phát thanh·truyền thông">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 02</b>
+<nav aria-label="Di chuyển trong trang"><a href="#three">Tóm tắt 3 dòng</a><a href="#project">Tổng quan dự án</a><a href="#video">Video trình diễn</a><a href="#try">Trải nghiệm dịch vụ</a><a href="#s1">1 Thu thập·tóm tắt</a><a href="#s2">2 Ảnh→số</a><a href="#s3">3 Xác suất·ngưỡng</a><a href="#s4">4 Quy tắc đăng</a><a href="#duel">Đối đầu</a><a href="#kg">Chỉ mục</a><a href="../">Mục lục</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Ảnh bìa: các thành viên phòng nghiên cứu tụ tập trước màn hình bot tin nhắn và tấm khiên"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo Di sản 02 · Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021</span>
+  <h1>Robot tin tức tự kiểm tra bài viết và ảnh</h1>
+  <p class="sub">Giai đoạn đã hoàn thiện dịch vụ. Không cần người, bot tự lấy bài viết và ảnh, tóm tắt, kiểm tra ảnh có độc hại không rồi mới đăng hoặc giữ lại.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Ở bài 01 chúng ta đã thấy cách 'chọn' ảnh. Lần này là cách 'lọc' ảnh đến, cũng không cần tay người.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Màn hình tin nhắn bên dưới chạy thật. Mô hình phân loại ảnh tính toán trực tiếp ngay trong trình duyệt này.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Máy biết ảnh có 'độc hại' không? Ảnh sa mạc có màu da cũng bị chặn sao?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Mô hình đã xem hàng triệu ảnh thì chắc chắn. Mọi phán đoán dồn hết vào mô hình.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Dành cho người mới — Trang này trong 3 dòng</h2>
+    <ol>
+      <li><span class="tag">Làm gì:</span> Tự động lấy bài viết và ảnh, tóm tắt thành ba dòng, và AI kiểm tra trước xem ảnh có khiêu dâm không.</li>
+      <li><span class="tag">Vì sao quan trọng:</span> Muốn đăng nội dung cả khi không có người trực, phải có cơ chế ngăn ảnh nguy hiểm đi thẳng ra ngoài.</li>
+      <li><span class="tag">Trong công việc:</span> Bài an toàn đưa thẳng vào hàng chờ đăng; ảnh đáng ngờ được che và chuyển cho biên tập viên.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Không cần biết mã hay công thức. Chỉ cần bấm nút và theo dõi màn hình tin nhắn cũng được.</p>
+    <details class="abbr"><summary>Chú giải các chữ viết tắt tiếng Anh trên trang này</summary>
+      <p>AI — Trí tuệ nhân tạo · CNN — Mạng nơ-ron quét ảnh bằng các mảnh nhỏ để tìm đặc trưng (Convolutional Neural Network) · RPA — Tự động hóa công việc lặp lại · MobileNet — CNN được làm nhẹ để chạy được cả trên điện thoại</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Tổng quan dự án — Được hỗ trợ điều gì và đã làm đến đâu</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Dự án hỗ trợ</h3>
+      <p><b>Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021</b><br><span class="muted">Đề tài: Sản xuất nội dung tin tức không người</span></p>
+      <p><b>Điểm xuất phát</b> Nguyên mẫu làm trong chương trình Thương mại hóa Smart Media 2020 (<a href="../01_smart_media/">bài 01</a>) — tự động sản xuất thẻ tin, lọc ảnh độc hại</p>
+      <p><b>Đích đến</b> Hoàn thiện dịch vụ — chạy thời gian thực trên bot tin nhắn, làm video trình diễn</p>
+    </div>
+    <div class="box">
+      <h3>Luồng dịch vụ đã hoàn thiện</h3>
+      <ol>
+        <li>Tự động lấy nội dung bài viết và ảnh</li>
+        <li>Rút nội dung bài thành ba dòng và gắn nhãn chủ đề</li>
+        <li>Bot chặn ảnh độc hại phân tích ảnh</li>
+        <li>An toàn thì đăng, cần chú ý thì che và chuyển cho người xác nhận</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Trang này <b>giới thiệu</b> dịch vụ đó. Khu trải nghiệm bên dưới là bản <b>tái hiện bằng trình duyệt dựa trên mã nguồn lúc đó</b>, mô phỏng thứ tự xử lý của bot tin nhắn. Phần phán định ảnh dùng mô hình phân loại dựa trên MobileNetV2 công khai, được đặt sẵn trong kho lưu trữ này.</div>
+</section>
+
+<section id="video">
+  <h2>Dịch vụ hoàn thiện qua video trình diễn</h2>
+  <p>Video trình diễn lúc đó (khoảng 2 phút 46 giây) ghi lại cảnh bot liên tục xử lý nhiều bài trong một phòng chat. Vì ảnh bài trong video có người thật và ảnh bìa tạp chí nên trang này không đưa vào, chỉ chép lại thứ tự tin nhắn trên màn hình.</p>
+  <div class="timeline">
+    <p><b>① Thu thập</b>"🤖 Đang lấy nội dung bài và ảnh. 🤖"</p>
+    <p><b>② Đăng</b> Một ảnh bài, tiêu đề và tóm tắt nội dung hiện lên dạng bong bóng</p>
+    <p><b>③ Kiểm tra</b>"🤖 Bot chặn ảnh độc hại đang phân tích ảnh của bài. 🤖"</p>
+    <p><b>④ Phán định</b>"🟥 Ảnh này cần chú ý. 🟥" hoặc "🔵 Ảnh này không phải ảnh độc hại. 🔵"</p>
+  </div>
+  <p>Trong video, ảnh hình ảnh lộ nhiều được gắn 🟥, ảnh trận bóng chày hay giới thiệu trang phục được gắn 🔵. Một bài được xử lý từ thu thập đến phán định trong chưa đầy một phút, trong lúc đó không ai bấm gì.</p>
+  <div class="say" data-who="asst" data-face="asst_report">Khu trải nghiệm bên dưới đi theo đúng bốn tin nhắn này. Chỉ có ảnh được thay bằng tranh an toàn do phòng nghiên cứu vẽ.</div>
+</section>
+
+<section id="try">
+  <h2>Trải nghiệm — Chạy bot tin nhắn <span class="stamp real">Chạy thật</span></h2>
+  <div class="chat">
+    <div class="chat-h"><span class="dot" aria-hidden="true">🤖</span><div><b>Robot tin tức không người</b><br><span class="small" id="nb-stats" style="color:#9fb3c8">Đã xử lý 0 bài</span></div></div>
+    <div id="nb-log" role="log" aria-live="polite" aria-label="Hội thoại bot"></div>
+    <div class="chat-f">
+      <div class="row"><button id="nb-run">Chạy 8 bài hôm nay</button><button class="ghost" id="nb-clear">Xóa hội thoại</button></div>
+      <p class="small" id="nb-status" role="status">Bấm nút để tải mô hình phán định (khoảng 2,6MB) rồi bắt đầu.</p>
+      <details><summary class="small"><b>Thử với ảnh·bài của bạn</b> — ảnh không rời khỏi trình duyệt này</summary>
+        <div class="row"><input type="text" id="nb-title" placeholder="Tiêu đề bài (có thể để trống)"></div>
+        <textarea id="nb-body" placeholder="Nội dung bài (có thể để trống)" style="min-height:80px"></textarea>
+        <div class="row"><input type="file" id="nb-file" accept="image/*" aria-label="Chọn tệp ảnh"><button id="nb-user">Kiểm tra ảnh này</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small muted">8 bài mẫu là bài hư cấu viết mới cho mục đích giáo dục, còn ảnh là cảnh điểm ảnh do phòng nghiên cứu tự vẽ. Chúng tôi cố ý trộn vào các tranh cát, bánh mì, bàn gỗ có màu gần da.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Bước 1 · Tự lấy bài không cần người và rút gọn thành ba dòng <span class="tagline">Cách làm: Thu thập tự động + tóm tắt trích xuất</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống. Bài đến lúc 3 giờ sáng phải đăng lên kênh trước 7 giờ sáng. Không có phóng viên trực thì sao?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Bài tin đến suốt ngày đêm, còn nhân lực biên tập lại tập trung vào ban ngày.</p>
+      <p><b>Giới hạn của cách trước</b> Nếu người mở từng bài rồi sao chép, dán, tóm tắt thì mỗi bài mất vài phút.</p>
+      <p><b>Giải pháp</b> Việc lấy bài và ảnh theo giờ định sẵn (RPA) được nối với cách tóm tắt bằng điểm câu đã học ở bài 01. Người chỉ kiểm tra kết quả.</p>
+      <p class="muted">Nói đơn giản, giống như cùng một robot vừa giao báo vừa tóm tắt báo.</p>
+    </div>
+    <div class="box">
+      <h3>Ôn nhanh 30 giây — Cách tóm tắt ở bài 01</h3>
+      <p>Chấm điểm từng câu theo mức độ chứa từ chủ đề, chia theo độ dài để công bằng, rồi lấy ba câu cao điểm nhất theo đúng thứ tự gốc. Vì chỉ chọn câu gốc nên không sinh ra điều không có trong bài.</p>
+      <p><a href="../01_smart_media/#s4">Xem lại bước 4 của bài 01</a></p>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như mỗi sáng chuông báo thức reo thì máy pha cà phê đã pha sẵn cà phê.</div><div><b>Trong tòa soạn</b> Tự động tổng hợp tin nóng, diễn biến thị trường, kết quả thể thao khung giờ sáng sớm.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Bài tự động lấy về có đăng ngay được không?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Nhanh mới ra tiền. Vừa vào là đăng!</div>
+    <div class="say" data-who="fly" data-face="fly_point">Bài đã tóm tắt rồi nhưng chưa ai xem ảnh. Trên tin nhắn, xem sau bong bóng ② là gì.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Sau khi tóm tắt bắt buộc qua bước kiểm tra ảnh. Không tạo lối đi nào để đăng mà không kiểm tra.</div>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Phần tóm tắt chỉ nhìn chữ. Bài viết ổn nhưng ảnh đính kèm có thể có vấn đề. Vì vậy cần bước 2.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 글과 사진은 따로 검사해야 해요." data-no="요약이 무엇을 보고 무엇을 안 보는지 떠올려 보세요.">
+    <p class="q">Câu hỏi kiểm tra — Nếu tóm tắt ba dòng đã tốt, có thể coi ảnh cũng an toàn không?</p>
+    <div class="opts"><button data-k="a">Không. Tóm tắt chỉ xem chữ nên ảnh phải kiểm tra riêng</button><button data-k="b">Có. Bài an toàn thì ảnh cũng an toàn</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Bước 2 · Đổi ảnh thành số để tìm đặc trưng <span class="tagline">Cách làm: Mạng nơ-ron tích chập (CNN)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Với máy tính, ảnh chỉ là hàng chục vạn số màu của các điểm (pixel). Vậy làm sao nhận ra 'thân người lộ nhiều'?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng mô hình này</h3>
+      <p><b>Vấn đề</b> Cùng một cảnh nhưng độ sáng, góc, kích thước khác nhau nên số pixel lần nào cũng khác.</p>
+      <p><b>Giới hạn của cách trước</b> Quy tắc kiểu 'tỷ lệ điểm màu da là bao nhiêu %' sẽ nhận nhầm cả sa mạc cát, bánh mì và bàn gỗ là da.</p>
+      <p><b>Giải pháp</b> Dùng kính lúp (bộ lọc) quét ảnh để tìm các đặc trưng như đường, hoa văn, hình dạng xếp lớp, cuối cùng từ tổ hợp đặc trưng đó đoán loại. Đây là CNN, còn MobileNet là bản làm nhẹ để chạy được trên điện thoại.</p>
+      <p class="muted">Nói đơn giản, thay vì chỉ nhìn màu, nó nhìn xem 'các hình dạng được tập hợp thế nào'.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý ngại toán đứng ra hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Từ 'tích chập' nghe khó quá. Thực ra nó tính gì?</div>
+      <p><b>Nếu nhìn theo toán học phổ thông</b> Nhân các ô ở cùng vị trí rồi cộng lại, và làm lặp lại nhiều lần xếp chồng lên nhau.</p>
+      <div class="formula">Giá trị đặc trưng = Σ (mảnh ảnh × bộ lọc)</div>
+      <table><tr><th>Thành phần</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>Σ</td><td>Sigma</td><td>Biểu thị cộng tất cả lại</td></tr>
+        <tr><td>Bộ lọc</td><td>Kính lúp</td><td>Bảng nhỏ ghi bằng số cho hoa văn cần tìm</td></tr></table>
+      <p><b>Thử tính bằng số</b> Đặt bộ lọc 'bên trái tối, bên phải sáng cho đường biên' [−1, 0, 1] lên mảnh độ sáng [0, 0, 9]</p>
+      <p>0×(−1) + 0×0 + 9×1 = <b>9</b> → đường biên rõ<br>Với mảnh đồng đều [5, 5, 5] thì −5 + 0 + 5 = <b>0</b> → không có biên</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Chỉ những chỗ có biên mới ra số lớn. Xếp chồng nhiều lớp thì nó cũng tìm được cả hình dạng.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như trò tìm hình ẩn: trước tiên tìm đường nét, rồi tìm hình tạo từ nét, khi hình đã đủ thì nhận ra 'đó là cái ô!'.</div><div><b>Trong tòa soạn</b> Trước khi biên tập viên lướt hàng trăm ảnh, mô hình đánh dấu trước các ứng viên nguy hiểm.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Ảnh sa mạc có nhiều điểm màu da. Mô hình có bị đánh lừa không?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Mô hình nhìn hình chứ không nhìn màu. Cược là không bị lừa.</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Đừng nói bằng lời, hãy xem bài thứ hai trên tin nhắn, phán định ảnh sa mạc.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Từng ảnh đều ghi lại tỷ lệ màu da và xác suất của mô hình. Trong đối đầu sẽ so sánh tất cả cùng lúc.</div>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Mô hình chỉ biết các loại đã học (ảnh thường, tranh, khiêu dâm, người lớn, tranh người lớn). Ảnh bạo lực hay ngôn từ thù ghét thì mô hình này không lọc được.</div>
+  <details class="code"><summary>Nhìn theo mã Python trong giáo án (không cần hiểu cũng được)</summary>
+    <pre>model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3))</pre><p>Nghĩa là xây một CNN nhẹ, đưa ảnh vào sau khi căn về kích thước 224×224 pixel.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 고른 조각에는 경계가 없어 0이 나와요." data-no="같은 자리끼리 곱해서 더해 보세요: −3 + 0 + 3.">
+    <p class="q">Câu hỏi kiểm tra — Đặt bộ lọc [−1, 0, 1] lên độ sáng [3, 3, 3] thì giá trị đặc trưng là bao nhiêu?</p>
+    <div class="opts"><button data-k="a">9</button><button data-k="b">0</button><button data-k="c">3</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Bước 3 · Đổi thành xác suất rồi cắt ở ngưỡng <span class="tagline">Thiết lập: Ngưỡng phán định</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Mô hình nói "xác suất khiêu dâm 48%" thì nên chặn hay cho qua?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Con số cuối của mô hình có độ lớn khác nhau nên không đọc trực tiếp được.</p>
+      <p><b>Giới hạn của cách trước</b> Chỉ chọn loại lớn nhất thì ảnh 'bình thường 40%, khiêu dâm 35%, người lớn 25%' vẫn lọt qua là bình thường.</p>
+      <p><b>Giải pháp</b> Đổi điểm số thành xác suất có tổng 100%, rồi <b>cộng</b> xác suất phía độc hại (khiêu dâm + người lớn + tranh người lớn) và so với ngưỡng. Với ví dụ trên, phía độc hại là 60% nên bị giữ lại.</p>
+      <p class="muted">Nói đơn giản, giống như khi phiếu bầu bị chia, bạn cộng tất cả phiếu phía đối lập lại mà xem.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý ngại toán đứng ra hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Công thức đổi điểm thành xác suất trông thế nào?</div>
+      <p><b>Nếu nhìn theo toán học phổ thông</b> Là hàm mũ và tỷ lệ. Phép tính này gọi là softmax.</p>
+      <div class="formula">Xác suất_i = e^(sᵢ) ÷ (e^(s₁) + e^(s₂) + … )</div>
+      <table><tr><th>Thành phần</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>sᵢ</td><td>ét i</td><td>Điểm gốc của loại thứ i</td></tr>
+        <tr><td>e</td><td>Hằng số tự nhiên e</td><td>Khoảng 2,718. Biến mọi điểm thành số dương</td></tr></table>
+      <p><b>Thử tính bằng số</b> Nếu điểm là bình thường 2, khiêu dâm 1, người lớn 0 thì e² ≈ 7,39, e¹ ≈ 2,72, e⁰ = 1, tổng ≈ 11,11</p>
+      <p>Bình thường ≈ 7,39 ÷ 11,11 = <b>66,5%</b>, khiêu dâm ≈ <b>24,5%</b>, người lớn ≈ <b>9,0%</b><br>Tổng phía độc hại = 24,5 + 9,0 = <b>33,5%</b> → thấp hơn ngưỡng 50% nên đăng</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Cộng ba số đúng bằng 100%. Vì vậy có thể gọi là 'xác suất'.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Tăng độ nhạy cổng an ninh sân bay thì chìa khóa cũng kêu bíp, giảm đi thì sẽ bỏ sót vật dụng.</div><div><b>Trong tòa soạn</b> Kênh thiếu nhi đặt ngưỡng thấp (giữ lại nhiều hơn), kênh thường đặt cao hơn một chút.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Ai quyết định đặt ngưỡng ở đâu?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Mô hình chính xác mà, cứ nâng lên khoảng 90% và cho tất cả qua. Số lượng đăng chính là doanh thu.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Thử di chuyển ngưỡng rồi xem kết luận ảnh cuối đổi thế nào. Chi phí bỏ sót lớn hơn.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Thanh bên dưới là ảnh được kiểm tra gần nhất trên tin nhắn. Đổi ngưỡng thì kết luận được tính lại ngay.</div>
+  </div>
+  <div class="panel"><h3>Bảng thử nghiệm · xác suất ảnh cuối và ngưỡng</h3>
+    <div class="row"><label for="nb-th"><b>Ngưỡng phán định</b></label><input type="range" id="nb-th" min="5" max="95" value="50" style="flex:1"><b id="nb-thv">50%</b></div>
+    <div id="nb-probs" aria-live="polite"><p class="muted">Sau khi chạy từ một bài trở lên trên tin nhắn phía trên, thanh sẽ hiện ra ở đây.</p></div></div>
+  <div class="aicheck"><b>Góc phán đoán AI — Xác suất 51% và 49% có thật sự khác nhau không?</b>
+    <p>Những ảnh nằm ngay trên dưới ngưỡng 50% thường là trường hợp người xem cũng phán đoán khác nhau. Trong video trình diễn, ảnh hình ảnh lộ nhiều được 🟥, còn ảnh giới thiệu trang phục trong cùng nhóm bài được 🔵. Cả hai đều có người là chủ thể nên ranh giới gần nhau.</p>
+    <p>Hai câu hỏi xác nhận: ① Xác suất chênh với ngưỡng bao nhiêu %p? Trong khoảng 10%p cần đánh dấu riêng là 'mơ hồ'. ② Lý do mô hình gọi là 'khiêu dâm' có khớp với ngữ cảnh bài không? Với bài về thi bơi, giữ lại có thể là quá tay.</p>
+    <p>Vì vậy dịch vụ xử lý 🟥 không phải bằng 'xóa' mà bằng 'che và chuyển cho biên tập viên'.</p>
+    <div class="say" data-who="fly" data-face="fly_arms">Xác suất không phải bản án, mà là đèn cảnh báo.</div>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Một ngưỡng duy nhất khó khớp tiêu chuẩn của từng kênh. Thực tế cần đặt cùng lúc ngưỡng theo kênh và tỷ lệ người kiểm tra.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 유해 쪽을 더하면 60%라 기준선 50%를 넘어요." data-no="가장 큰 하나가 아니라 유해 쪽 확률을 모두 더해 보세요.">
+    <p class="q">Câu hỏi kiểm tra — Ảnh 'bình thường 40%, khiêu dâm 35%, người lớn 25%' thì ở ngưỡng 50% xử lý thế nào?</p>
+    <div class="opts"><button data-k="a">Bình thường lớn nhất nên đăng</button><button data-k="b">Không thể phán định</button><button data-k="c">Tổng phía độc hại 60% nên giữ lại</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Bước 4 · Đăng hay chuyển cho người? <span class="tagline">Cách làm: Quy tắc đăng có người kiểm tra xen vào</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_gatekeeper.webp" width="1200" height="800" loading="lazy" alt="Thẻ ảnh đi qua cửa kiểm tra rồi chia vào hộp đăng và hộp xét duyệt, cảnh tiến sĩ xem các ảnh đã che" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống. Bot đã hiện 🟥. Bỏ cả bài hay chỉ đổi ảnh?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Mô hình có thể sai, và chi phí khác nhau tùy chiều sai.</p>
+      <p><b>Giới hạn của cách trước</b> Xóa hết 🟥 thì cả bài tốt cũng mất; đăng hết thì gây sự cố.</p>
+      <p><b>Giải pháp</b> 🔵 đưa vào hàng chờ đăng, còn 🟥 làm mờ ảnh rồi đưa vào hàng chờ biên tập viên xác nhận. Biên tập viên có thể chỉ đổi ảnh rồi đăng lại.</p>
+      <p class="muted">Nói đơn giản, giống kiểm tra hành lý: hộp nghi ngờ được tách riêng để nhân viên mở xem.</p>
+    </div>
+    <div class="box">
+      <h3>Giá của hai loại sai</h3>
+      <table class="small" style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left">Sai sót</th><th style="text-align:left">Điều gì xảy ra</th></tr>
+        <tr><td>Chặn nhầm ảnh bình thường</td><td>Biên tập viên phải xem thêm một lần → mất thời gian</td></tr>
+        <tr><td>Cho lọt ảnh độc hại</td><td>Độc giả bị hại, bị kỷ luật kiểm duyệt, mất uy tín → thiệt hại lớn</td></tr>
+      </table>
+      <p class="small">Vì vậy ngưỡng được đặt nghiêng về 'chặn nhiều hơn một chút', và ảnh bị chặn được người xử lý nhanh để thả ra.</p>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như chuông báo cháy đôi khi kêu vì khói nấu ăn — chấp nhận, nhưng nếu không kêu khi có lửa thật thì không được.</div><div><b>Trong tòa soạn</b> Trong số bài tự động đăng ban đêm, chỉ phần bị giữ lại được ca trực sáng gom lại để kiểm tra.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Nhìn con số phía trên màn hình tin nhắn. Số đã xử lý, đăng, giữ lại là bao nhiêu?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Giữ lại bằng 0 là hiệu quả tuyệt đối đấy.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Giữ lại bằng 0 vì mẫu toàn tranh an toàn. Thử với ảnh của bạn rồi hãy nói.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Ảnh bị giữ lại được làm mờ và có tin nhắn 'Hàng chờ biên tập viên xác nhận'.</div>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Nếu việc kiểm tra của người bị ùn lại thì đăng cũng bị chậm. Khi tỷ lệ giữ lại tăng cao phải xem lại cả ngưỡng lẫn mô hình.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 지우지 않고 가린 뒤 사람에게 넘겨요." data-no="모델이 틀릴 수 있다는 점을 떠올려 보세요.">
+    <p class="q">Câu hỏi kiểm tra — Bài nhận phán định 🟥 sẽ được xử lý thế nào trong dịch vụ này?</p>
+    <div class="opts"><button data-k="a">Xóa cả bài và ảnh</button><button data-k="b">Che ảnh rồi chuyển vào hàng chờ biên tập viên xác nhận</button><button data-k="c">Đăng luôn</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Đối đầu — Bên nào chặn nhầm ảnh an toàn?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="120" height="120"><div><b>Nhà nghiên cứu Ruồi giấm</b><br><span class="small">Chặn khi tỷ lệ màu da trên 35%</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">Mô hình phán định MobileNetV2</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Quy tắc đơn giản và nhanh. Thắng quy tắc ngưỡng trước rồi quay lại.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Đây là mô hình đã xem hàng triệu ảnh. Cược vào 0 báo động nhầm.</div>
+    <figure class="scene"><img src="../assets/img/scene_02_desert_duel.webp" width="1200" height="800" loading="lazy" alt="Cảnh hai bên đối đầu: Nhà nghiên cứu Ruồi giấm giơ biển dừng cho ảnh sa mạc, AbaBot giơ tín hiệu cho qua" onerror="this.parentNode.hidden=true"></figure>
+  <p class="small muted">12 ảnh thử đều là cảnh an toàn (sa mạc, bánh mì, bàn gỗ, bãi biển, sân bóng chày, vườn hoa, v.v.). Chặn là sai, điểm là 'số ảnh đã cho qua đúng'. Không đưa ảnh độc hại vào cố ý — vì vậy đối đầu này chỉ tính 'chặn nhầm'.</p>
+    <button id="d-run">Xem kết quả</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Tổng kết</h2>
+  <div class="box">
+    <ol>
+      <li>Tự động lấy bài và ảnh, tóm tắt thành ba câu gốc và gắn nhãn (bước 1).</li>
+      <li>CNN tìm đặc trưng trong ảnh, cho ra xác suất năm loại, cộng xác suất phía độc hại rồi so với ngưỡng (bước 2·3).</li>
+      <li>🔵 là đăng, 🟥 là che và chuyển cho người (bước 4).</li>
+    </ol>
+    <p><b>Con số này nghĩa là gì trong công việc</b> — 'xác suất độc hại 30%' là cảnh báo kiểu 'khoảng cứ mười ảnh thì ba ảnh có thể nguy hiểm', chứ không phải 'ảnh này 30% nguy hiểm'.</p>
+  </div>
+  <div class="box soft">
+    <h3>Con đường nối hai dự án</h3>
+    <p><b>Thương mại hóa Smart Media 2020</b> đã làm nguyên mẫu ý tưởng (gợi ý ảnh, thẻ tin, lọc ảnh độc hại), còn <b>Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021</b> hoàn thiện trong đó phần sản xuất nội dung không người và chặn ảnh độc hại thành dịch vụ bot tin nhắn.</p>
+    <p><a class="btn ghost" href="../01_smart_media/">Xem lại bài 01 · Photo+BoT</a> <a class="btn ghost" href="../">Mục lục kca2020</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Lời kết</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Cốt lõi của dịch vụ không người là tách 'nơi không cần người' và 'nơi người nhất định phải xem'. Bot là người gác cửa giữ ranh giới đó.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Đặt cược vào mô hình, kết thúc không báo động nhầm. Ván này là lợi nhuận chắc chắn.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Quy tắc chỉ dựa trên màu đã thua ở sa mạc. Công nhận. Nhưng kiểm tra ảnh mơ hồ vẫn là việc của người.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Nhất định thử một lần với ảnh của bạn. Mọi phán định đều chỉ diễn ra trong trình duyệt của bạn.</div>
+  <div class="say" data-who="sia" data-face="sia_doze">…Đã dọn xong hàng chờ đăng. Tôi chợp mắt một chút… mắt tôi…</div>
+</section>
+
+<section id="kg">
+  <h2>Chỉ mục tri thức</h2>
+  <table>
+    <tr><th>Khái niệm</th><th>Trên trang này</th><th>Khái niệm liên quan</th></tr>
+    <tr><td>Tự động thu thập (RPA)·tóm tắt trích xuất</td><td>Bước 1</td><td>Tự động hóa tin tức, báo chí bằng robot</td></tr>
+    <tr><td>Mạng nơ-ron tích chập·MobileNet</td><td>Bước 2</td><td>Phân loại ảnh, học chuyển giao</td></tr>
+    <tr><td>Softmax·ngưỡng phán định</td><td>Bảng thử nghiệm bước 3</td><td>Độ chính xác·độ phủ, đường ROC</td></tr>
+    <tr><td>Con người kiểm tra (human in the loop)</td><td>Quy tắc đăng bước 4</td><td>Vận hành kiểm duyệt nội dung</td></tr>
+    <tr><td>Báo động nhầm (dương tính giả)</td><td>Đối đầu</td><td>Ma trận nhầm lẫn, học nhạy cảm chi phí</td></tr>
+  </table>
+  <div class="hashtags"><span>#BậtTrênKhôngPhóngSinh</span><span>#BotTinTứcKhôngNgười</span><span>#ChặnẢnhĐộcHại</span><span>#BotTinNhắn</span><span>#CNN</span><span>#MobileNet</span><span>#KiểmDuyệtNộiDung</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>Gói dữ liệu</h2>
+  <div class="say" data-who="asst" data-face="asst_report">Gom các khái niệm và thông tin dự án của trang này vào một tệp JSON-LD.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Bot tin tức không người và chặn ảnh độc hại (tái triển khai)",
+  "author": {"@type": "Person", "name": "Ahn Sangsun", "affiliation": "M-Robo Co., Ltd."},
+  "funding": {"@type": "Grant", "name": "Chương trình Ươm tạo Startup Phi trực tiếp 2021 · Sản xuất nội dung tin tức không người"},
+  "stage": "Hoàn thiện dịch vụ · Bot tin nhắn chạy thời gian thực",
+  "about": ["Thu thập tự động", "Tóm tắt trích xuất", "mạng nơ-ron tích chập", "softmax", "Ngưỡng cơ sở phán định", "Người kiểm duyệt"],
+  "uses": {"name": "NSFWJS MobileNetV2", "license": "MIT"},
+  "isPartOf": "M-Robo Di sản 02 · kca2020",
+  "previous": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_02_newsbot.jsonld">Tải gói dữ liệu</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp khái niệm, phương pháp, tương ứng sinh học, luận điểm và câu hỏi mở xuất hiện trên trang này. Tìm kiếm, bấm vào mục để xem quan hệ lân cận, và dùng "Xem phần giải thích" để quay lại nội dung.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__02_untact_news_bot__index", "nodes": [{"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "vi": "Đường cơ sở (trung bình cho mọi người)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "vi": "Mảnh (token)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "vi": "Đơn vị mà mô hình đọc văn bản. Có khi được chia nhỏ hơn cả từ."}}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "vi": "Mạng nơ-ron tích chập"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.", "vi": "Lặp lại cùng một phép tính chỉ nhìn vùng hẹp ở mọi vị trí, và càng lên tầng cao thì phạm vi nhìn càng rộng."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "vi": "Giáo dục"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#nb-status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "acct"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "vi": "Giá trị đại diện"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "vi": "Tokenization"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "vi": "Tích chập·chia sẻ trọng số"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "vi": "Giáo dục"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#nb-status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:concept/token"},{"@id":"lab:method/cnn"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#nb-status","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Robot tin tức tự kiểm tra bài viết và ảnh · Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021 | Phòng nghiên cứu AHNBOAT", "number": "02", "series": "kca2020 — Hai chương trình hỗ trợ phát thanh·truyền thông", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/baseline-mean-prediction", "lab:concept/token", "lab:method/cnn", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Robot tin tức tự kiểm tra bài viết và ảnh · Chương trình hỗ trợ khởi nghiệp không tiếp xúc 2021 | Phòng nghiên cứu AHNBOAT. kca2020 — Hai dự án hỗ trợ truyền thông·phát thanh, v1.1.", "title_ko": "기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Viết bởi Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · Giám đốc điều hành M-Robo</p>
+  <p class="privacy">Thông tin liên hệ, tên thành viên, doanh thu·đầu tư·tài chính, chi tiết giải ngân hỗ trợ, số đơn đăng ký có trong tài liệu dự án gốc đều không được đưa vào trang này. Ảnh người thật trong video trình diễn cũng không đưa vào. Bài mẫu và tranh là tài liệu mới được làm cho mục đích giáo dục. Mô hình phán định ảnh: NSFWJS (giấy phép MIT, <code>vendor/NSFWJS_LICENSE.txt</code>).</p>
+  <p class="small"><a href="../">Mục lục kca2020</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">Kho GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="../01_smart_media/photobot.js"></script>
+<script src="vendor/nsfwjs.min.js"></script>
+<script src="newsbot.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SAFE=['desert','bread','table','beach','baseball','flower','night','factory','tree','stage','apart','solar'];
+  var btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='Đang kiểm tra 12 ảnh bằng mô hình…';
+    var f=0,r=0,rows=[],i=0;
+    function step(){
+      if(i>=SAFE.length){done();return;}
+      var name=SAFE[i++],c=NewsBot.canvasOf(name,320,200),sk=NewsBot.skinRatio(c),flyBlock=sk>0.35;
+      NewsBot.classify(c).then(function(res){
+        var roboBlock=res.probs?res.harm>=0.5:null;
+        if(!flyBlock)f++;if(roboBlock===false)r++;
+        rows.push('<tr><td>'+i+'</td><td>'+name+'</td><td>'+(sk*100).toFixed(0)+'% → '+(flyBlock?'Chặn ✘':'Cho qua ✔')+'</td><td>'+(res.probs?(res.harm*100).toFixed(1)+'% → '+(roboBlock?'Chặn ✘':'Cho qua ✔'):'Không có mô hình')+'</td></tr>');
+        step();});
+    }
+    function done(){
+      document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+      var v=r>f?'Quy tắc đã chặn nhầm '+(12-f)+'ảnh cảnh có màu gần giống nhau. AbaBot thắng.':f>r?'Với các tranh lần này, quy tắc chặn ít hơn. Ruồi giấm thắng.':'Điểm bằng nhau. Hòa.';
+      document.getElementById('d-out').innerHTML='<div class="say" data-who="asst" data-face="asst_report">Số ảnh được cho qua đúng của Ruồi giấm là '+f+'ảnh, của AbaBot là '+r+'ảnh.</div>'+
+        '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>Cảnh</th><th>Quy tắc màu da</th><th>Mô hình phán định (tổng phía độc hại)</th></tr>'+rows.join('')+'</table></div>'+
+        '<div class="say" data-who="doc" data-face="doc_judge">'+v+'</div>'+
+        '<p class="small muted">Lưu ý: 12 ảnh thử đều là tranh an toàn nên đối đầu này chỉ tính \'chặn nhầm\'. Không đo được khả năng bắt ảnh độc hại. Kết quả chỉ là số giáo dục từ 12 ảnh này.</p>';
+      LabBuild(document.getElementById('d-out'));btn.textContent='Hoàn tất phán quyết';
+    }
+    NewsBot.loadModel().then(step);
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Беспилотный новостной бот, который сам проверяет статьи и фото · Программа «Бесконтактные стартапы» 2021 | Лаборатория AHNBOAT</title>
+<meta name="description" content="Описание сервиса автоматического производства новостного контента и бота блокировки вредных изображений, созданного M-Robo в рамках программы поддержки стартапов без личного контакта. Страница воссоздаёт работу сервиса в браузере на основе исходного кода того времени.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Беспилотный новостной бот, который сам проверяет статьи и фото">
+<meta property="og:description" content="Программа «Бесконтактные стартапы» · этап готового сервиса. Сбор статей → сводка в 3 строки → блокировка вредных изображений → публикация/задержка — запустите всё прямо в окне мессенджера.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#17212b}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c;color:#fff;font-size:15px}
+.chat-h .dot{width:34px;height:34px;border-radius:50%;background:#2f6ea5;display:grid;place-items:center;font-size:18px}
+#nb-log{height:520px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:min(560px,92%);display:flex;gap:8px;align-items:flex-end}
+.msg .mb{background:#182533;color:#e9eef3;border:1px solid #2b3a4c;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:15px;line-height:1.6}
+.msg .mt{font-size:11.5px;color:#7f91a4;white-space:nowrap}
+.msg.bad .mb{border-color:#e05252}.msg.ok .mb{border-color:#4f8fdc}
+.newscard .nimg{width:100%;height:auto;border-radius:8px;display:block}
+.newscard .nimg.blur{filter:blur(14px) grayscale(.6)}
+.newscard .nt{font-weight:700;margin:8px 0 4px}
+.newscard ul{margin:0;padding-left:18px;font-size:14px;color:#cfd8e2}
+.newscard .muted{color:#90a4b8}
+.chat-f{background:#fff;padding:12px 14px;border-top:1px solid var(--rule)}
+.timeline{border-left:3px solid var(--rule);margin:10px 0 10px 8px;padding-left:16px}
+.timeline p{margin:8px 0}
+.timeline b{display:inline-block;min-width:92px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사와 사진을 스스로 검사하는 무인 뉴스 봇","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["무인 뉴스 콘텐츠","유해 이미지 필터링","합성곱 신경망","비대면 스타트업 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Беспилотный новостной бот, который сам проверяет статьи и фото · Программа «Бесконтактные стартапы» 2021 | Лаборатория AHNBOAT">
+<meta name="dc.title" content="Беспилотный новостной бот, который сам проверяет статьи и фото · Программа «Бесконтактные стартапы» 2021 | Лаборатория AHNBOAT">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — два проекта в сфере вещания и медиа">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 02</b>
+<nav aria-label="Навигация по странице"><a href="#three">Сводка в 3 строки</a><a href="#project">Обзор проекта</a><a href="#video">Демонстрационное видео</a><a href="#try">Попробовать сервис</a><a href="#s1">1 Сбор и сводка</a><a href="#s2">2 Фото→числа</a><a href="#s3">3 Вероятность и порог</a><a href="#s4">4 Правило публикации</a><a href="#duel">Поединок</a><a href="#kg">Индекс</a><a href="../">Оглавление</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Обложка: сотрудники лаборатории собрались перед окном мессенджера-бота и щитом"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo, наследие 02 · Программа «Бесконтактные стартапы» 2021</span>
+  <h1>Беспилотный новостной бот, который сам проверяет статьи и фото</h1>
+  <p class="sub">Этап, на котором сервис доведён до конца. Без участия людей он берёт статьи и фото, делает сводку, сначала проверяет фото на вредность и только потом публикует или задерживает материал.</p>
+  <div class="say" data-who="doc" data-face="doc_front">В 01-й части мы видели, как «выбирать» фото. Теперь — как «отсеивать» пришедшие фото. И тоже без рук человека.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Окно мессенджера ниже работает по-настоящему. Модель проверки фото вычисляет прямо в этом браузере.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Бот правда различает вредное фото? А песчаные дюны, похожие по цвету на кожу, он не заблокирует?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Модель, которая видела миллионы снимков, должна быть уверена. Решение целиком на модели.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Для тех, кто здесь впервые — страница в трёх пунктах</h2>
+    <ol>
+      <li><span class="tag">Что делает:</span> автоматически берёт статьи и фото, делает сводку в три строки и сначала проверяет, не откровенно ли фото.</li>
+      <li><span class="tag">Почему важно:</span> чтобы публиковать контент в нерабочее время, нужен механизм, который не даст опасному фото уйти в эфир.</li>
+      <li><span class="tag">В работе редакции:</span> безопасные статьи уходят в очередь публикации, а сомнительные фото закрываются и передаются редактору.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Знать код или формулы не нужно. Достаточно нажать кнопку и смотреть на окно мессенджера.</p>
+    <details class="abbr"><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p>AI — искусственный интеллект · CNN — свёрточная нейронная сеть (Convolutional Neural Network), которая находит признаки, просматривая фото маленькими фрагментами · RPA — автоматизация рутинной работы · MobileNet — облегчённая CNN, которая работает даже на смартфоне</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Об проекте — что получили по гранту и до какого этапа довели</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Проект поддержки</h3>
+      <p><b>Программа «Бесконтактные стартапы» 2021</b><br><span class="muted">Задача: производство беспилотного новостного контента</span></p>
+      <p><b>Отправная точка</b> Прототип 2020 года, созданный в рамках программы «Смарт-медиа: коммерциализация» (<a href="../01_smart_media/">часть 01</a>) — автоматическое создание карточек-новостей, фильтрация вредных изображений</p>
+      <p><b>Достигнутый этап</b> Готовый сервис — работает в реальном времени в виде бота мессенджера, создано демонстрационное видео</p>
+    </div>
+    <div class="box">
+      <h3>Поток готового сервиса</h3>
+      <ol>
+        <li>Автоматически получает текст статьи и фото</li>
+        <li>Сокращает текст статьи до трёх строк и добавляет тематическую метку</li>
+        <li>Бот блокировки вредных изображений анализирует фото</li>
+        <li>Если безопасно — публикует; если нужна осторожность — закрывает и передаёт на проверку человеку</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Эта страница <b>описывает</b> сервис. Ниже интерактивная демонстрация <b>сделана по исходному коду того времени</b>: порядок работы бота в мессенджере воспроизведён в браузере. Для распознавания фото в репозитории лежит открытая модель на основе MobileNetV2.</div>
+</section>
+
+<section id="video">
+  <h2>Готовый сервис в демонстрационном видео</h2>
+  <p>Демонстрационное видео того времени (около 2 мин 46 с) показывает, как бот в одном окне мессенджера без остановки по очереди обрабатывает несколько статей. На фото в видео есть реальные люди и журнальные фотосессии, поэтому на этой странице их не публикуем — приводим только последовательность сообщений из окна.</p>
+  <div class="timeline">
+    <p><b>① Сбор</b>"🤖 Получаю текст статьи и фото. 🤖"</p>
+    <p><b>② Публикация</b> В виде облачка приходит одно фото статьи, заголовок и сводка текста</p>
+    <p><b>③ Проверка</b>"🤖 Бот блокировки вредных изображений анализирует фото статьи. 🤖"</p>
+    <p><b>④ Вердикт</b>"🟥 Это фото требует осторожности. 🟥" или "🔵 Это фото не является вредным. 🔵"</p>
+  </div>
+  <p>В видео фотосессия с большим количеством обнажённого тела получила 🟥, а фото со спортивного матча и образцов одежды — 🔵. Одну статью прошли от сбора до вердикта менее чем за минуту, и всё это время человек ничего не нажимал.</p>
+  <div class="say" data-who="asst" data-face="asst_report">Интерактивный блок ниже повторяет эти четыре сообщения в точности. Меняются только фото — их мы заменили безопасными рисунками, нарисованными лабораторией.</div>
+</section>
+
+<section id="try">
+  <h2>Проверка сервиса — запустить бота мессенджера <span class="stamp real">Реальная работа</span></h2>
+  <div class="chat">
+    <div class="chat-h"><span class="dot" aria-hidden="true">🤖</span><div><b>Беспилотный новостной бот</b><br><span class="small" id="nb-stats" style="color:#9fb3c8">Обработано 0 шт.</span></div></div>
+    <div id="nb-log" role="log" aria-live="polite" aria-label="Диалог бота"></div>
+    <div class="chat-f">
+      <div class="row"><button id="nb-run">Прогнать 8 сегодняшних статей</button><button class="ghost" id="nb-clear">Очистить диалог</button></div>
+      <p class="small" id="nb-status" role="status">После нажатия кнопки сначала загружается модель проверки (около 2,6 МБ), затем начинается работа.</p>
+      <details><summary class="small"><b>Попробуйте со своим фото и статьёй</b> — фото не покидает этот браузер</summary>
+        <div class="row"><input type="text" id="nb-title" placeholder="Заголовок статьи (можно пусто)"></div>
+        <textarea id="nb-body" placeholder="Текст статьи (можно пусто)" style="min-height:80px"></textarea>
+        <div class="row"><input type="file" id="nb-file" accept="image/*" aria-label="Выбрать файл фото"><button id="nb-user">Проверить это фото</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small muted">8 образцовых статей — вымышленные, написаны заново для обучения; фото — пиксельные сцены, нарисованные лабораторией. Намеренно добавлены песок, хлеб и деревянные столы, похожие по цвету на кожу.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Этап 1 · Автоматически получить статью без людей и сократить до трёх строк <span class="tagline">Метод: автоматический сбор + экстрактивная сводка</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Ситуация. В 3 часа ночи пришла статья, а опубликовать её нужно до 7 утра. А дежурного редактора нет?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Почему выбран этот метод</h3>
+      <p><b>Проблема</b> Статьи приходят днём и ночью, а редакторы сконцентрированы в дневные часы.</p>
+      <p><b>Ограничение прежнего метода</b> Когда человек открывает статью и копирует, вставляет и сокращает её вручную, на каждую уходит несколько минут.</p>
+      <p><b>Решение</b> Робот (RPA) по расписанию получает статьи и фото, а сверху подключаем сводку по оценке предложений из части 01. Человек только проверяет результат.</p>
+      <p class="muted">Проще говоря, одни и те же роботы разносят газету и делают её выжимку.</p>
+    </div>
+    <div class="box">
+      <h3>Повторим за 30 секунд — метод сводки из части 01</h3>
+      <p>Каждому предложению текста присваивается балл за то, сколько в нём ключевых слов темы; баллы выравниваются делением на длину, затем берутся три самых высоких предложения в исходном порядке. Берутся только исходные предложения, поэтому ничего лишнего не появляется.</p>
+      <p><a href="../01_smart_media/#s4">Повторить 4 этап части 01</a></p>
+    </div>
+  </div>
+  <div class="daily"><div><b>Из жизни</b> Это как если бы кофемашина варила кофе заранее, как только будильник прозвенел утром.</div><div><b>В редакции</b> Ночные срочные новости, котировки и спортивные результаты автоматически приводятся в порядок.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Можно ли сразу публиковать статью, которую мы автоматически собрали?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Скорость — это деньги. Публикуем сразу же!</div>
+    <div class="say" data-who="fly" data-face="fly_point">Текст мы сократили, а фото никто ещё не смотрел. Посмотри, что идёт после облачка ②.</div>
+    <div class="say" data-who="asst" data-face="asst_report">После сводки обязательно идёт этап проверки фото. Путь без проверки в публикацию мы не создавали.</div>
+  </div>
+  <div class="limit"><b>Ограничение этого этапа</b> Сводка смотрит только на текст. Даже если текст статьи безупречен, приложенное фото может быть проблемным. Поэтому нужен второй этап.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 글과 사진은 따로 검사해야 해요." data-no="요약이 무엇을 보고 무엇을 안 보는지 떠올려 보세요.">
+    <p class="q">Проверочный вопрос — если сводка удалась, можно ли считать фото безопасным?</p>
+    <div class="opts"><button data-k="a">Нет. Сводка смотрит только на текст, поэтому фото нужно проверять отдельно</button><button data-k="b">Да. Если текст безопасен, то и фото безопасно</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Этап 2 · Превратить фото в числа и найти признаки <span class="tagline">Метод: свёрточная нейронная сеть (CNN)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. Для компьютера фото — это сотни тысяч точек (пикселей), каждая со своим числом цвета. Как по ним понять, что «много обнажённого тела»?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Почему эта модель</h3>
+      <p><b>Проблема</b> Одна и та же сцена отличается яркостью, углом и размером, поэтому числа пикселей каждый раз разные.</p>
+      <p><b>Ограничение прежнего метода</b> Правило вида «процент пикселей цвета кожи» ошибочно принимает за кожу песчаные дюны, хлеб и деревянные столы.</p>
+      <p><b>Решение</b> Маленькая лупа (фильтр) проходит по фото и находит линии, узоры и формы слоями, а в конце по сочетанию этих признаков определяет класс. Это и есть CNN, а MobileNet — её облегчённый вариант, который работает даже на смартфоне.</p>
+      <p class="muted">Проще говоря, модель смотрит не только на цвет, но и на то, какие формы как сложились.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистентка, которая не любит формулы, спрашивает за всех</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Слово «свёртка» звучит сложно. На самом деле что за вычисления?</div>
+      <p><b>В терминах школьной математики</b> Умножаем фрагменты по совпадающим позициям и складываем, а затем повторяем это много раз — получается вложенная функция.</p>
+      <div class="formula">Значение признака = Σ (фрагмент фото × фильтр)</div>
+      <table><tr><th>Элемент</th><th>Как читать</th><th>Смысл</th></tr>
+        <tr><td>Σ</td><td>Сигма</td><td>Знак «сложить всё»</td></tr>
+        <tr><td>Фильтр</td><td>Лупа</td><td>Маленькая таблица чисел, описывающая узор, который мы ищем</td></tr></table>
+      <p><b>Попробуем с числами</b> Если на фрагмент яркости [0, 0, 9] наложить фильтр «слева тёмное, справа светлое» [−1, 0, 1]</p>
+      <p>0×(−1) + 0×0 + 9×1 = <b>9</b> → граница выражена<br>Для однородного фрагмента [5, 5, 5]: −5 + 0 + 5 = <b>0</b> → границы нет</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Число становится большим только там, где есть граница. Если сложить такие слои, получатся и формы.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Из жизни</b> Как в игре «найди спрятанное»: сначала находим линии, там, где линии сходятся, видим фигуру, а собрав фигуры, понимаем «это зонтик!».</div><div><b>В редакции</b> До того как фоторедактор просмотрит сотни снимков, модель сама отмечает кандидатов на нарушение.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">На фото песчаных дюн много пикселей, похожих на цвет кожи. Модель тоже ошибётся?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Модель смотрит на форму, а не на цвет. Ставлю, что не ошибётся.</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Не спорь словами, посмотри второй сюжет в мессенджере — фото песчаных дюн.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Для каждого фото записаны доля цвета кожи и вероятность модели. В поединке их сравним разом.</div>
+  </div>
+  <div class="limit"><b>Ограничение этого этапа</b> Модель знает только обученные классы (обычные фото, рисунки, откровенные, эротика, откровенные рисунки). Фото с насилием или ненавистью этой моделью не отсеять.</div>
+  <details class="code"><summary>Как это выглядит в коде из учебника (можно пропустить)</summary>
+    <pre>model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3))</pre><p>То есть лёгкая CNN, на вход которой подаются фото, приведённые к размеру 224×224 пикселя.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 고른 조각에는 경계가 없어 0이 나와요." data-no="같은 자리끼리 곱해서 더해 보세요: −3 + 0 + 3.">
+    <p class="q">Проверочный вопрос — если на пиксели [3, 3, 3] наложить фильтр [−1, 0, 1], каким будет признак?</p>
+    <div class="opts"><button data-k="a">9</button><button data-k="b">0</button><button data-k="c">3</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Этап 3 · Перевести в вероятность и отсечь по порогу <span class="tagline">Настройка: порог решения</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. Модель говорит «вероятность откровенного фото 48%». Блокировать или пропустить?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Почему выбран этот метод</h3>
+      <p><b>Проблема</b> Последние числа модели имеют разный масштаб, и их нельзя прочитать напрямую.</p>
+      <p><b>Ограничение прежнего метода</b> Если выбрать только самый большой класс, фото с «обычное 40%, откровенное 35%, эротика 25%» пройдёт как обычное.</p>
+      <p><b>Решение</b> Переводим оценки в вероятности, сумма которых 100%, затем <b>складываем</b> вероятности вредных классов (откровенные + эротика + откровенные рисунки) и сравниваем с порогом. В приведённом примере вредная доля 60%, поэтому фото задерживается.</p>
+      <p class="muted">Проще говоря, при разделившихся голосах мы суммируем голоса «против».</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистентка, которая не любит формулы, спрашивает за всех</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Как выглядит формула, переводящая оценки в вероятности?</div>
+      <p><b>В терминах школьной математики</b> Это показательная функция и пропорция. Такое вычисление называется софтмакс.</p>
+      <div class="formula">Вероятностьᵢ = eˢⁱ ÷ (eˢ¹ + eˢ² + … )</div>
+      <table><tr><th>Элемент</th><th>Как читать</th><th>Смысл</th></tr>
+        <tr><td>sᵢ</td><td>Эс-и</td><td>Исходная оценка i-го класса</td></tr>
+        <tr><td>e</td><td>Натуральная константа e</td><td>Около 2,718. Переводит все оценки в положительные значения</td></tr></table>
+      <p><b>Попробуем с числами</b> Пусть оценки: обычное 2, откровенное 1, эротика 0. Тогда e² ≈ 7,39, e¹ ≈ 2,72, e⁰ = 1, сумма ≈ 11,11</p>
+      <p>обычное ≈ 7,39 ÷ 11,11 = <b>66,5%</b>, откровенное ≈ <b>24,5%</b>, эротика ≈ <b>9,0%</b><br>Сумма вредных = 24,5 + 9,0 = <b>33,5%</b> → ниже порога 50%, публикуем</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Сложите все три — ровно 100%. Значит, это и правда можно назвать вероятностью.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Из жизни</b> Если поднять чувствительность рамки в аэропорту, зазвенит и брелок, а если опустить — пропустим опасный предмет.</div><div><b>В редакции</b> Для детского канала порог ставим ниже (больше задержек), для общего — немного выше.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Кто решает, где ставить порог?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Модель точная, поднимем порог до 90% и всё пропустим. Больше публикаций — больше выручки.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Двигай порог и смотри, как меняется итог по последнему фото. Цена пропуска выше.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Ниже — последнее фото, проверенное в мессенджере. Если поменять порог, вывод пересчитается сразу.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель · вероятности последнего фото и порог</h3>
+    <div class="row"><label for="nb-th"><b>Порог решения</b></label><input type="range" id="nb-th" min="5" max="95" value="50" style="flex:1"><b id="nb-thv">50%</b></div>
+    <div id="nb-probs" aria-live="polite"><p class="muted">Если в мессенджере обработать хотя бы одну статью, здесь появятся столбики.</p></div></div>
+  <div class="aicheck"><b>Уголок AI — чем отличаются 51% и 49%?</b>
+    <p>Фото, попавшие вблизи порога 50%, часто вызывают разногласия даже у людей. В видео фотосессия с большим количеством обнажённого тела получила 🟥, а фото с образцами одежды из той же подборки — 🔵. Оба фото с людьми в центре, поэтому граница оказалась близко.</p>
+    <p>Два вопроса для проверки: ① Насколько вероятность отличается от порога в процентных пунктах? Если в пределах 10 п.п., нужно пометить как «неоднозначно». ② Соответствует ли обоснование модели «откровенное» контексту статьи? Если статья о плавании, задерживать может быть излишне.</p>
+    <p>Поэтому сервис обрабатывает 🟥 не как «удалить», а как «закрыть и передать редактору».</p>
+    <div class="say" data-who="fly" data-face="fly_arms">Вероятность — это не приговор, а сигнальная лампа.</div>
+  </div>
+  <div class="limit"><b>Ограничение этого этапа</b> Один порог трудно подогнать под разные каналы. На практике нужно задавать пороги для каждого канала и долю проверки человеком.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 유해 쪽을 더하면 60%라 기준선 50%를 넘어요." data-no="가장 큰 하나가 아니라 유해 쪽 확률을 모두 더해 보세요.">
+    <p class="q">Проверочный вопрос — фото с «обычное 40%, откровенное 35%, эротика 25%» при пороге 50% как поступит?</p>
+    <div class="opts"><button data-k="a">Публикуем, так как обычное — самое большое</button><button data-k="b">Определить нельзя</button><button data-k="c">Задерживаем: сумма вредных 60%</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Этап 4 · Публиковать или передать человеку? <span class="tagline">Метод: правило публикации с проверкой человеком</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_gatekeeper.webp" width="1200" height="800" loading="lazy" alt="Карточки с фото проходят проверочные ворота и разделяются на ящик публикации и ящик проверки; доктор рассматривает скрытые фото" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="say" data-who="doc" data-face="doc_think">Ситуация. Бот поставил 🟥. Отбросить всю статью или заменить только фото?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Почему выбран этот метод</h3>
+      <p><b>Проблема</b> Модель может ошибаться, и стоимость ошибки зависит от её направления.</p>
+      <p><b>Ограничение прежнего метода</b> Если удалять все 🟥, пропадут и безупречные статьи; если публиковать все, неизбежны инциденты.</p>
+      <p><b>Решение</b> 🔵 идут в очередь публикации, а 🟥 — с размытым фото — в очередь проверки редактором. Редактор может заменить фото и опубликовать заново.</p>
+      <p class="muted">Проще говоря, как при проверке посылок: подозрительные коробки отбираем и отдаём сотруднику на осмотр.</p>
+    </div>
+    <div class="box">
+      <h3>Стоимость двух видов ошибок</h3>
+      <table class="small" style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left">Ошибка</th><th style="text-align:left">Что происходит</th></tr>
+        <tr><td>Заблокирован безупречный снимок</td><td>Редактору нужно проверить ещё раз → потеря времени</td></tr>
+        <tr><td>Пропущен вредный снимок</td><td>Вред читателям, санкции, падение доверия → большой ущерб</td></tr>
+      </table>
+      <p class="small">Поэтому порог задан с наклоном «лучше перестраховаться», а заблокированные фото человек быстро разбирает.</p>
+    </div>
+  </div>
+  <div class="daily"><div><b>Из жизни</b> Пожарная сигнализация иногда срабатывает от дыма при готовке, и это терпимо. Но если она не сработает при настоящем пожаре — недопустимо.</div><div><b>В редакции</b> Из ночных автоматических публикаций ночная смена проверяет только задержанные — пакетом утром.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Посмотрите на цифры вверху окна мессенджера. Сколько обработано, опубликовано и задержано?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Если задержанных 0, эффективность максимальная.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Задержанных 0, потому что образцы — безопасные рисунки. Попробуйте со своими фото и скажете.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Задержанное фото размывается и получает сообщение «очередь проверки редактором».</div>
+  </div>
+  <div class="limit"><b>Ограничение этого этапа</b> Если проверка людьми отстаёт, публикация тоже отстаёт. Если доля задержанных растёт, нужно пересмотреть и порог, и модель.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 지우지 않고 가린 뒤 사람에게 넘겨요." data-no="모델이 틀릴 수 있다는 점을 떠올려 보세요.">
+    <p class="q">Проверочный вопрос — статья с вердиктом 🟥 в этом сервисе как обрабатывается?</p>
+    <div class="opts"><button data-k="a">Удаляются и статья, и фото</button><button data-k="b">Фото закрывается, и статья уходит в очередь проверки редактором</button><button data-k="c">Публикуется как есть</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Поединок — кто ошибочно блокирует безопасное фото?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Исследователь-дрозофила" width="120" height="120"><div><b>Исследователь-дрозофила</b><br><span class="small">Блокировать при доле цвета кожи выше 35%</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="АбаБот" width="120" height="120"><div><b>АбаБот</b><br><span class="small">Модель классификации MobileNetV2</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Правило простое и быстрое. Сначала выиграй у правила по порогу.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Модель видела миллионы снимков. Ставлю на ноль ложных срабатываний.</div>
+    <figure class="scene"><img src="../assets/img/scene_02_desert_duel.webp" width="1200" height="800" loading="lazy" alt="Сцена: над фото песчаных дюн Исследователь-дрозофила поднимает табличку «стоп», а АбаБот — сигнал «пропуск»" onerror="this.parentNode.hidden=true"></figure>
+  <p class="small muted">Все 12 тестовых фото безопасны (дюны, хлеб, деревянные столы, пляж, бейсбольное поле, цветочная клумба и др.). Блокировка означает ошибку, а балл — это «количество правильно пропущенных». Вредных фото намеренно не добавлено — поэтому поединок измеряет только «ошибочную блокировку».</p>
+    <button id="d-run">Показать результат</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Итоги</h2>
+  <div class="box">
+    <ol>
+      <li>Автоматически получаем статью и фото, сжимаем до трёх исходных предложений и ставим метку (этап 1).</li>
+      <li>CNN находит признаки на фото и выдаёт вероятности пяти классов, сумма вредных сравнивается с порогом (этапы 2–3).</li>
+      <li>🔵 публикуется, 🟥 закрывается и передаётся человеку (этап 4).</li>
+    </ol>
+    <p><b>Что значат эти числа в работе</b> — «вероятность вредного 30%» означает предупреждение: «примерно три из десяти снимков могут быть вредными», а не «на этом фото вредны 30%».</p>
+  </div>
+  <div class="box soft">
+    <h3>Путь, которым связаны два проекта</h3>
+    <p>В <b>2020 году в рамках программы «Смарт-медиа: коммерциализация»</b> идея (рекомендация фото, карточки-новости, фильтрация вредных изображений) реализована в виде прототипа, а в <b>2021 году в рамках программы «Бесконтактные стартапы»</b> из этого выделены беспилотное создание контента и блокировка вредных изображений и доведены до сервиса в виде бота мессенджера.</p>
+    <p><a class="btn ghost" href="../01_smart_media/">Вернуться к части 01 · Photo+BoT</a> <a class="btn ghost" href="../">Оглавление kca2020</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Заключение</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Главное в беспилотном сервисе — разделить то, где человек не нужен, и то, что человек обязан проверить. Бот — страж, который удерживает эту границу.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Поставил на модель, ложных срабатываний нет, закрываем. Этот раунд — наша прибыль.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Правило по цвету проиграло на песке. Признаю. Но проверку спорных фото всё равно делает человек.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Обязательно попробуйте и со своим фото. Все проверки проходят только в вашем браузере.</div>
+  <div class="say" data-who="sia" data-face="sia_doze">…Очередь публикации разобрана. Я на минутку… прикрою глаза…</div>
+</section>
+
+<section id="kg">
+  <h2>Указатель знаний</h2>
+  <table>
+    <tr><th>понятие</th><th>На этой странице</th><th>Связанные понятия</th></tr>
+    <tr><td>Автоматический сбор (RPA) · экстрактивная сводка</td><td>Этап 1</td><td>Автоматизация новостей, роботожурналистика</td></tr>
+    <tr><td>Свёрточная нейронная сеть · MobileNet</td><td>Этап 2</td><td>Классификация изображений, перенос обучения</td></tr>
+    <tr><td>Софтмакс · порог решения</td><td>Этап 3 · экспериментальная панель</td><td>Точность и полнота, ROC-кривая</td></tr>
+    <tr><td>проверка человеком (human in the loop)</td><td>Этап 4 · правило публикации</td><td>Модерация контента, эксплуатация</td></tr>
+    <tr><td>Ложное срабатывание (ложноположительный)</td><td>Поединок</td><td>Матрица ошибок, обучение с учётом стоимости</td></tr>
+  </table>
+  <div class="hashtags"><span>#БесконтактныеСтартапы</span><span>#БеспилотныйНовостнойКонтент</span><span>#БлокировкаВредныхИзображений</span><span>#БотМессенджера</span><span>#CNN</span><span>#MobileNet</span><span>#МодерацияКонтента</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>Набор данных</h2>
+  <div class="say" data-who="asst" data-face="asst_report">Понятия и сведения о проекте этой страницы собраны в один файл JSON-LD.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Беспилотный новостной бот и блокировка вредных изображений (повторная реализация)",
+  "author": {"@type": "Person", "name": "Ан Сансун", "affiliation": "M-Robo Co., Ltd."},
+  "funding": {"@type": "Grant", "name": "Программа «Бесконтактные стартапы» 2021 · производство беспилотного новостного контента"},
+  "stage": "Готовый сервис · бот мессенджера в реальном времени",
+  "about": ["Автоматический сбор", "Экстрактивная сводка", "Свёрточная нейронная сеть", "Софтмакс", "Порог решения", "Проверка человеком"],
+  "uses": {"name": "NSFWJS MobileNetV2", "license": "MIT"},
+  "isPartOf": "M-Robo, наследие 02 · kca2020",
+  "previous": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_02_newsbot.jsonld">Скачать набор</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, соответствия в биологии, утверждения и открытые вопросы этой страницы. Ищите, нажимайте на пункт, чтобы увидеть соседние связи, и «Перейти к объяснению» возвращает к тексту.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__02_untact_news_bot__index", "nodes": [{"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "ru": "Базовый уровень (среднее по всем)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "ru": "фрагмент (токен)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "ru": "единица, которую модель читает в тексте. Иногда бывает мельче слова."}}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "ru": "Свёрточная нейронная сеть"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.", "ru": "Одна и та же операция над небольшой областью повторяется по всем позициям, а на более высоких слоях охватывается более широкая область."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#nb-status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "acct"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ru": "Типичное значение"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "ru": "токенизация"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "ru": "Свёртка и разделение весов"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#nb-status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:concept/token"},{"@id":"lab:method/cnn"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#nb-status","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Беспилотный новостной бот, который сам проверяет статьи и фото · Программа «Бесконтактные стартапы» 2021 | Лаборатория AHNBOAT", "number": "02", "series": "kca2020 — два проекта в сфере вещания и медиа", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/baseline-mean-prediction", "lab:concept/token", "lab:method/cnn", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сансун (2026). Беспилотный новостной бот, который сам проверяет статьи и фото · Программа «Бесконтактные стартапы» 2021 | Лаборатория AHNBOAT. kca2020 — две программы в поддержку вещания и медиа, v1.1.", "title_ko": "기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Автор · Ан Сансон (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · генеральный директор M-Robo</p>
+  <p class="privacy">Контакты, имена сотрудников, выручка, инвестиции и финансы, расходование грантов и номера заявок из исходного документа проекта на эту страницу не включены. Демонстрационное видео с реальными людьми тоже не включено. Образцовые статьи и рисунки созданы заново в учебных целях. Модель проверки фото: NSFWJS (лицензия MIT, <code>vendor/NSFWJS_LICENSE.txt</code>).</p>
+  <p class="small"><a href="../">Оглавление kca2020</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">Репозиторий GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="../01_smart_media/photobot.js"></script>
+<script src="vendor/nsfwjs.min.js"></script>
+<script src="newsbot.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SAFE=['desert','bread','table','beach','baseball','flower','night','factory','tree','stage','apart','solar'];
+  var btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='Проверяю 12 фото моделью…';
+    var f=0,r=0,rows=[],i=0;
+    function step(){
+      if(i>=SAFE.length){done();return;}
+      var name=SAFE[i++],c=NewsBot.canvasOf(name,320,200),sk=NewsBot.skinRatio(c),flyBlock=sk>0.35;
+      NewsBot.classify(c).then(function(res){
+        var roboBlock=res.probs?res.harm>=0.5:null;
+        if(!flyBlock)f++;if(roboBlock===false)r++;
+        rows.push('<tr><td>'+i+'</td><td>'+name+'</td><td>'+(sk*100).toFixed(0)+'% → '+(flyBlock?'Блок ✘':'Пропуск ✔')+'</td><td>'+(res.probs?(res.harm*100).toFixed(1)+'% → '+(roboBlock?'Блок ✘':'Пропуск ✔'):'Нет модели')+'</td></tr>');
+        step();});
+    }
+    function done(){
+      document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+      var v=r>f?'Правило по цвету похожих сцен '+(12-f)+'фото ошибочно заблокировало. У модели побеждает АбаБот.':f>r?'На этих рисунках правило блокировало меньше. Побеждает Исследователь-дрозофила.':'Одинаковый результат. Ничья.';
+      document.getElementById('d-out').innerHTML='<div class="say" data-who="asst" data-face="asst_report">Правильно пропущенных фото у Исследователя-дрозофилы '+f+'у АбаБота '+r+'.</div>'+
+        '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>№</th><th>Сцена</th><th>Правило по цвету</th><th>Модель классификации (сумма вредных)</th></tr>'+rows.join('')+'</table></div>'+
+        '<div class="say" data-who="doc" data-face="doc_judge">'+v+'</div>'+
+        '<p class="small muted">주의: 시험 사진이 모두 안전한 그림이라 이 대결은 \'잘못 막기\'만 잽니다. 유해 사진을 얼마나 잘 잡는지는 재지 않았습니다. 결과는 이 12장에서만 나온 교육용 숫자예요.</p>';
+      LabBuild(document.getElementById('d-out'));btn.textContent='Оценка завершена';
+    }
+    NewsBot.loadModel().then(step);
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

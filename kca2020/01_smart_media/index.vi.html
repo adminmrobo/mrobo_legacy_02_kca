@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI chọn ảnh phù hợp với bài báo — Photo+BoT · Chương trình hỗ trợ thương mại hóa Smart Media 2020 | Phòng thí nghiệm AHNBOAT</title>
+<meta name="description" content="(주)M-Robo가 2020 스마트미디어 상용화 지원사업에서 구현한 기사 맥락 기반 이미지 추천 서비스 Photo+BoT를 소개하고, 당시 소스코드를 바탕으로 브라우저에서 실제로 돌아가게 다시 구현한 페이지.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI chọn ảnh phù hợp với bài báo — Photo+BoT">
+<meta property="og:description" content="Chương trình hỗ trợ thương mại hóa Smart Media 2020 · Giai đoạn hiện thực hóa ý tưởng. Hãy tự chạy thử: phân tích ngữ cảnh bài báo → nhãn chủ đề → đề xuất ảnh → tự động tạo thẻ tin tức.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["이미지 추천","텍스트 마이닝","카드뉴스 자동 제작","스마트미디어 상용화 지원사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="AI chọn ảnh phù hợp với bài báo — Photo+BoT · Chương trình hỗ trợ thương mại hóa Smart Media 2020 | Phòng thí nghiệm AHNBOAT">
+<meta name="dc.title" content="AI chọn ảnh phù hợp với bài báo — Photo+BoT · Chương trình hỗ trợ thương mại hóa Smart Media 2020 | Phòng thí nghiệm AHNBOAT">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — Hai chương trình hỗ trợ phát thanh·truyền thông">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 01</b>
+<nav aria-label="Di chuyển trong trang"><a href="#three">Tóm tắt 3 dòng</a><a href="#project">Tổng quan dự án</a><a href="#try">Trải nghiệm dịch vụ</a><a href="#s1">1 Từ</a><a href="#s2">2 Chủ đề</a><a href="#s3">3 Đề xuất</a><a href="#s4">4 Thẻ tin</a><a href="#duel">Đối đầu</a><a href="#kg">Chỉ mục</a><a href="../">Mục lục</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="Ảnh bìa: các thành viên phòng thí nghiệm tụ họp trước màn hình tin tức và kho ảnh pixel"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo Di sản 02 · Chương trình hỗ trợ thương mại hóa Smart Media 2020</span>
+  <h1>AI chọn ảnh phù hợp với bài báo — Photo+BoT</h1>
+  <p class="sub">Giai đoạn biến ý tưởng thành nguyên mẫu. Đọc nội dung bài báo, đề xuất ảnh phù hợp ngữ cảnh, rồi dùng ảnh đó tự động làm thẻ tin tức.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Bạn có biết điều phóng viên băn khoăn lâu nhất sau khi viết xong bài báo là gì không? Đó là chọn một tấm ảnh đặt ở đầu bài. Hôm nay chúng ta bật lại dịch vụ từng nhằm giảm bớt nỗi băn khoăn đó.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Dịch vụ ở phần dưới trang này chạy thật. Dán nội dung bài báo vào, và đề xuất ảnh cùng thẻ tin tức sẽ hiện ra ngay.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Chọn ảnh theo 'ngữ cảnh' à? Chẳng phải chỉ là khớp vài từ thôi sao?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Càng xem nhiều từ thì càng chính xác. Cứ gắn vào toàn bộ nội dung bài báo luôn đi.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Dành cho người mới — Trang này trong 3 dòng</h2>
+    <ol>
+      <li><span class="tag">Làm gì:</span> Rút các từ quan trọng từ nội dung bài báo để xác định chủ đề (theme), rồi đề xuất ảnh có nhãn chủ đề tương ứng.</li>
+      <li><span class="tag">Vì sao quan trọng:</span> Một tấm ảnh quyết định việc có được nhấp hay không, còn ảnh không phù hợp có thể dẫn tới đính chính hoặc bị xử phạt.</li>
+      <li><span class="tag">Trong công việc:</span> Giảm thời gian chọn ảnh và tạo thẻ tin tức ngay từ cùng một bài báo để đăng lên nhiều kênh.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Bạn không cần biết lập trình hay công thức. Chỉ cần bấm nút và đọc kết quả là có thể theo dõi đến cuối.</p>
+    <details class="abbr"><summary>Chú giải các chữ viết tắt tiếng Anh trên trang này</summary>
+      <p>AI — Trí tuệ nhân tạo · TF — Số lần từ xuất hiện trong bài (Term Frequency) · IDF — Mức độ hiếm của từ (Inverse Document Frequency) · RPA — Việc phần mềm thay con người làm các thao tác lặp lại (Robotic Process Automation) · KCA — Viện Xúc tiến Truyền thông và Sóng điện từ Hàn Quốc</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Tổng quan dự án — Được hỗ trợ điều gì và đã làm đến đâu</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Dự án hỗ trợ</h3>
+      <p><b>Chương trình hỗ trợ thương mại hóa Smart Media 2020</b><br><span class="muted">Chủ trì: Viện Xúc tiến Truyền thông và Sóng điện từ Hàn Quốc (KCA)</span></p>
+      <p><b>Đề tài</b> Dịch vụ đề xuất hình ảnh cho truyền thông ứng dụng trí tuệ nhân tạo <b>Photo+BoT</b></p>
+      <p><b>Giai đoạn đạt được</b> Từ hiện thực hóa ý tưởng → hoàn thành phát triển nguyên mẫu (prototype)</p>
+    </div>
+    <div class="box">
+      <h3>Những gì đã làm lúc đó</h3>
+      <ol>
+        <li>Đề xuất ảnh dựa trên văn bản — đổi các từ trong bài báo thành số để tìm chủ đề, rồi ghép với ảnh có nhãn chủ đề tương ứng</li>
+        <li>Tự động tạo nội dung thẻ tin tức — tạo thẻ nhiều trang từ câu tóm tắt và ảnh được đề xuất</li>
+        <li>Nguyên mẫu lọc hình ảnh có hại — chức năng này được hoàn thiện thành dịch vụ trong dự án sau (<a href="../02_untact_news_bot/">Phần 02</a>)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Trang này <b>giới thiệu</b> dịch vụ đó. Phần trải nghiệm bên dưới là bản tái hiện trên trình duyệt, <b>dựa trên mã nguồn đã có lúc bấy giờ</b>, theo đúng trình tự xử lý (tách từ → nhãn chủ đề → đề xuất dựa trên nhãn → thẻ tin tức). Kho ảnh được thay bằng các cảnh pixel do phòng thí nghiệm tự vẽ để tránh vấn đề bản quyền.</div>
+  <div class="say" data-who="doc" data-face="doc_board">Trong kế hoạch, tên dịch vụ được ghi là 'Photo + BoT'. Đây là cách gộp bốn ý: bài báo + ảnh + trí tuệ nhân tạo + đề xuất.</div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Tiến sĩ" width="96" height="96"><figcaption>Tiến sĩ · Giải thích và phán quyết</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Trợ lý Haru" width="96" height="96"><figcaption>Trợ lý Haru · Thí nghiệm và báo cáo số liệu</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96"><figcaption>Nhà nghiên cứu Ruồi giấm · Phe nghi ngờ</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · Phe tự tin</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="Thực tập sinh Moa" width="96" height="96"><figcaption>Thực tập sinh Moa · Cổ vũ</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Vì sao cần dịch vụ này</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_newsroom.webp" width="1200" height="800" loading="lazy" alt="Cảnh trợ lý Haru đang băn khoăn giữa đống ảnh lúc khuya, và Tiến sĩ đưa cho cô ba tấm ảnh đề xuất" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="grid3">
+    <div class="box soft"><h3>① Thứ làm người ta nhấp là ảnh</h3><p>Độc giả nhìn ảnh thumbnail trước khi nhìn tiêu đề trong danh sách bài báo. Bản kế hoạch lúc đó cũng trích một khảo sát cho thấy ảnh và video là yếu tố quan trọng nhất khi chọn bài.</p></div>
+    <div class="box soft"><h3>② Ảnh không phù hợp là rủi ro</h3><p>Ảnh không liên quan đến bài, mang tính khêu gợi hoặc khiến người xem liên tưởng đến người khác có thể là nguyên nhân dẫn đến đính chính hoặc bị xử phạt.</p></div>
+    <div class="box soft"><h3>③ Thiếu người và thiếu thời gian</h3><p>Các tòa soạn phải dùng nhiều phóng viên, nhiều kinh phí và nhiều thời gian để chọn ảnh. Các hãng truyền thông nhỏ thường không có người riêng cho việc này.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">Vì vậy mục tiêu là 'thu gọn các ứng viên để người chọn chỉ còn ba tấm'. Không giao hết cho máy, mà chỉ giảm thời gian chọn.</div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — Từ một bài báo đến khi thành thẻ tin tức</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>Nội dung bài báo</b>tiêu đề và nội dung</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 Tách từ</b>tách nội dung thành từ và đếm</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Nhãn chủ đề</b>so sánh cụm từ với từ điển chủ đề</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Đề xuất ảnh</b>tìm ảnh có cùng nhãn chủ đề</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Thẻ tin tức</b>câu tóm tắt + ảnh đề xuất</div>
+  </div>
+  <p class="small muted">Luồng trong kế hoạch lúc đó: Viết bài → Trích xuất văn bản → Phân tích ngôn ngữ tự nhiên → Trí tuệ nhân tạo → Đề xuất hình ảnh → Tạo bài bằng RPA → Tin tức. Trang này trình bày theo từng bước phần 'từ phân tích đến đề xuất' trong luồng đó.</p>
+</section>
+
+<section id="try">
+  <h2>Trải nghiệm dịch vụ — Đưa một bài báo vào <span class="stamp real">Chạy thật</span></h2>
+  <div class="panel">
+    <div class="row"><label for="pb-sample" class="small"><b>Bài mẫu</b> (bài báo giả được viết mới cho mục đích giáo dục)</label></div>
+    <select id="pb-sample" aria-label="Chọn bài mẫu"></select>
+    <div class="row"><label for="pb-title" class="small"><b>Tiêu đề</b></label></div>
+    <input type="text" id="pb-title" autocomplete="off">
+    <div class="row"><label for="pb-body" class="small"><b>Nội dung</b> — Bạn cũng có thể dán bài báo của mình vào. Nội dung không rời khỏi trình duyệt này.</label></div>
+    <textarea id="pb-body"></textarea>
+    <div class="row"><button id="pb-run">Phân tích và nhận đề xuất</button><button class="ghost" id="pb-clear">Xóa</button><span id="pb-msg" class="small" role="status"></span></div>
+  </div>
+  <p class="small muted">Các bảng thí nghiệm 1–4 bên dưới sẽ đồng loạt thay đổi theo một bài báo này.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Bước 1 · Tách nội dung thành từ và đổi thành số <span class="tagline">Cách làm: đếm từ</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống: máy tính nhìn thấy chữ 'ca nhiễm' cũng không biết nghĩa là gì. Vậy thì nên bắt đầu từ đâu?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Máy tính không thể so sánh trực tiếp các câu văn.</p>
+      <p><b>Hạn chế của cách trước</b> Nếu người đọc phải so tiêu đề bài báo với từng ảnh, sẽ mất rất nhiều thời gian.</p>
+      <p><b>Giải pháp</b> Tách nội dung thành từ và đếm số lần mỗi từ xuất hiện. Từ xuất hiện nhiều trong bài này nhưng ít trong các bài khác sẽ mô tả bài đó tốt hơn.</p>
+      <p class="muted">Nói dễ hiểu: giống như nhìn hóa đơn mua sắm rồi đoán là nhà này đang làm kimchi hôm nay.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý ngại toán đứng ra hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Thấy nhắc đến TF-IDF… nhìn ký hiệu là thấy sợ. Giải thích từng cái một nhé.</div>
+      <p><b>Nếu nhìn theo toán học ở trường</b> đó là chương tỉ lệ (phân số) và hàm logarit.</p>
+      <div class="formula">Điểm = TF × IDF,&nbsp; IDF = log( Tổng số bài báo ÷ Số bài có từ đó )</div>
+      <table><tr><th>Thành phần</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>TF</td><td>TF (tần suất)</td><td>Số lần từ đó xuất hiện trong bài này</td></tr>
+        <tr><td>IDF</td><td>IDF (tần suất nghịch)</td><td>Mức độ hiếm của từ đó trong các bài khác</td></tr>
+        <tr><td>log</td><td>log (logarit)</td><td>Phép tính làm nhỏ các số lớn. log 10 = 1, log 100 = 2</td></tr></table>
+      <p><b>Thử làm bằng số</b> Giả sử trong 100 bài báo, 'ca nhiễm' chỉ xuất hiện ở 10 bài, còn 'hôm nay' xuất hiện ở cả 100 bài. Nếu bài này có cả hai từ đều 2 lần thì:</p>
+      <p>ca nhiễm: 2 × log(100÷10) = 2 × 1 = <b>2</b><br>hôm nay: 2 × log(100÷100) = 2 × 0 = <b>0</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">À, từ 'hôm nay' xuất hiện ở khắp nơi nên được 0 điểm. Chỉ những từ hiếm mới còn lại.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Nếu ghi 'người' trên thẻ tên thì không ai tìm thấy, nhưng ghi 'mũ đỏ' thì tìm ngay.</div><div><b>Trong tòa soạn</b> Khi các từ như 'xác nhận nhiễm, vắc-xin, phòng dịch' xuất hiện nhiều, bài đó được phân loại ngay là bài về bệnh truyền nhiễm.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">조사 '은·는·이·가'까지 단어로 세면 어떻게 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Đếm càng nhiều càng tốt. Cứ đưa cả trợ từ vào đi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Trợ từ thì bài báo nào cũng có. Hãy bấm vào các thẻ bên dưới xem trợ từ đã bị loại chưa.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Đây là kết quả tách bài báo phía trên. Trợ từ đã được loại bỏ, chỉ giữ lại các từ từ hai âm tiết trở lên.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ① Thẻ từ</h3><div id="pb-tokens" aria-live="polite"></div></div>
+  <p><b>Giải thích</b> Số trên thẻ từ là TF. Trang này chỉ xem một bài báo nên thay vì IDF, nó dùng trọng số từ từ điển chủ đề (1–3). Ở đây chúng ta xem một cách đơn giản.</p>
+  <div class="limit"><b>이 단계의 한계</b> '은행나무'처럼 앞부분이 사전 단어('은행')와 같은 단어를 같은 단어로 셉니다. 3단계에서 이 함정을 직접 보게 됩니다.</div>
+  <details class="code"><summary>Nhìn theo mã Python trong giáo án (không cần hiểu cũng được)</summary>
+    <pre>vec = TfidfVectorizer(tokenizer=okt.nouns)</pre><p>Có nghĩa là công cụ lấy danh từ rồi chấm điểm TF-IDF cho từng từ.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 어디에나 나오는 단어는 IDF가 0에 가까워 점수가 거의 없어요." data-no="IDF는 '드문 정도'예요. 모든 기사에 나오는 단어는 어떨까요?">
+    <p class="q">Câu hỏi kiểm tra — Điểm TF-IDF của từ 'hôm nay' xuất hiện trong mọi bài báo là bao nhiêu?</p>
+    <div class="opts"><button data-k="a">Rất cao</button><button data-k="b">Gần bằng 0</button><button data-k="c">Bằng TF</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết sang bước tiếp theo — Đã gom được điểm của các từ, giờ đến lượt đo xem cụm từ này giống chủ đề nào nhất.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Bước 2 · So sánh 'hướng' giữa cụm từ và từ điển chủ đề <span class="tagline">Cách làm: độ tương đồng cosine</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống: bài có 'ca nhiễm 3 lần, vaccine 2 lần' và bài dài có 'ca nhiễm 30 lần, vaccine 20 lần' — hai bài này cùng chủ đề hay khác chủ đề?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Bài dài có nhiều từ nên điểm mọi chủ đề đều lớn.</p>
+      <p><b>Hạn chế của cách trước</b> Nếu cộng thẳng điểm ở bước 1, bài càng dài càng thắng.</p>
+      <p><b>Giải pháp</b> Bỏ độ dài và chỉ xem <b>tỷ lệ (hướng)</b>. Nếu tỷ lệ từ của hai bài giống nhau thì coi là cùng chủ đề.</p>
+      <p class="muted">Nói dễ hiểu: giống như so sánh độ mặn của một cốc nước muối và một thùng nước muối.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý ngại toán đứng ra hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Cosine à? Cái học trong tam giác đó hả?</div>
+      <p><b>Nếu nhìn theo toán học ở trường</b> đó là định lý Pythagoras (độ dài mũi tên) và góc giữa hai mũi tên.</p>
+      <div class="formula">Độ tương đồng = (A·B) ÷ ( |A| × |B| )</div>
+      <table><tr><th>Thành phần</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>A·B</td><td>A nhân vô hướng B</td><td>Nhân từng cặp cùng vị trí rồi cộng lại</td></tr>
+        <tr><td>|A|</td><td>Độ dài của A</td><td>Độ dài mũi tên đo theo Pythagoras</td></tr></table>
+      <p><b>Thử làm bằng số</b> Bài báo A = (ca nhiễm 3, vaccine 4), từ điển bệnh truyền nhiễm B = (3, 4)</p>
+      <p>A·B = 3×3 + 4×4 = 25, |A| = √(9+16) = 5, |B| = 5 → 25 ÷ 25 = <b>1</b> (hoàn toàn cùng hướng)<br>
+         Bài dài A' = (30, 40) thì A'·B = 250, |A'| = 50 → 250 ÷ 250 = <b>1</b> (dù độ dài khác nhau vẫn bằng nhau)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Dài gấp mười lần mà vẫn bằng 1 à! Vậy bài dài không tự động thắng.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Nấu một gói mì và mười gói mì, nếu tỷ lệ nước và mì như nhau thì vị vẫn y hệt.</div><div><b>Trong tòa soạn</b> Bài ngắn và bài phân tích dài được xếp vào cùng nhóm chủ đề để hiển thị như bài liên quan.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Chỉ gắn nhãn cho chủ đề cao nhất là đủ chưa?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Chỉ cần lo hạng nhất thôi. Hạng hai thì chẳng có lời gì cả.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Bài về xuất khẩu chất bán dẫn vừa là chất bán dẫn vừa là thương mại. Xem cột thứ hai dài đến đâu.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Nếu điểm thứ hai vượt quá một nửa điểm thứ nhất, hệ thống sẽ cho gắn hai nhãn.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ② Điểm chủ đề</h3><div id="pb-themes" aria-live="polite"></div></div>
+  <p><b>Giải thích</b> Cột càng dài thì hướng càng giống chủ đề đó. Chủ đề đứng đầu sẽ tự động thành nhãn (#).</p>
+  <div class="limit"><b>Hạn chế của bước này</b> Không nhận ra những từ không có trong từ điển chủ đề. Khi có sự kiện mới, con người phải bổ sung từ điển.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 방향(비율)이 같으니 유사도는 1이에요." data-no="코사인 유사도는 길이를 빼고 방향만 봐요.">
+    <p class="q">Câu hỏi kiểm tra — Độ tương đồng cosine của bài (2, 1) và bài (20, 10) là bao nhiêu?</p>
+    <div class="opts"><button data-k="a">1</button><button data-k="b">0.1</button><button data-k="c">10</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết sang bước tiếp theo — Bài đã có nhãn, giờ chỉ cần tìm ảnh có cùng nhãn.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Bước 3 · Tìm ảnh có cùng nhãn <span class="tagline">Cách làm: đề xuất dựa trên gắn nhãn</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Ảnh không có chữ, vậy làm sao ghép với bài báo? Đáp án: gắn nhãn sẵn cho ảnh.</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Bài là văn bản, ảnh là hình vẽ nên không thể so sánh trực tiếp.</p>
+      <p><b>Hạn chế của cách trước</b> Nếu tìm theo tên file ảnh thì tên như 'IMG_0032' không có ý nghĩa gì.</p>
+      <p><b>Giải pháp</b> Gắn nhãn chủ đề cho từng ảnh (gắn nhãn), rồi nhân điểm chủ đề của bài với nhãn ảnh để xếp hạng. Lúc đó quá trình trích xuất đặc trưng ảnh để gắn nhãn cũng được xây dựng bằng mô hình.</p>
+      <p class="muted">Nói dễ hiểu: giống như nhìn số phân loại trên gáy sách rồi lấy ra những cuốn cùng kệ.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý ngại toán đứng ra hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Điểm ảnh tính thế nào? Nếu có hai nhãn thì sao?</div>
+      <p><b>Nếu nhìn theo toán học ở trường</b> đó là tổng biểu thức bậc nhất, dạng y = a·x₁ + b·x₂.</p>
+      <div class="formula">Điểm ảnh = điểm chủ đề của nhãn thứ nhất × 1 + điểm chủ đề của nhãn thứ hai × 0.6</div>
+      <p><b>Thử làm bằng số</b> Nếu điểm chủ đề của bài là nắng nóng 0.50, năng lượng 0.03 thì</p>
+      <p>Ảnh 'mặt trời giữa trưa' (nhãn: nắng nóng, năng lượng) = 0.50×1 + 0.03×0.6 = <b>0.518</b><br>Ảnh 'tấm pin mặt trời' (nhãn: năng lượng, nắng nóng) = 0.03×1 + 0.50×0.6 = <b>0.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Nhãn thứ nhất được tính trọng số cao hơn, nên ảnh có chủ đề khớp hoàn toàn sẽ lên đầu.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Nếu ghi nhãn 'mùa hè·thể thao' lên ngăn tủ quần áo, khi cần đồ thể thao mùa hè, bạn sẽ mở ngăn đó ra trước.</div><div><b>Trong tòa soạn</b> Khi ban ảnh tải ảnh lên và gắn thẻ, ứng viên sẽ hiện ngay trên màn hình viết bài.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Có thể đưa thẳng đề xuất số 1 vào bài báo không?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Điểm 100% thì chắc chắn rồi. Đăng luôn!</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Thử chọn bài mẫu số 5 'Đường cây ginkgo' xem đề xuất số 1 là gì.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Bạn cũng có thể đưa ảnh của mình vào kho ảnh. Chọn nhãn rồi tải lên, nó sẽ thành ứng viên đề xuất ngay.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ③ Ba ảnh được đề xuất</h3><div id="pb-rec" class="grid3" aria-live="polite"></div>
+    <h3>Kho ảnh</h3>
+    <div id="pb-lib" class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    <h3>Thêm ảnh của bạn</h3>
+    <p class="small">Chọn nhãn trước rồi tải ảnh lên. Ảnh chỉ được dùng trong trình duyệt này và không được lưu lại.</p>
+    <div id="pb-tags" class="chips"></div>
+    <div class="row"><input type="file" id="pb-file" accept="image/*" aria-label="Chọn tệp ảnh"></div><p id="pb-upmsg" class="small" role="status"></p>
+  </div>
+  <div class="aicheck"><b>Góc đánh giá AI — Có nên tin kết quả này không?</b>
+  <figure class="scene"><img src="../assets/img/scene_01_ginkgo.webp" width="1200" height="800" loading="lazy" alt="Cảnh AbaBot chỉ vào ảnh tòa nhà ngân hàng, còn nhà nghiên cứu Ruồi giấm nhìn ảnh đường cây ginkgo bằng kính lúp rồi nghiêng đầu nghi ngờ" onerror="this.parentNode.hidden=true"></figure>
+
+    <p>견본 5번 「은행나무 길 단풍 절정」을 넣으면 1순위가 '은행 건물과 동전'으로 나옵니다. 점수표로는 그럴듯해 보여도 기사와는 전혀 맞지 않습니다.</p>
+    <p>확인 질문 두 개: ① 근거 단어가 무엇인가? → '은행나무'가 '은행'으로 잡혔습니다. ② 이 사진을 보고 독자가 무슨 기사로 오해할까? → 금리 기사로 오해합니다.</p>
+    <p>Vì vậy dịch vụ không đưa ngay đề xuất số 1 mà hiển thị <b>ba ứng viên cùng từ làm căn cứ</b> cho phóng viên xem. Ảnh 'đường phố vàng' trong kho ảnh chưa có nhãn cũng là một nguyên nhân. Nếu gắn nhãn như 'văn hóa' cho ảnh này, hãy nghĩ xem kết quả sẽ thay đổi thế nào.</p>
+    <div class="say" data-who="fly" data-face="fly_arms">Thấy chưa, điểm 100% không có nghĩa là đúng đâu.</div>
+  </div>
+  <div class="limit"><b>Hạn chế của bước này</b> Nếu gắn nhãn sai hoặc không gắn nhãn, ảnh tốt cũng sẽ không được đề xuất. Chất lượng đề xuất không thể vượt chất lượng nhãn trong kho ảnh.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 라벨이 없는 사진은 아무리 잘 맞아도 점수가 0이에요." data-no="이 방법은 라벨끼리 짝을 지어요. 라벨이 없으면?">
+    <p class="q">Câu hỏi kiểm tra — Ảnh không có nhãn nào thì điểm đề xuất sẽ thế nào?</p>
+    <div class="opts"><button data-k="a">Tùy theo kích thước ảnh</button><button data-k="b">Luôn là số 1</button><button data-k="c">Được 0 điểm nên không được đề xuất</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Bước 4 · Làm thẻ tin tức từ câu tóm tắt và ảnh <span class="tagline">Cách làm: tóm tắt theo điểm câu</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống. Đã chọn được ảnh thì cũng cần thẻ tin tức để đăng lên SNS. Trong năm câu của nội dung, nên đưa ba câu nào vào thẻ?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Một thẻ chỉ chứa được một đến hai câu.</p>
+      <p><b>Hạn chế của cách trước</b> Nếu chỉ cắt lấy ba câu đầu, các con số quan trọng nằm ở phía sau sẽ bị bỏ sót.</p>
+      <p><b>Giải pháp</b> Cho điểm những câu có nhiều từ chủ đề tìm được ở bước 2, và cộng thêm điểm cho câu mở đầu (lead). Lấy ba câu điểm cao nhất theo đúng thứ tự gốc.</p>
+      <p class="muted">Nói dễ hiểu: giống như đánh dấu bút dạ quang lên dòng biên bản có nhiều từ chủ đề nhất trong cuộc họp.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý ngại toán đứng ra hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Câu dài có nhiều từ thì chẳng phải lúc nào cũng thắng sao?</div>
+      <p><b>Nếu nhìn theo toán học ở trường</b> đó là so sánh độ lớn của phân số. Đưa độ dài câu vào mẫu số để so sánh công bằng.</p>
+      <div class="formula">Điểm câu = tổng trọng số từ chủ đề ÷ (1 + 0.08 × số từ) + thưởng 2 điểm cho câu mở đầu</div>
+      <p><b>Thử tính bằng số</b> Câu ㉮: tổng trọng số 6, có 10 từ → 6 ÷ 1.8 = <b>3.33</b><br>Câu ㉯: tổng trọng số 7, có 25 từ → 7 ÷ 3.0 = <b>2.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Câu ㉮ ngắn gọn và đầy đủ thắng vì đã chia cho độ dài.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như trong cuộc trò chuyện dài trên nhóm chat, chỉ chọn những câu có 'ngày mai·địa điểm·giờ giấc' để đăng thành thông báo.</div><div><b>Trong tòa soạn</b> Giảm thời gian làm lại cùng một bài cho các kênh portal, SNS và tin nhắn.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Nếu bản tóm tắt có ý khác với bản gốc thì sao?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Viết lại câu thì sẽ mượt hơn chứ. Cứ viết lại thoải mái đi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Viết lại thì có thể sinh ra những điều không có trong bản gốc. Hãy kiểm tra trên thẻ xem có dùng nguyên câu gốc không.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Dịch vụ này chỉ chọn nguyên văn câu gốc. Các câu trên thẻ bên dưới đều giống hệt trong nội dung.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ④ Ba câu tóm tắt và thẻ tin tức</h3><div id="pb-sum"></div>
+    <div id="pb-cards" class="grid3"></div></div>
+  <p><b>Giải thích</b> Thẻ 1 là ảnh được đề xuất số 1 và tiêu đề, thẻ 2–4 là các câu tóm tắt, thẻ cuối là phần tổng kết. Mỗi thẻ đều có thể tải xuống.</p>
+  <div class="limit"><b>Hạn chế của bước này</b> Vì chỉ chọn câu có sẵn nên an toàn, nhưng nếu câu quá dài thì thẻ sẽ có nhiều dòng. Trước khi đăng thật, biên tập viên đã chỉnh lại câu.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 원문 문장을 그대로 쓰면 없는 사실이 끼어들 위험이 작아요." data-no="'골라 쓰기'와 '새로 쓰기'의 차이를 떠올려 보세요.">
+    <p class="q">Câu hỏi kiểm tra — Ưu điểm lớn nhất của việc tóm tắt bằng cách chọn nguyên văn câu gốc là gì?</p>
+    <div class="opts"><button data-k="a">Câu luôn ngắn</button><button data-k="b">Không phát sinh điều gì ngoài bản gốc</button><button data-k="c">Ảnh đẹp hơn</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Đối đầu — Chỉ nhìn tiêu đề và chủ đề ảnh có đủ không?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="120" height="120"><div><b>Nhà nghiên cứu Ruồi giấm</b><br><span class="small">Chỉ xem từ trong tiêu đề</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">Xem cả tiêu đề + toàn bộ nội dung</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Tiêu đề chính là bài báo. Ngắn gọn và chính xác. Cứ thắng đường cơ sở trước đã.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Đọc toàn bộ nội dung thì căn cứ nhiều gấp mấy lần. Càng xem nhiều càng có lời.</div>
+    <p class="small muted">Đã có 12 bài báo thi (bài báo giả phục vụ giáo dục) được con người gắn sẵn chủ đề đúng. Dùng cùng phép tính như dịch vụ trên, đếm xem chủ đề số 1 có khớp với đáp án không.</p>
+    <button id="d-run">Xem kết quả</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Tổng kết</h2>
+  <div class="box">
+    <ol>
+      <li>Tách bài báo thành từ rồi đếm (bước 1), so sánh hướng với từ điển chủ đề và gắn nhãn (bước 2).</li>
+      <li>Gắn nhãn cho ảnh, rồi đề xuất ba ảnh có cùng nhãn theo thứ tự điểm (bước 3).</li>
+      <li>Làm thẻ tin tức bằng ba câu gốc có nhiều từ chủ đề và ảnh được đề xuất (bước 4).</li>
+    </ol>
+    <p><b>Ý nghĩa của những con số này trong công việc</b> — 'Mức khớp 100%' có nghĩa là "khớp nhất trong số các ứng viên", chứ không có nghĩa là "chắc chắn đúng". Lựa chọn cuối cùng vẫn là của phóng viên.</p>
+  </div>
+  <div class="box soft">
+    <h3>Sau dự án — Bước tiếp theo</h3>
+    <p>Nguyên mẫu này đã phát triển thành hai hướng: tự động tạo thẻ tin tức và lọc hình ảnh có hại. Năm sau, nó được chọn cho dự án <b>Hỗ trợ phát triển startup phi trực tiếp</b> (sản xuất nội dung tin tức không người) và được hoàn thiện thành dịch vụ chạy theo thời gian thực trên tin nhắn.</p>
+    <p><a class="btn" href="../02_untact_news_bot/">Phần 02 · Bot tin tức không người và chặn hình ảnh có hại</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Lời kết</h2>
+  <div class="say" data-who="doc" data-face="doc_judge" id="o-doc">Đề xuất ảnh không phải kỹ thuật 'cướp việc chọn' mà là kỹ thuật 'thu hẹp các ứng viên để chọn'. Điểm mấu chốt là cùng hiển thị từ làm căn cứ.</div>
+  <div class="say" data-who="robo" data-face="robo_happy" id="o-robo">Lần này đặt cược vào toàn bộ nội dung đã lời rồi. Nhưng cây ginkgo thì… còn không thu hồi nổi vốn.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee" id="o-fly">Chỉ nhìn tiêu đề là không đủ. Tôi thừa nhận. Thay vào đó, việc kiểm tra từ làm căn cứ để tôi lo.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Phần sau, dịch vụ này sẽ trở thành bot tin nhắn và tự kiểm tra ảnh. Cứ bấm một nút là theo tiếp nhé.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">Ai đã theo đến đây, vất vả rồi! Uống ngụm trà rồi sang Phần 02 nào.</div>
+</section>
+
+<section id="kg">
+  <h2>Chỉ mục tri thức</h2>
+  <table>
+    <tr><th>Khái niệm</th><th>Trên trang này</th><th>Khái niệm liên quan</th></tr>
+    <tr><td>Tần suất từ·TF-IDF</td><td>Thẻ từ bước 1</td><td>Embedding từ, trích xuất từ khóa</td></tr>
+    <tr><td>Độ tương đồng cosine</td><td>Điểm chủ đề bước 2</td><td>Tìm kiếm vector, hệ thống đề xuất</td></tr>
+    <tr><td>Đề xuất dựa trên gắn nhãn</td><td>Kho ảnh bước 3</td><td>Phân loại ảnh, tìm kiếm đa phương thức</td></tr>
+    <tr><td>Tóm tắt trích xuất</td><td>Thẻ tin tức bước 4</td><td>Tóm tắt sinh tạo, kiểm tra ảo giác</td></tr>
+    <tr><td>Con người kiểm tra (human in the loop)</td><td>Góc đánh giá AI</td><td>Lọc hình ảnh có hại (Phần 02)</td></tr>
+  </table>
+  <div class="hashtags"><span>#Thươngmạihóasmartmedia</span><span>#KCA</span><span>#PhotoBoT</span><span>#Đềxuấtảnh</span><span>#Khaithácvănbản</span><span>#Tựđộngtạothẻtintức</span><span>#Robotjournalism</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>Gói dữ liệu</h2>
+  <div class="say" data-who="asst" data-face="asst_report">Các khái niệm và thông tin dự án của trang này được gom vào một tệp JSON-LD. Dùng khi liên kết với các trang khác của phòng thí nghiệm.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Photo+BoT — 기사 맥락 기반 이미지 추천 (재구현)",
+  "author": {"@type": "Person", "name": "안상선", "affiliation": "(주)M-Robo"},
+  "funding": {"@type": "Grant", "name": "2020 스마트미디어 상용화 지원사업", "funder": "한국방송통신전파진흥원"},
+  "stage": "아이디어 구현 · 시제품",
+  "about": ["TF-IDF", "코사인 유사도", "라벨링 기반 이미지 추천", "추출 요약", "카드뉴스 자동 제작"],
+  "isPartOf": "M-Robo 레거시 02 · kca2020",
+  "next": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_01_photobot.jsonld">Tải gói dữ liệu</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp khái niệm, phương pháp, tương ứng sinh học, luận điểm và câu hỏi mở xuất hiện trên trang này. Tìm kiếm, bấm vào mục để xem quan hệ lân cận, và dùng "Xem phần giải thích" để quay lại nội dung.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__01_smart_media__index", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm", "vi": "Độ dài (chuẩn)"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/cosine-similarity", "type": "Concept", "label": {"ko": "코사인 유사도", "en": "cosine similarity", "vi": "Độ tương đồng cosine"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "data", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 벡터가 이루는 각도의 코사인. −1(반대)~1(같은 방향) 값을 가지며 벡터의 길이는 무시한다.", "vi": "Cosine của góc tạo bởi hai vector. Có giá trị từ −1 (ngược hướng) đến 1 (cùng hướng) và bỏ qua độ dài của vector."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "vi": "Mảnh (token)"}, "page": "kca2020__01_smart_media__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "vi": "Đơn vị mà mô hình đọc văn bản. Có khi được chia nhỏ hơn cả từ."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector", "vi": "Mũi tên (vector)"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["biz", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "vi": "Sự dịch chuyển chứ không phải vị trí. Cộng các thành phần cùng vị trí với nhau."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics", "vi": "Không gian chuẩn và khoảng cách"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/embedding-space", "type": "Topic", "label": {"ko": "임베딩 공간", "en": "Embedding space", "vi": "Không gian embedding"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "vi": "Tokenization"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products", "vi": "Hình học của vector và tích vô hướng"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/cosine-similarity", "p": "lab:broader", "o": "lab:topic/embedding-space", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s2", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/cosine-similarity"},{"@id":"lab:concept/token"},{"@id":"lab:concept/vector-2d"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/cosine-similarity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"코사인 유사도","@language":"ko"},{"@value":"cosine similarity","@language":"en"}],"skos:definition":[{"@value":"두 벡터가 이루는 각도의 코사인. −1(반대)~1(같은 방향) 값을 가지며 벡터의 길이는 무시한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/embedding-space"}],"skos:broader":[{"@id":"lab:topic/embedding-space"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/embedding-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"임베딩 공간","@language":"ko"},{"@value":"Embedding space","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "AI chọn ảnh phù hợp với bài báo — Photo+BoT · Chương trình hỗ trợ thương mại hóa Smart Media 2020 | Phòng thí nghiệm AHNBOAT", "number": "01", "series": "kca2020 — Hai chương trình hỗ trợ phát thanh·truyền thông", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/cosine-similarity", "lab:concept/token", "lab:concept/vector-2d"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). AI chọn ảnh phù hợp với bài báo — Photo+BoT · Chương trình hỗ trợ thương mại hóa Smart Media 2020 | Phòng thí nghiệm AHNBOAT. kca2020 — Hai chương trình hỗ trợ phát thanh·truyền thông, v1.1.", "title_ko": "기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Viết bởi Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · Giám đốc điều hành M-Robo</p>
+  <p class="privacy">Thông tin liên hệ, tên thành viên, doanh thu·đầu tư·tài chính, chi tiết chi tiêu tiền hỗ trợ, số đơn đăng ký có trong tài liệu dự án gốc đều không được đưa vào trang này. Bài mẫu và hình vẽ kho ảnh là được tạo mới cho mục đích giáo dục, không liên quan đến bài báo hay nhân vật thực.</p>
+  <p class="small"><a href="../">Mục lục kca2020</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">Kho GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="photobot.js"></script>
+<script src="duelset.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var P=window.PhotoBot,btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    var f=0,r=0,rows=[];
+    DUELSET.forEach(function(d,i){
+      var a=P.themeScores(d.t,d.t),b=P.themeScores(d.t+' '+d.b,d.t,{titleBoost:true});
+      var fa=a[0].score>0?a[0].id:'',ra=b[0].id;f+=fa===d.gold?1:0;r+=ra===d.gold?1:0;
+      rows.push('<tr><td>'+(i+1)+'</td><td>'+d.t+'</td><td>'+P.TH[d.gold].name+'</td><td>'+(fa?P.TH[fa].name:'Chưa thể phán đoán')+(fa===d.gold?' ✔':' ✘')+'</td><td>'+P.TH[ra].name+(ra===d.gold?' ✔':' ✘')+'</td></tr>');
+    });
+    document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+    var win=r>f?'robo':f>r?'fly':'tie';
+    var verdict=win==='robo'?'Chỉ xét tiêu đề đã '+(12-f)+'bài bị bỏ lỡ. AbaBot thắng nhờ xem toàn bộ nội dung.':win==='fly'?'Tiêu đề ngắn chính xác hơn. Nhà nghiên cứu Ruồi giấm thắng.':'Điểm bằng nhau. Hòa.';
+    document.getElementById('d-out').innerHTML=
+      '<div class="say" data-who="asst" data-face="asst_report">Số câu đúng bên Nhà nghiên cứu Ruồi giấm là '+f+'câu, bên AbaBot là '+r+'câu. Bảng bên dưới giữ nguyên như vậy.</div>'+
+      '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>Tiêu đề</th><th>Đáp án</th><th>Chỉ tiêu đề</th><th>Tiêu đề+nội dung</th></tr>'+rows.join('')+'</table></div>'+
+      '<div class="say" data-who="doc" data-face="doc_judge">'+verdict+'</div>'+
+      '<p class="small muted">눈여겨볼 곳: 1번 「"이번 주가 고비"」는 제목의 \'주가\'가 증시로 잡혔습니다. 제목은 짧아서 낱말 하나가 판단을 뒤집습니다. 숫자는 이 12건에서만 나온 교육용 결과예요.</p>';
+    LabBuild(document.getElementById('d-out'));
+    btn.disabled=true;btn.textContent='Hoàn tất phán quyết';
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

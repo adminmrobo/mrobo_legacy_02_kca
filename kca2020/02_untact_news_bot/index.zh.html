@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动检查文章与图片的无人新闻机器人 · 2021 非面对面创业培育事业 | AHNBOAT 实验室</title>
+<meta name="description" content="Introduces the unmanned news content service and harmful image blocking bot that M-Robo Co., Ltd. completed under the Untact Startup Nurturing Program, and a page that re-implements it so it actually runs in the browser based on the original source code.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="自动检查文章与图片的无人新闻机器人">
+<meta property="og:description" content="非面对面创业培育事业 · 服务完成阶段。从采集新闻→三句摘要→有害图片拦截→发布/暂存，直接在消息界面中操作体验。">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#17212b}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c;color:#fff;font-size:15px}
+.chat-h .dot{width:34px;height:34px;border-radius:50%;background:#2f6ea5;display:grid;place-items:center;font-size:18px}
+#nb-log{height:520px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:min(560px,92%);display:flex;gap:8px;align-items:flex-end}
+.msg .mb{background:#182533;color:#e9eef3;border:1px solid #2b3a4c;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:15px;line-height:1.6}
+.msg .mt{font-size:11.5px;color:#7f91a4;white-space:nowrap}
+.msg.bad .mb{border-color:#e05252}.msg.ok .mb{border-color:#4f8fdc}
+.newscard .nimg{width:100%;height:auto;border-radius:8px;display:block}
+.newscard .nimg.blur{filter:blur(14px) grayscale(.6)}
+.newscard .nt{font-weight:700;margin:8px 0 4px}
+.newscard ul{margin:0;padding-left:18px;font-size:14px;color:#cfd8e2}
+.newscard .muted{color:#90a4b8}
+.chat-f{background:#fff;padding:12px 14px;border-top:1px solid var(--rule)}
+.timeline{border-left:3px solid var(--rule);margin:10px 0 10px 8px;padding-left:16px}
+.timeline p{margin:8px 0}
+.timeline b{display:inline-block;min-width:92px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사와 사진을 스스로 검사하는 무인 뉴스 봇","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["무인 뉴스 콘텐츠","유해 이미지 필터링","합성곱 신경망","비대면 스타트업 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="自动检查文章与图片的无人新闻机器人 · 2021 非面对面创业培育事业 | AHNBOAT 实验室">
+<meta name="dc.title" content="自动检查文章与图片的无人新闻机器人 · 2021 非面对面创业培育事业 | AHNBOAT 实验室">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — Two broadcasting and media support programs">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 02</b>
+<nav aria-label="On-page navigation"><a href="#three">三句摘要</a><a href="#project">项目概要</a><a href="#video">演示视频</a><a href="#try">服务体验</a><a href="#s1">1 采集·摘要</a><a href="#s2">2 图片→数字</a><a href="#s3">3 概率·基准线</a><a href="#s4">4 发布规则</a><a href="#duel">对决</a><a href="#kg">索引</a><a href="../">目录</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="实验室成员聚在消息机器人界面与盾牌前的封面插画"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo 遗留 02 · 2021 非面对面创业培育事业</span>
+  <h1>自动检查文章与图片的无人新闻机器人</h1>
+  <p class="sub">完成服务的阶段。无需人工，即可获取文章与图片并摘要，先检查图片是否有害，再决定发布或暂存。</p>
+  <div class="say" data-who="doc" data-face="doc_front">第01篇我们看了如何“挑选”图片。这次是如何“过滤”进来的图片，同样无需人手。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">下面的消息界面是真实运行的。图片判定模型直接在这个浏览器里计算。</div>
+  <div class="say" data-who="fly" data-face="fly_point">机器真的知道照片是“有害”的吗？沙漠照片如果肤色多，不也会被拦吗？</div>
+  <div class="say" data-who="robo" data-face="robo_coin">看过几百万张的模型应该很可靠吧。判定全押模型了。</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">For first-time visitors — this page in 3 lines</h2>
+    <ol>
+      <li><span class="tag">做什么：</span> 自动获取文章与图片，压缩成三行摘要，并由AI先检查图片是否露骨。</li>
+      <li><span class="tag">为什么重要：</span> 要在无人时段发布内容，就必须有装置防止危险图片直接发出。</li>
+      <li><span class="tag">在业务中：</span> 安全文章直接进入发布队列，可疑图片则遮挡后交给编辑。</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">不懂代码或公式也没关系。点按钮、看消息界面就行。</p>
+    <details class="abbr"><summary>English abbreviations on this page</summary>
+      <p>AI — 人工智能 · CNN — 将图片切成小块扫描以找出特征的神经网络（卷积神经网络） · RPA — 重复性工作自动化 · MobileNet — 为能在手机上运行而做得轻量的CNN</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Project overview — what was funded and how far it was built</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>支持项目</h3>
+      <p><b>2021 非面对面创业培育事业</b><br><span class="muted">课题：无人新闻内容制作</span></p>
+      <p><b>出发点</b> 2020 智能媒体商业化支持事业中制作的原型（<a href="../01_smart_media/">第01篇</a>）— 卡片新闻自动制作、有害图片过滤</p>
+      <p><b>达到阶段</b> 完成服务 — 消息机器人实时运行，制作演示视频</p>
+    </div>
+    <div class="box">
+      <h3>已完成服务的流程</h3>
+      <ol>
+        <li>自动获取文章内容与图片</li>
+        <li>将文章正文压缩成三行并附上主题标签</li>
+        <li>有害图片拦截机器人分析图片</li>
+        <li>安全则发布，需要注意则遮挡并交由人工确认</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">本页面是对该服务的<b>介绍</b>。下方的体验界面是<b>基于当时制作的源代码</b>，在浏览器中重新实现消息机器人的处理流程。图片判定使用公开的基于MobileNetV2的判定模型，附在本仓库中。</div>
+</section>
+
+<section id="video">
+  <h2>以演示视频看完成的服务</h2>
+  <p>当时制作的演示视频（约2分46秒）记录了机器人在一个消息聊天室里不停顿地依次处理多篇文章的样子。视频中文章图片含有真实人物与杂志写真，因此本页不收录，仅将画面中的消息顺序转为文字。</p>
+  <div class="timeline">
+    <p><b>① 采集</b>"🤖 正在获取文章内容与图片。🤖"</p>
+    <p><b>② 发布</b>文章图片、标题与正文摘要以对话气泡形式出现</p>
+    <p><b>③ 检查</b>"🤖 有害图片拦截机器人正在分析文章图片。🤖"</p>
+    <p><b>④ 判定</b>"🟥 此图片需要注意。🟥" 或 "🔵 此图片不是有害图片。🔵"</p>
+  </div>
+  <p>视频中，露骨的写真图片标上🟥，棒球比赛与服装介绍图片标上🔵。一篇文章从采集到判定在1分钟内完成，期间人没有按任何按钮。</p>
+  <div class="say" data-who="asst" data-face="asst_report">下方体验界面会完全依照这四条消息进行。只是图片换成了实验室绘制的安全图画。</div>
+</section>
+
+<section id="try">
+  <h2>服务体验 — 运行消息机器人 <span class="stamp real">实际运行</span></h2>
+  <div class="chat">
+    <div class="chat-h"><span class="dot" aria-hidden="true">🤖</span><div><b>无人新闻机器人</b><br><span class="small" id="nb-stats" style="color:#9fb3c8">已处理 0 篇</span></div></div>
+    <div id="nb-log" role="log" aria-live="polite" aria-label="机器人对话"></div>
+    <div class="chat-f">
+      <div class="row"><button id="nb-run">运行今日8篇文章</button><button class="ghost" id="nb-clear">清除对话</button></div>
+      <p class="small" id="nb-status" role="status">点击按钮后将加载判定模型（约2.6MB）再开始。</p>
+      <details><summary class="small"><b>用我的图片·文章试试</b> — 图片不会离开此浏览器</summary>
+        <div class="row"><input type="text" id="nb-title" placeholder="文章标题（可留空）"></div>
+        <textarea id="nb-body" placeholder="文章正文（可留空）" style="min-height:80px"></textarea>
+        <div class="row"><input type="file" id="nb-file" accept="image/*" aria-label="Choose photo file"><button id="nb-user">检查此图片</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small muted">示例文章8篇为教学用途新写的虚构文章，图片是实验室亲手绘制的像素场景。特意混入了与肤色相近的沙子、面包、木桌画面。</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>第1步 · 无需人工，自动获取文章并压缩成三行 <span class="tagline">方法：自动采集 + 抽取式摘要</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">情景一。凌晨3点进来的文章要在早上7点前上传到频道。如果没有值班记者呢？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>问题情境</b> 文章日夜不停地进来，但编辑人力集中在白天。</p>
+      <p><b>前一方法的局限</b> 人工打开文章进行复制·粘贴·摘要，每篇要花几分钟。</p>
+      <p><b>解决方案</b> 按设定时间获取文章与图片的工作（RPA），加上在01篇中看过的句子评分摘要。人只需确认结果。</p>
+      <p class="muted">简单说，就是同一台机器人既负责送报，也负责报纸摘要。</p>
+    </div>
+    <div class="box">
+      <h3>30秒复习 — 01篇的摘要方法</h3>
+      <p>为正文每个句子依主题词出现的多少打分，按长度做公平校正后，按原顺序取分数最高的三句。因为只挑选原文句子，所以不会凭空产生不存在的内容。</p>
+      <p><a href="../01_smart_media/#s4">重看01篇第4步</a></p>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像每天闹钟一响，咖啡机就先把咖啡煮好。</div><div><b>在新闻编辑室中</b>自动整理凌晨时段的快讯、行情与体育结果。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">自动获取的文章可以直接发出去吗？</div>
+    <div class="say" data-who="robo" data-face="robo_happy">快才是钱。进来就发布！</div>
+    <div class="say" data-who="fly" data-face="fly_point">文章摘要做完了，但图片还没人看。看看消息里②号气泡之后会出现什么。</div>
+    <div class="say" data-who="asst" data-face="asst_report">摘要之后一定要经过图片检查步骤。不会建立不经检查就发布的路径。</div>
+  </div>
+  <div class="limit"><b>本步骤的局限</b> 摘要只看文字。即使文章正文没问题，附带的图片可能有问题。因此需要第2步。</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 글과 사진은 따로 검사해야 해요." data-no="요약이 무엇을 보고 무엇을 안 보는지 떠올려 보세요.">
+    <p class="q">确认测验 — 三句摘要做得好，是否就能认为图片也安全？</p>
+    <div class="opts"><button data-k="a">不对。摘要只看文字，图片必须另外检查</button><button data-k="b">对。文字安全，图片也就安全</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>第2步 · 把图片变成数字并找出特征 <span class="tagline">方法：卷积神经网络（CNN）</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">情景一。对计算机来说，图片只是几十万个点（像素）的颜色数字。那要怎样才能从中得知“人体暴露较多”？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这个模型</h3>
+      <p><b>问题情境</b> 即使是同一场景，亮度·角度·大小不同，像素数字每次都不一样。</p>
+      <p><b>前一方法的局限</b> “肤色点占百分之几”这类规则，会把沙漠·面包·木桌也误认为皮肤。</p>
+      <p><b>解决方案</b> 用小放大镜（滤波器）扫过图片，逐层找出线条·纹理·形状等特征，最后依这些特征的组合判断种类。这就是CNN，而为了能在手机上运行而做得轻量的，就是MobileNet。</p>
+      <p class="muted">简单说，不是只看颜色，而是看“什么形状以怎样的方式聚在一起”。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant who struggles with math asks on their behalf</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">卷积这个词名字就很难。实际上做的是什么计算？</div>
+      <p><b>用学校数学来看</b> 就是同一位置相乘再相加，并把这个过程多次叠加的复合函数。</p>
+      <div class="formula">特征值 = Σ (图片小块 × 滤波器)</div>
+      <table><tr><th>Piece</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>Σ</td><td>西格玛</td><td>表示全部相加</td></tr>
+        <tr><td>滤波器</td><td>放大镜</td><td>把想找的花纹用数字写成的小表格</td></tr></table>
+      <p><b>用数字试一次</b> 在亮度小块 [0, 0, 9] 上放上“左暗右亮的边界”滤镜 [−1, 0, 1]，计算如下</p>
+      <p>0×(−1) + 0×0 + 9×1 = <b>9</b> → 边界清楚<br>若取到的小块是 [5, 5, 5]，则 −5 + 0 + 5 = <b>0</b> → 无边界</p>
+      <div class="say" data-who="asst" data-face="asst_spark">只有有边界的地方数字会变大。把它一层层堆起来，就能找出连形状都能辨认的东西。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像在找图画中的隐藏物：先找线条，再找线条聚成的地方，形状凑齐后就认出“这是伞！”的顺序。</div><div><b>在新闻编辑室中</b>在照片编辑翻看几百张之前，模型会先标出危险候选。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">沙漠照片里皮肤色点很多。模型会被骗吗？</div>
+    <div class="say" data-who="robo" data-face="robo_coin">模型看的是形状，不是颜色啊。我赌它不会被骗。</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">别光说，看消息里第二篇文章的沙漠照片判定。</div>
+    <div class="say" data-who="asst" data-face="asst_report">每张图片都记录了肤色比例与模型概率。在对决中一起比较。</div>
+  </div>
+  <div class="limit"><b>本步骤的局限</b> 模型只认识学过的类别（一般、露骨、色情、成人绘画）。暴力或仇恨言论图片无法用这个模型过滤。</div>
+  <details class="code"><summary>Looking at the course's Python code (you don't need to know it)</summary>
+    <pre>model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3))</pre><p>这表示把图片调整为224×224像素后输入的一个轻量CNN。</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 고른 조각에는 경계가 없어 0이 나와요." data-no="같은 자리끼리 곱해서 더해 보세요: −3 + 0 + 3.">
+    <p class="q">确认测验 — 亮度 [3, 3, 3] 配上滤波器 [−1, 0, 1]，特征值是多少？</p>
+    <div class="opts"><button data-k="a">9</button><button data-k="b">0</button><button data-k="c">3</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>第3步 · 转为概率并以基准线切分 <span class="tagline">设定：判定基准线</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">情景一。模型说“露骨的概率是48%”，应该拦下还是放行？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>问题情境</b> 模型的最后数字大小各异，无法直接读取。</p>
+      <p><b>前一方法的局限</b> 只选最大的一类时，“一般40%、露骨35%、成人25%”的图片会因为一般最大而直接通过。</p>
+      <p><b>解决方案</b> 把分数转换为总和为100%的概率，再把有害一侧（露骨 + 成人 + 成人绘画）的概率<b>相加</b>，与基准线比较。上例中有害一侧为60%，因此暂存。</p>
+      <p class="muted">简单说，就是在票数分散的投票中，把反对票全部加起来看。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant who struggles with math asks on their behalf</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">把分数变成概率的公式长什么样？</div>
+      <p><b>用学校数学来看</b> 是指数函数与比例。这种计算叫做 softmax。</p>
+      <div class="formula">概率ᵢ = eˢⁱ ÷ (eˢ¹ + eˢ² + … )</div>
+      <table><tr><th>Piece</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>sᵢ</td><td>S 下标 i</td><td>第i类的原始分数</td></tr>
+        <tr><td>e</td><td>自然常数 e</td><td>约2.718。把所有分数变成正数</td></tr></table>
+      <p><b>用数字算一次</b> 若分数为一般2、露骨1、成人0，则 e² ≈ 7.39，e¹ ≈ 2.72，e⁰ = 1，合计 ≈ 11.11</p>
+      <p>一般 ≈ 7.39 ÷ 11.11 = <b>66.5%</b>，露骨 ≈ <b>24.5%</b>，成人 ≈ <b>9.0%</b><br>有害一侧合计 = 24.5 + 9.0 = <b>33.5%</b> → 低于基准线50%，发布</p>
+      <div class="say" data-who="asst" data-face="asst_spark">三者相加恰好100%。所以才叫做“概率”啊。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>机场安检门灵敏度调高，连钥匙扣都会响；调低，就会漏掉东西。</div><div><b>在新闻编辑室中</b>儿童频道把基准线设低（更多暂存），一般频道则设得稍高。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">基准线应该由谁来定？</div>
+    <div class="say" data-who="robo" data-face="robo_calc">模型很准，把它提到90%左右，全部放行吧。发布量就是营收。</div>
+    <div class="say" data-who="fly" data-face="fly_point">试着移动基准线，看最后的图片判定如何变化。漏掉的那一边代价更大。</div>
+    <div class="say" data-who="asst" data-face="asst_report">下方的长条是消息中最后检查的图片。改变基准线，结论会立即重新计算。</div>
+  </div>
+  <div class="panel"><h3>实验面板 · 最后图片的概率与基准线</h3>
+    <div class="row"><label for="nb-th"><b>判定基准线</b></label><input type="range" id="nb-th" min="5" max="95" value="50" style="flex:1"><b id="nb-thv">50%</b></div>
+    <div id="nb-probs" aria-live="polite"><p class="muted">在上方的消息里运行一篇以上文章后，这里会显示长条。</p></div></div>
+  <div class="aicheck"><b>AI判断角 — 概率51%与49%真的不同吗？</b>
+    <p>落在基准线50%上下附近的图片，即使人看了也常常意见分歧。演示视频中，暴露较多的写真标上🟥，同一组文章中的服装介绍图片则标上🔵。两者的主角都是人，因此边界很接近。</p>
+    <p>两个确认问题：① 概率与基准线相差几个百分点？如果在10个百分点以内，应单独标示为“模糊”。② 模型判定“露骨”的依据是否符合文章语境？如果是游泳比赛报道，暂存可能过度。</p>
+    <p>因此服务将🟥的处理方式定为“遮挡并交给编辑”，而不是“删除”。</p>
+    <div class="say" data-who="fly" data-face="fly_arms">概率不是判决书，而是警示灯。</div>
+  </div>
+  <div class="limit"><b>本步骤的局限</b> 单一基准线难以满足各频道不同的标准。实际上需要同时设定各频道的基准线与人工检查比例。</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 유해 쪽을 더하면 60%라 기준선 50%를 넘어요." data-no="가장 큰 하나가 아니라 유해 쪽 확률을 모두 더해 보세요.">
+    <p class="q">确认测验 — 一般40%、露骨35%、成人25%的图片，在基准线50%下会如何处理？</p>
+    <div class="opts"><button data-k="a">一般最大，所以发布</button><button data-k="b">无法判定</button><button data-k="c">有害一侧合计60%，所以暂存</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>第4步 · 发布还是交给人？ <span class="tagline">方法：加入人工检查的发布规则</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_gatekeeper.webp" width="1200" height="800" loading="lazy" alt="图片卡通过检查门，分流到发布箱与审核箱，博士正在查看被遮挡图片的场景" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="say" data-who="doc" data-face="doc_think">情景一。机器人显示了🟥。是整篇文章丢掉，还是只换图片？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>问题情境</b> 模型可能出错，而出错的方向不同，代价也不同。</p>
+      <p><b>前一方法的局限</b> 把🟥全部删除，会连正常文章一起消失；全部放行则会酿成事故。</p>
+      <p><b>解决方案</b> 🔵送入发布队列，🟥则把图片模糊遮挡后送入编辑确认队列。编辑只要替换图片即可重新上传。</p>
+      <p class="muted">简单说，就像快递检查中只把可疑包裹挑出来，让职员打开检查。</p>
+    </div>
+    <div class="box">
+      <h3>两种错误的代价</h3>
+      <table class="small" style="width:100%;border-collapse:collapse">
+        <tr><th style="text-align:left">错误</th><th style="text-align:left">会发生什么</th></tr>
+        <tr><td>把正常图片拦下</td><td>编辑需要再看一次 → 时间损失</td></tr>
+        <tr><td>放行了有害图片</td><td>读者受害、审议制裁、信任下降 → 重大损失</td></tr>
+      </table>
+      <p class="small">因此基准线设定为“稍微偏向多拦”，被拦下的图片则由人工快速处理。</p>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>火灾警报器偶尔因烹饪的烟而响，我们可以忍受；但真正起火时不响，绝对不行。</div><div><b>在新闻编辑室中</b>夜间自动发布的内容里，只把暂存部分交给早班人员集中确认。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">请看消息界面上方的数字。处理·发布·暂存各是多少？</div>
+    <div class="say" data-who="robo" data-face="robo_chart">暂存为0就是效率满分了。</div>
+    <div class="say" data-who="fly" data-face="fly_point">暂存为0是因为示例全都是安全图画。用你自己的图片也试试再说。</div>
+    <div class="say" data-who="asst" data-face="asst_report">被暂存的图片会被模糊遮挡，并附上“编辑确认队列”的消息。</div>
+  </div>
+  <div class="limit"><b>本步骤的局限</b> 如果人工检查堆积，发布也会延迟。暂存比例变高时，需要同时重新检视基准线与模型。</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 지우지 않고 가린 뒤 사람에게 넘겨요." data-no="모델이 틀릴 수 있다는 점을 떠올려 보세요.">
+    <p class="q">确认测验 — 收到🟥判定的文章，在本服务中会如何处理？</p>
+    <div class="opts"><button data-k="a">文章与图片全部删除</button><button data-k="b">图片遮挡后送入编辑确认队列</button><button data-k="c">原样发布</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>对决 — 谁会错误拦下安全图片？</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Fruit fly researcher" width="120" height="120"><div><b>果蝇研究员</b><br><span class="small">肤色比例超过35%就拦下</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="Abacus Bot" width="120" height="120"><div><b>算盘宝</b><br><span class="small">MobileNetV2 判定模型</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">规则简单又快。先赢基准线规则再回来吧。</div>
+    <div class="say" data-who="robo" data-face="robo_coin">我是看过几百万张的模型。赌零误判。</div>
+    <figure class="scene"><img src="../assets/img/scene_02_desert_duel.webp" width="1200" height="800" loading="lazy" alt="针对沙漠照片，果蝇研究员举起暂停牌，算盘宝举起通过信号的对决场景" onerror="this.parentNode.hidden=true"></figure>
+  <p class="small muted">测试的12张照片全部是安全场景（沙漠·面包·木桌·海滩·棒球场·花田等）。拦下即为错误，得分是“正确放行的数量”。故意没有放入有害图片 — 因此本对决只计算“错误拦截”。</p>
+    <button id="d-run">看结果</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="box">
+    <ol>
+      <li>自动获取文章与图片，并以原文三句摘要，贴上标签（第1步）。</li>
+      <li>CNN从图片中找出特征，给出五类的概率，并把有害一侧的概率相加，与基准线比较（第2·3步）。</li>
+      <li>🔵发布，🟥则遮挡并交给人工（第4步）。</li>
+    </ol>
+    <p><b>这个数字在业务中的意义</b> —“有害概率30%”是“十张中可能有三张有危险”的警告，而不是“这张图有30%是危险的”。</p>
+  </div>
+  <div class="box soft">
+    <h3>两个项目连接的路径</h3>
+    <p>在<b>2020 智能媒体商业化</b>中把创意（图片推荐·卡片新闻·有害图片过滤）做成原型，并在<b>2021 非面对面创业培育事业</b>中，把其中的无人内容制作与有害图片拦截完成为消息机器人服务。</p>
+    <p><a class="btn ghost" href="../01_smart_media/">再看01篇 · Photo+BoT</a> <a class="btn ghost" href="../">kca2020 目录</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Outro</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">无人服务的核心，在于区分“不需要人也可以的地方”与“人一定要看的地方”。机器人是守住这条线的门卫。</div>
+  <div class="say" data-who="robo" data-face="robo_happy">在模型上押注，零误判收场。这一局是稳赚的。</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">光看颜色的规则在沙漠中输了。我承认。但模糊图片的确认仍是人的工作。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">一定要用你自己的图片也运行一次看看。判定全部只在你的浏览器里完成。</div>
+  <div class="say" data-who="sia" data-face="sia_doze">……发布队列整理完毕。我先休息一下…眼睛…</div>
+</section>
+
+<section id="kg">
+  <h2>Knowledge index</h2>
+  <table>
+    <tr><th>概念</th><th>On this page</th><th>Connected concepts</th></tr>
+    <tr><td>自动采集(RPA)·抽取式摘要</td><td>第1步</td><td>新闻自动化、机器人新闻</td></tr>
+    <tr><td>卷积神经网络·MobileNet</td><td>第2步</td><td>图片分类、迁移学习</td></tr>
+    <tr><td>softmax·判定基准线</td><td>第3步 实验面板</td><td>精确率·召回率、ROC曲线</td></tr>
+    <tr><td>Human review (human in the loop)</td><td>第4步 发布规则</td><td>内容审核运营</td></tr>
+    <tr><td>误判（假阳性）</td><td>对决</td><td>混淆矩阵、代价敏感学习</td></tr>
+  </table>
+  <div class="hashtags"><span>#非面对面创业培育事业</span><span>#无人新闻内容</span><span>#有害图片拦截</span><span>#消息机器人</span><span>#CNN</span><span>#MobileNet</span><span>#内容审核</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>Bundle</h2>
+  <div class="say" data-who="asst" data-face="asst_report">把本页面的概念与事业信息合并到一个 JSON-LD 文件中。</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "无人新闻机器人与有害图片拦截（重新实现）",
+  "author": {"@type": "Person", "name": "安商善", "affiliation": "(株)M-Robo"},
+  "funding": {"@type": "Grant", "name": "2021 非面对面创业培育事业 · 无人新闻内容制作"},
+  "stage": "服务完成 · 消息机器人实时运行",
+  "about": ["自动采集", "抽取式摘要", "卷积神经网络", "softmax", "判定基准线", "人工检查"],
+  "uses": {"name": "NSFWJS MobileNetV2", "license": "MIT"},
+  "isPartOf": "M-Robo 遗留 02 · kca2020",
+  "previous": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_02_newsbot.jsonld">Download bundle</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological counterparts, claims, and open questions that appear on this page. Search, click an item to see its neighbors, and use "Go to explanation" to return to the body text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">Download the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__02_untact_news_bot__index", "nodes": [{"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "zh": "基准线（对所有人的平均）"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.", "zh": "这是一种对所有申请人都给出学习数据平均值 $13,250 万的基准方式，每个分数都要与这个数字一起解读。"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "zh": "Piece (token)"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "zh": "The unit by which a model reads text. Sometimes divided more finely than words."}}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "zh": "卷积神经网络"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.", "zh": "在每个位置重复同样只看小范围的计算，层数越高，所看的范围越广。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#nb-status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "acct"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "zh": "代表值"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "zh": "Tokenization"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "zh": "卷积·权重共享"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "kca2020__02_untact_news_bot__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#nb-status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:concept/token"},{"@id":"lab:method/cnn"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"좁은 영역만 보는 같은 계산을 모든 위치에 반복하고, 층이 올라갈수록 보는 범위가 넓어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#nb-status","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__02_untact_news_bot__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "自动检查文章与图片的无人新闻机器人 · 2021 非面对面创业培育事业 | AHNBOAT 实验室", "number": "02", "series": "kca2020 — Two broadcasting and media support programs", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/baseline-mean-prediction", "lab:concept/token", "lab:method/cnn", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安商善 (2026). 自动检查文章与图片的无人新闻机器人 · 2021 非面对面创业培育事业 | AHNBOAT 实验室. kca2020 — 广播·媒体支持事业两篇, v1.1.", "title_ko": "기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사와 사진을 스스로 검사하는 무인 뉴스 봇 · 2021 비대면 스타트업 육성사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Written by Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · CEO, M-Robo Co., Ltd.</p>
+  <p class="privacy">原事业文件中的联系方式、成员姓名、营收·投资·财务、资助金执行明细、专利申请号等信息均未收录于本页。也未收录视频中的真人照片。示例文章与插画为教学用途新制作。图片判定模型：NSFWJS（MIT许可，<code>vendor/NSFWJS_LICENSE.txt</code>）。</p>
+  <p class="small"><a href="../">kca2020 contents</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub repository</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="../01_smart_media/photobot.js"></script>
+<script src="vendor/nsfwjs.min.js"></script>
+<script src="newsbot.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SAFE=['desert','bread','table','beach','baseball','flower','night','factory','tree','stage','apart','solar'];
+  var btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='正在用模型检查12张图片…';
+    var f=0,r=0,rows=[],i=0;
+    function step(){
+      if(i>=SAFE.length){done();return;}
+      var name=SAFE[i++],c=NewsBot.canvasOf(name,320,200),sk=NewsBot.skinRatio(c),flyBlock=sk>0.35;
+      NewsBot.classify(c).then(function(res){
+        var roboBlock=res.probs?res.harm>=0.5:null;
+        if(!flyBlock)f++;if(roboBlock===false)r++;
+        rows.push('<tr><td>'+i+'</td><td>'+name+'</td><td>'+(sk*100).toFixed(0)+'% → '+(flyBlock?'拦下 ✘':'通过 ✔')+'</td><td>'+(res.probs?(res.harm*100).toFixed(1)+'% → '+(roboBlock?'拦下 ✘':'通过 ✔'):'无模型')+'</td></tr>');
+        step();});
+    }
+    function done(){
+      document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+      var v=r>f?'规则把颜色相近的场景'+(12-f)+'张误拦了。模型一方胜：算盘宝胜。':f>r?'这些图中规则拦得较少。果蝇胜。':'Same score. A draw.';
+      document.getElementById('d-out').innerHTML='<div class="say" data-who="asst" data-face="asst_report">正确放行的张数：果蝇一方 '+f+'张，算盘宝一方 '+r+'张。</div>'+
+        '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>场景</th><th>肤色规则</th><th>判定模型（有害一侧合计）</th></tr>'+rows.join('')+'</table></div>'+
+        '<div class="say" data-who="doc" data-face="doc_judge">'+v+'</div>'+
+        '<p class="small muted">주의: 시험 사진이 모두 안전한 그림이라 이 대결은 \'잘못 막기\'만 잽니다. 유해 사진을 얼마나 잘 잡는지는 재지 않았습니다. 결과는 이 12장에서만 나온 교육용 숫자예요.</p>';
+      LabBuild(document.getElementById('d-out'));btn.textContent='Judgment complete';
+    }
+    NewsBot.loadModel().then(step);
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

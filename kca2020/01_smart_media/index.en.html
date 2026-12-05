@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_02_kca_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI picks a photo that fits the article — Photo+BoT · 2020 Smart Media Commercialization Support Program | AHNBOAT Lab</title>
+<meta name="description" content="An introduction to Photo+BoT, the context-based image recommendation service that M-Robo Inc. built under the 2020 Smart Media Commercialization Support Program, along with a page that re-implements it in the browser based on the original source code so it actually runs.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI picks a photo that fits the article — Photo+BoT">
+<meta property="og:description" content="2020 Smart Media Commercialization Support Program · Idea implementation stage. Run the full pipeline yourself: article context analysis → theme labels → image recommendation → automatic card news creation.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["이미지 추천","텍스트 마이닝","카드뉴스 자동 제작","스마트미디어 상용화 지원사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 02 · kca2020"},"url":"https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="AI picks a photo that fits the article — Photo+BoT · 2020 Smart Media Commercialization Support Program | AHNBOAT Lab">
+<meta name="dc.title" content="AI picks a photo that fits the article — Photo+BoT · 2020 Smart Media Commercialization Support Program | AHNBOAT Lab">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="kca2020 — two broadcasting and media support projects">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>kca2020 · 01</b>
+<nav aria-label="Jump within this page"><a href="#three">3-line summary</a><a href="#project">Project overview</a><a href="#try">Try the service</a><a href="#s1">1 Words</a><a href="#s2">2 Themes</a><a href="#s3">3 Recommendations</a><a href="#s4">4 Card news</a><a href="#duel">Showdown</a><a href="#kg">Index</a><a href="../">Table of contents</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="Cover illustration of the lab members gathered in front of a news screen and a pixel photo archive"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo Legacy 02 · 2020 Smart Media Commercialization Support Program</span>
+  <h1>AI picks a photo that fits the article — Photo+BoT</h1>
+  <p class="sub">The stage where the idea became a working prototype. It reads the article text, recommends photos that fit its context, and automatically builds card news from those photos.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Do you know what editors agonize over the longest after finishing an article? The one photo that goes at the top. Today we turn the service that aimed to ease that worry back on.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">The service at the bottom of this page actually works. Paste in article text and photo recommendations and card news appear right away.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Picking photos by 'context'? Isn't that just matching a few words?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">The more words you look at, the more accurate it gets. Let's use the whole article.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">For first-time visitors — this page in three lines</h2>
+    <ol>
+      <li><span class="tag">What:</span> It picks out key words from the article text to decide its topic (theme) and recommends photos carrying the same topic tag (label).</li>
+      <li><span class="tag">Why it matters:</span> A single photo drives clicks, and a photo that doesn't fit can lead to a correction or sanction.</li>
+      <li><span class="tag">In the newsroom:</span> It cuts the time spent choosing photos and turns the same article into card news for posting across channels.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">You don't need to know code or formulas. Press the buttons and read the results, and you can follow along to the end.</p>
+    <details class="abbr"><summary>Glossary of the English abbreviations on this page</summary>
+      <p>AI — artificial intelligence · TF — how many times a word appears in a text (Term Frequency) · IDF — how rare the word is across documents (Inverse Document Frequency) · RPA — software that does repetitive work people used to do (Robotic Process Automation) · KCA — Korea Communications Commission (Korea Communications Agency)</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Project overview — what was supported and how far it got</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Project</h3>
+      <p><b>2020 Smart Media Commercialization Support Program</b><br><span class="muted">Organized by: Korea Communications Agency (KCA)</span></p>
+      <p><b>과제</b> 인공지능을 활용한 미디어용 이미지 추천 서비스 <b>Photo+BoT</b></p>
+      <p><b>Stage reached</b> Idea implementation → prototype development completed</p>
+    </div>
+    <div class="box">
+      <h3>What was built at the time</h3>
+      <ol>
+        <li>Text-based image recommendation — turns article words into numbers to find the topic, then matches them with photos carrying topic labels</li>
+        <li>Automatic card news production — builds multi-slide cards from summary sentences and recommended photos</li>
+        <li>Harmful image filtering prototype — this feature was completed as a service in the next project (<a href="../02_untact_news_bot/">Part 02</a>)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">This page is an article that <b>introduces</b> that service. The demo below is a re-implementation that runs in the browser <b>based on the source code created at the time</b>, following the processing steps (word splitting → theme labels → label-based recommendation → card news). The photo archive has been swapped for pixel scenes drawn by the lab itself to avoid copyright issues.</div>
+  <div class="say" data-who="doc" data-face="doc_board">The project plan named the service 'Photo + BoT.' It's a single name tying together four things: news article + photo + artificial intelligence + recommendation.</div>
+</section>
+
+<section id="cast">
+  <h2>Characters</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Doctor" width="96" height="96"><figcaption>Doctor · explanations and verdicts</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Assistant Haru" width="96" height="96"><figcaption>Assistant Haru · experiments and reporting numbers</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Fruit Fly Researcher" width="96" height="96"><figcaption>Fruit Fly Researcher · the skeptic</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · the confident one</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="Intern Moa" width="96" height="96"><figcaption>Intern Moa · cheering</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why this service was needed</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_newsroom.webp" width="1200" height="800" loading="lazy" alt="Late at night, amid a pile of photos, the Doctor hands assistant Haru three recommended photos" onerror="this.parentNode.hidden=true"></figure>
+
+  <div class="grid3">
+    <div class="box soft"><h3>① Photos drive clicks</h3><p>Readers look at photos before headlines in article listings. The planning document also cited research showing photos and video matter most when people choose which article to read.</p></div>
+    <div class="box soft"><h3>② A mismatched photo is risky</h3><p>A photo unrelated to the article, one that is sensational, or one that evokes someone else can cause corrections or sanctions.</p></div>
+    <div class="box soft"><h3>③ Not enough people or time</h3><p>Media outlets pick photos with many reporters, money, and time. Smaller outlets often have no one dedicated to the job.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">So the goal was 'narrow the candidates a person will choose from down to three photos.' Not handing over the whole task, but reducing the time spent choosing.</div>
+</section>
+
+<section id="map">
+  <h2>The big picture — how one article becomes card news</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>Article text</b> title and body</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 Word split</b> break the text into words and count them</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Theme label</b> compare word groups with a topic dictionary</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Photo recommendation</b> find photos carrying the same label</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Card news</b> summary sentences + recommended photos</div>
+  </div>
+  <p class="small muted">Flow from the planning document at the time: article writing → text extraction → natural language analysis → artificial intelligence → image recommendation → article production via RPA → news. This page shows the part from 'analysis to recommendation' step by step.</p>
+</section>
+
+<section id="try">
+  <h2>Try the service — put in one article <span class="stamp real">Live</span></h2>
+  <div class="panel">
+    <div class="row"><label for="pb-sample" class="small"><b>Sample article</b> (a fictional article written newly for education)</label></div>
+    <select id="pb-sample" aria-label="Choose a sample article"></select>
+    <div class="row"><label for="pb-title" class="small"><b>Title</b></label></div>
+    <input type="text" id="pb-title" autocomplete="off">
+    <div class="row"><label for="pb-body" class="small"><b>Body</b> — you can paste your own article too. The text never leaves this browser.</label></div>
+    <textarea id="pb-body"></textarea>
+    <div class="row"><button id="pb-run">Analyze and get recommendations</button><button class="ghost" id="pb-clear">Clear</button><span id="pb-msg" class="small" role="status"></span></div>
+  </div>
+  <p class="small muted">The experiment panels for steps 1–4 below all update at once with this single article.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Step 1 · Split text into words and turn them into numbers <span class="tagline">Method: word counting</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Scenario. A computer doesn't understand the meaning of the letters 'confirmed cases' even when it sees them. So what should be done first?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>Problem</b> A computer can't compare sentences as they are.</p>
+      <p><b>Limits of the previous method</b> If a person matched each photo to the article title by hand, it would take far too long.</p>
+      <p><b>Solution</b> Split the text into words and count how many times each appears. Words that appear often in this text and rarely in others best describe it.</p>
+      <p class="muted">Simply put, it's like seeing a grocery receipt and guessing, "This household must be making kimchi today."</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Assistant Haru, who struggles with math formulas, asks for help</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">I keep hearing 'TF-IDF,' and the symbols scare me… Please go through them one at a time.</div>
+      <p><b>In school math terms</b> this is the unit on ratios (fractions) and logarithmic functions.</p>
+      <div class="formula">Score = TF × IDF,&nbsp; IDF = log( total number of articles ÷ number of articles containing the word )</div>
+      <table><tr><th>Part</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>TF</td><td>TF</td><td>how many times the word appears in this article</td></tr>
+        <tr><td>IDF</td><td>IDF</td><td>how rare the word is across other articles</td></tr>
+        <tr><td>log</td><td>log</td><td>A calculation that shrinks large numbers. log 10 = 1, log 100 = 2</td></tr></table>
+      <p><b>Try it with numbers</b> Suppose out of 100 articles, 'confirmed cases' appears in only 10, and 'today' appears in all 100. If both appear twice in this article,</p>
+      <p>confirmed cases: 2 × log(100÷10) = 2 × 1 = <b>2</b><br>today: 2 × log(100÷100) = 2 × 0 = <b>0</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Oh, 'today,' which shows up everywhere, ends up with zero points. Only the rare words survive.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> if you label a person's name tag 'person,' no one can find them, but if you write 'red hat,' you find them right away.</div><div><b>In the newsroom</b> when 'confirmed cases · vaccine · quarantine' appear a lot, it's classified right away as an infectious disease story.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">조사 '은·는·이·가'까지 단어로 세면 어떻게 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">The more you count, the better. Let's include the particles too.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Particles show up in every article, after all. Tap the chips below and see whether particles were removed.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Here's the result of splitting the article above. Particles were removed, and only words of two or more characters were kept.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ① word chips</h3><div id="pb-tokens" aria-live="polite"></div></div>
+  <p><b>Explanation</b> The number on each word chip is its TF. Since this page only looks at one article, it uses theme dictionary weights (1–3) instead of IDF. Here we keep it simple.</p>
+  <div class="limit"><b>이 단계의 한계</b> '은행나무'처럼 앞부분이 사전 단어('은행')와 같은 단어를 같은 단어로 셉니다. 3단계에서 이 함정을 직접 보게 됩니다.</div>
+  <details class="code"><summary>Looking at the teaching Python code (you don't need to understand it)</summary>
+    <pre>vec = TfidfVectorizer(tokenizer=okt.nouns)</pre><p>It means extracting only nouns and assigning each word a TF-IDF score.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 어디에나 나오는 단어는 IDF가 0에 가까워 점수가 거의 없어요." data-no="IDF는 '드문 정도'예요. 모든 기사에 나오는 단어는 어떨까요?">
+    <p class="q">Check quiz — what is the TF-IDF score of 'today,' a word that appears in every article?</p>
+    <div class="opts"><button data-k="a">Very high</button><button data-k="b">Close to 0</button><button data-k="c">Same as TF</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Link to the next step — with the word scores collected, the next task is to measure which topic this set of words most resembles.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Step 2 · Compare the 'direction' of word groups and topic dictionaries <span class="tagline">Method: cosine similarity</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Scenario. An article with 'confirmed cases' 3 times and 'vaccine' 2 times, and a longer article with 'confirmed cases' 30 times and 'vaccine' 20 times — are they on the same topic or different topics?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>Problem</b> Longer articles have more words, so every topic score gets larger.</p>
+      <p><b>Limit of the previous method</b> If you just add up the step 1 scores, longer articles always win.</p>
+      <p><b>Solution</b> Ignore length and look only at the <b>ratio (direction)</b>. If the word proportions of two articles are the same, they are considered the same topic.</p>
+      <p class="muted">Simply put, it's like comparing the 'saltiness' of a cup of salt water and a whole bucket.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Assistant Haru, who struggles with math formulas, asks for help</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Cosine? The one from triangles?</div>
+      <p><b>In school math terms</b> this is the Pythagorean theorem (arrow length) and the angle between two arrows.</p>
+      <div class="formula">Similarity = (A·B) ÷ ( |A| × |B| )</div>
+      <table><tr><th>Part</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>A·B</td><td>A dot B</td><td>the sum of multiplying matching positions</td></tr>
+        <tr><td>|A|</td><td>length of A</td><td>arrow length measured with Pythagoras</td></tr></table>
+      <p><b>Try it with numbers</b> Article A = (confirmed cases 3, vaccine 4), disease dictionary B = (3, 4)</p>
+      <p>A·B = 3×3 + 4×4 = 25, |A| = √(9+16) = 5, |B| = 5 → 25 ÷ 25 = <b>1</b> (exactly the same direction)<br>A longer article A' = (30, 40) gives A'·B = 250, |A'| = 50 → 250 ÷ 250 = <b>1</b> (same even though the length differs)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Even at ten times the length it's still 1! So a longer article doesn't automatically win.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> one packet of instant noodles and ten packets taste the same if the ratio of water to noodles is the same.</div><div><b>In the newsroom</b> a short news brief and a long analysis piece are placed in the same topic group and shown as related articles.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Is it enough to attach only the top topic as the label?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Just take the first place. Second place doesn't even break even.</div>
+    <div class="say" data-who="fly" data-face="fly_point">A semiconductor export article is both semiconductors and trade. Look at how long the second bar is.</div>
+    <div class="say" data-who="asst" data-face="asst_report">If the second-place score exceeds half of the first-place score, the system attaches two labels.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ② theme scores</h3><div id="pb-themes" aria-live="polite"></div></div>
+  <p><b>Explanation</b> The longer the bar, the closer its direction is to that topic. The top theme automatically becomes the label (#).</p>
+  <div class="limit"><b>Limit of this step</b> Words not in the topic dictionary go unseen. When a new event emerges, a person has to expand the dictionary.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 방향(비율)이 같으니 유사도는 1이에요." data-no="코사인 유사도는 길이를 빼고 방향만 봐요.">
+    <p class="q">Check quiz — what is the cosine similarity between an article at (2, 1) and one at (20, 10)?</p>
+    <div class="opts"><button data-k="a">1</button><button data-k="b">0.1</button><button data-k="c">10</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Link to the next step — now that the articles have labels, finding photos with the same labels is all that's left.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Step 3 · Find photos with matching labels <span class="tagline">Method: label-based recommendation</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Scenario. Photos contain no text, so how do you match them to an article? The answer: attach name tags to the photos in advance.</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>Problem</b> Articles are text and photos are pictures, so you can't compare them directly.</p>
+      <p><b>Limit of the previous method</b> Finding photos by file name gives you names like 'IMG_0032' that mean nothing.</p>
+      <p><b>Solution</b> Attach theme labels to each photo (labeling), then multiply the article's theme scores by the photo's labels to rank them. At the time, the process of extracting photo features and attaching labels was also built as a model.</p>
+      <p class="muted">Simply put, it's like reading the call numbers on book spines and pulling books from the same shelf.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Assistant Haru, who struggles with math formulas, asks for help</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">How is the photo score calculated? What if there are two labels?</div>
+      <p><b>In school math terms</b> it's a sum of linear terms, of the form y = a·x₁ + b·x₂.</p>
+      <div class="formula">Photo score = theme score of the first label × 1 + theme score of the second label × 0.6</div>
+      <p><b>Try it with numbers</b> If the article's theme scores are heatwave 0.50 and energy 0.03,</p>
+      <p>'Midday sun' photo (labels: heatwave, energy) = 0.50×1 + 0.03×0.6 = <b>0.518</b><br>'Solar panel' photo (labels: energy, heatwave) = 0.03×1 + 0.50×0.6 = <b>0.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Because the first label carries more weight, photos whose topic fits exactly rise to the top.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> if you label a closet drawer 'summer · exercise,' then when you need summer workout clothes you open that drawer first.</div><div><b>In the newsroom</b> if the photo desk tags photos when uploading them, candidates appear right away on the article editing screen.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Can I just put the top recommended photo straight into the article?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">If the score is 100%, it's a sure thing. Publish right away!</div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Pick sample article 5, 'Ginkgo Tree Path,' and see what ranks first.</div>
+    <div class="say" data-who="asst" data-face="asst_report">You can also add your own photos to the photo archive. Pick labels and upload, and they immediately become recommendation candidates.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ③ three recommended photos</h3><div id="pb-rec" class="grid3" aria-live="polite"></div>
+    <h3>Photo archive</h3>
+    <div id="pb-lib" class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    <h3>Add my photo</h3>
+    <p class="small">Choose labels first, then upload photos. Photos are used only inside this browser and are not saved.</p>
+    <div id="pb-tags" class="chips"></div>
+    <div class="row"><input type="file" id="pb-file" accept="image/*" aria-label="Choose photo files"></div><p id="pb-upmsg" class="small" role="status"></p>
+  </div>
+  <div class="aicheck"><b>AI judgment corner — can you trust the results as they are?</b>
+  <figure class="scene"><img src="../assets/img/scene_01_ginkgo.webp" width="1200" height="800" loading="lazy" alt="AbaBot points at a photo of a bank building while the Fruit Fly Researcher peers at a ginkgo-lined street through a magnifying glass, looking puzzled" onerror="this.parentNode.hidden=true"></figure>
+
+    <p>If you enter sample article 5, 「Ginkgo Tree Path in Full Autumn Color」, the top result becomes 'bank building and coins.' Even though the score table looks plausible, it doesn't match the article at all.</p>
+    <p>확인 질문 두 개: ① 근거 단어가 무엇인가? → '은행나무'가 '은행'으로 잡혔습니다. ② 이 사진을 보고 독자가 무슨 기사로 오해할까? → 금리 기사로 오해합니다.</p>
+    <p>That's why the service doesn't put the top result straight in — it shows the reporter <b>three candidates plus evidence words</b>. The 'yellow tree-lined road' photo in the archive also has no labels, which is part of the cause. Think about how the results would change if this photo were labeled 'culture.'</p>
+    <div class="say" data-who="fly" data-face="fly_arms">See, a 100% score doesn't mean it's the right answer.</div>
+  </div>
+  <div class="limit"><b>Limit of this step</b> If labels are attached wrongly or not at all, good photos won't be recommended. The quality of recommendations can't exceed the quality of the photo archive's labels.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 라벨이 없는 사진은 아무리 잘 맞아도 점수가 0이에요." data-no="이 방법은 라벨끼리 짝을 지어요. 라벨이 없으면?">
+    <p class="q">Check quiz — what happens to the recommendation score of a photo with no labels at all?</p>
+    <div class="opts"><button data-k="a">It depends on the photo's size</button><button data-k="b">It always ranks first</button><button data-k="c">It scores 0 and never appears in recommendations</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Step 4 · Build card news from summary sentences and photos <span class="tagline">Method: sentence-score summarization</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Scenario. Once you've picked a photo, you also need card news for social media. Out of five sentences in the body, which three go onto the cards?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method is used</h3>
+      <p><b>Problem</b> A single card can only hold one or two sentences.</p>
+      <p><b>Limit of the previous method</b> Simply cutting to the first three sentences drops important numbers that appear later.</p>
+      <p><b>Solution</b> Give points to sentences containing many of the topic words found in step 2, and give the first sentence (the lead) a bonus. The three highest-scoring sentences are carried in their original order.</p>
+      <p class="muted">Simply put, it's like highlighting, in meeting notes, the line where the agenda words appear most.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Assistant Haru, who struggles with math formulas, asks for help</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Don't longer sentences always win because they have more words?</div>
+      <p><b>In school math terms</b> this is comparing fractions. Length goes in the denominator so the comparison is fair.</p>
+      <div class="formula">Sentence score = sum of topic word weights ÷ (1 + 0.08 × number of words) + first-sentence bonus 2</div>
+      <p><b>Try it with numbers</b> Sentence ㉮: weight sum 6, 10 words → 6 ÷ 1.8 = <b>3.33</b><br>Sentence ㉯: weight sum 7, 25 words → 7 ÷ 3.0 = <b>2.33</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">The short, concise ㉮ wins, because we divide by length.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> it's like picking out only the messages with 'tomorrow · place · time' from a long group chat and posting them as an announcement.</div><div><b>In the newsroom</b> it cuts the time needed to rebuild the same article for portal, SNS, and messenger channels.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">What if the summary ends up meaning something different from the original?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Rewriting the sentences would read more smoothly. Let's go bold and rewrite them.</div>
+    <div class="say" data-who="fly" data-face="fly_point">If you rewrite from scratch, words that weren't there can creep in. Check on the card whether it picks original sentences as they are.</div>
+    <div class="say" data-who="asst" data-face="asst_report">This service only picks original sentences. Every sentence on the cards below is exactly as it appears in the body.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ④ three summary sentences and card news</h3><div id="pb-sum"></div>
+    <div id="pb-cards" class="grid3"></div></div>
+  <p><b>Explanation</b> Card 1 is the top photo and title, cards 2–4 are summary sentences, and the last card is a wrap-up. Each card can be downloaded.</p>
+  <div class="limit"><b>Limit of this step</b> Because it picks sentences, it's safe, but if a sentence is too long it takes up many lines on the card. Before actual publication, an editor polished the sentences.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 원문 문장을 그대로 쓰면 없는 사실이 끼어들 위험이 작아요." data-no="'골라 쓰기'와 '새로 쓰기'의 차이를 떠올려 보세요.">
+    <p class="q">Check quiz — what is the biggest advantage of a summary that picks original sentences?</p>
+    <div class="opts"><button data-k="a">The sentences are always short</button><button data-k="b">No words not in the original are introduced</button><button data-k="c">The photos look prettier</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Showdown — can you judge a photo's topic from the title alone?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Fruit Fly Researcher" width="120" height="120"><div><b>Fruit Fly Researcher</b><br><span class="small">looks only at title words</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">looks at the title and the whole body</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">The title is the article. Short and precise. Beat the baseline first and come back.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">If you look at the whole body, the evidence multiplies. The more you look, the more you keep. That's good business.</div>
+    <p class="small muted">We added human-labeled correct topics to 12 test articles (fictional, for educational use). Using the same calculation as the service above, we check whether the top theme matches the correct answer.</p>
+    <button id="d-run">See result</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="box">
+    <ol>
+      <li>Split the article into words and count them (step 1), then compare direction against the topic dictionary and attach a label (step 2).</li>
+      <li>Attach labels to photos too, and recommend the top three photos with matching labels in score order (step 3).</li>
+      <li>Build card news from the three original sentences with the most topic words plus the recommended photos (step 4).</li>
+    </ol>
+    <p><b>What these numbers mean in practice</b> — '100% match' means "the best fit among the candidates," not "certainly right." The final choice is made by the reporter.</p>
+  </div>
+  <div class="box soft">
+    <h3>After the project — the next step</h3>
+    <p>This prototype branched into two lines, automatic card news creation and harmful image filtering. The following year it was selected for the <b>Untact Startup Incubation Program</b> (unmanned news content production) and was completed as a service that runs in real time through messengers.</p>
+    <p><a class="btn" href="../02_untact_news_bot/">Part 02 · Unmanned news bot and harmful image blocking</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Outro</h2>
+  <div class="say" data-who="doc" data-face="doc_judge" id="o-doc">Photo recommendation is not a technology that takes away the 'job of choosing' but one that 'narrows the candidates to choose from.' The key is showing the evidence words alongside.</div>
+  <div class="say" data-who="robo" data-face="robo_happy" id="o-robo">A judgment on the whole text: this time it paid off. But the ginkgo tree… didn't even get back its principal.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee" id="o-fly">The title alone wasn't enough. Agreed. But I'll take on checking the evidence words myself.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">In the next part, this service becomes a messenger bot that inspects photos on its own. Follow along with a single press of a button.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">Thanks to everyone who made it this far! Have some tea and head on to Part 02.</div>
+</section>
+
+<section id="kg">
+  <h2>Knowledge index</h2>
+  <table>
+    <tr><th>Concept</th><th>On this page</th><th>Related concepts</th></tr>
+    <tr><td>word frequency · TF-IDF</td><td>step 1 word chips</td><td>word embedding, keyword extraction</td></tr>
+    <tr><td>cosine similarity</td><td>step 2 theme scores</td><td>vector search, recommendation systems</td></tr>
+    <tr><td>label-based recommendation</td><td>step 3 photo archive</td><td>image classification, multimodal search</td></tr>
+    <tr><td>extractive summarization</td><td>step 4 card news</td><td>generative summarization, hallucination checking</td></tr>
+    <tr><td>human review (human in the loop)</td><td>AI judgment corner</td><td>harmful image filtering (Part 02)</td></tr>
+  </table>
+  <div class="hashtags"><span>#SmartMediaCommercialization</span><span>#KCA</span><span>#PhotoBoT</span><span>#ImageRecommendation</span><span>#TextMining</span><span>#AutomatedCardNews</span><span>#RoboJournalism</span><span>#M-Robo</span></div>
+</section>
+
+<section id="export">
+  <h2>Bundle</h2>
+  <div class="say" data-who="asst" data-face="asst_report">The concepts and project information on this page are bundled into a single JSON-LD file. It's used when connecting with other lab pages.</div>
+  <pre id="export-json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Photo+BoT — Context-based image recommendation for articles (re-implementation)",
+  "author": {"@type": "Person", "name": "Ahn Sangsun", "affiliation": "M-Robo Inc."},
+  "funding": {"@type": "Grant", "name": "2020 Smart Media Commercialization Support Program", "funder": "Korea Communications Agency"},
+  "stage": "Idea implementation · prototype",
+  "about": ["TF-IDF", "cosine similarity", "label-based image recommendation", "extractive summarization", "automatic card news creation"],
+  "isPartOf": "M-Robo Legacy 02 · kca2020",
+  "next": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/02_untact_news_bot/"
+}</pre>
+  <button class="ghost" id="export-dl" data-file="kca2020_01_photobot.jsonld">Download bundle</button>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers, in one place, the concepts, methods, biological counterparts, claims, and open questions that appear on this page. Search, click an item to see its neighbors, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index as a file with sources. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "kca2020__01_smart_media__index", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/cosine-similarity", "type": "Concept", "label": {"ko": "코사인 유사도", "en": "cosine similarity"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "data", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 벡터가 이루는 각도의 코사인. −1(반대)~1(같은 방향) 값을 가지며 벡터의 길이는 무시한다.", "en": "The cosine of the angle formed by two vectors. Takes values from −1 (opposite) to 1 (same direction) and ignores the vectors' lengths."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "kca2020__01_smart_media__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "en": "The unit a model reads text in. Sometimes split more finely than words."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "kca2020__01_smart_media__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["biz", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "en": "A displacement, not a position. You add matching positions together."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/embedding-space", "type": "Topic", "label": {"ko": "임베딩 공간", "en": "Embedding space"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "kca2020__01_smart_media__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/cosine-similarity", "p": "lab:broader", "o": "lab:topic/embedding-space", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s2", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"kca2020 — 방송·미디어 지원사업 두 편","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/cosine-similarity"},{"@id":"lab:concept/token"},{"@id":"lab:concept/vector-2d"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/cosine-similarity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"코사인 유사도","@language":"ko"},{"@value":"cosine similarity","@language":"en"}],"skos:definition":[{"@value":"두 벡터가 이루는 각도의 코사인. −1(반대)~1(같은 방향) 값을 가지며 벡터의 길이는 무시한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/embedding-space"}],"skos:broader":[{"@id":"lab:topic/embedding-space"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/embedding-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"임베딩 공간","@language":"ko"},{"@value":"Embedding space","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"kca2020__01_smart_media__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "AI picks a photo that fits the article — Photo+BoT · 2020 Smart Media Commercialization Support Program | AHNBOAT Lab", "number": "01", "series": "kca2020 — two broadcasting and media support projects", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/cosine-similarity", "lab:concept/token", "lab:concept/vector-2d"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_02_kca/kca2020/01_smart_media/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). AI picks a photo that fits the article — Photo+BoT · 2020 Smart Media Commercialization Support Program | AHNBOAT Lab. kca2020 — two broadcasting and media support projects, v1.1.", "title_ko": "기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실", "series_ko": "kca2020 — 방송·미디어 지원사업 두 편", "suggestedCitation_ko": "안상선 (2026). 기사에 맞는 사진을 AI가 고른다 — Photo+BoT · 2020 스마트미디어 상용화 지원사업 | AHNBOAT 연구실. kca2020 — 방송·미디어 지원사업 두 편, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Written by Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · CEO, M-Robo Inc.</p>
+  <p class="privacy">Contact information, member names, sales/investment/financials, grant expenditure details, and patent numbers that were in the original project documents are not included on this page. The sample articles and photo archive drawings were newly created for education and are unrelated to any real articles or people.</p>
+  <p class="small"><a href="../">kca2020 table of contents</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_02_kca">GitHub repository</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="../assets/pixel_scenes.js"></script>
+<script src="photobot.js"></script>
+<script src="duelset.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var P=window.PhotoBot,btn=document.getElementById('d-run');
+  btn.addEventListener('click',function(){
+    var f=0,r=0,rows=[];
+    DUELSET.forEach(function(d,i){
+      var a=P.themeScores(d.t,d.t),b=P.themeScores(d.t+' '+d.b,d.t,{titleBoost:true});
+      var fa=a[0].score>0?a[0].id:'',ra=b[0].id;f+=fa===d.gold?1:0;r+=ra===d.gold?1:0;
+      rows.push('<tr><td>'+(i+1)+'</td><td>'+d.t+'</td><td>'+P.TH[d.gold].name+'</td><td>'+(fa?P.TH[fa].name:'No verdict')+(fa===d.gold?' ✔':' ✘')+'</td><td>'+P.TH[ra].name+(ra===d.gold?' ✔':' ✘')+'</td></tr>');
+    });
+    document.getElementById('d-fly').textContent=f+' / 12';document.getElementById('d-robo').textContent=r+' / 12';
+    var win=r>f?'robo':f>r?'fly':'tie';
+    var verdict=win==='robo'?'From the title alone, '+(12-f)+'cases were missed. AbaBot wins for judging on the whole body.':win==='fly'?'The shorter title was more accurate. Fruit Fly wins.':'Same score. A tie.';
+    document.getElementById('d-out').innerHTML=
+      '<div class="say" data-who="asst" data-face="asst_report">The correct-answer count is '+f+'for the Fruit Fly side and '+r+'for AbaBot\'s side. The table is below as it is.</div>'+
+      '<div style="overflow:auto"><table class="small" style="width:100%;border-collapse:collapse"><tr><th>#</th><th>Title</th><th>Correct</th><th>Title only</th><th>Title + body</th></tr>'+rows.join('')+'</table></div>'+
+      '<div class="say" data-who="doc" data-face="doc_judge">'+verdict+'</div>'+
+      '<p class="small muted">Look here: in item 1, ""This week is the turning point"", the \'stock price\' in the title was read as the stock market. Titles are short, so a single word can flip the verdict. The numbers come only from these 12 teaching examples.</p>';
+    LabBuild(document.getElementById('d-out'));
+    btn.disabled=true;btn.textContent='Verdict complete';
+  });
+});
+</script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
